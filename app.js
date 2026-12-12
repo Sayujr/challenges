@@ -138,21 +138,77 @@ function submitVote(taskId,idx){
  try{localStorage.setItem('wm-votes',JSON.stringify(v))}catch(e){}
  /* TODO(firebase): when FLAGS.firebase is on, write {taskId, book: RPOLL[taskId][idx].gr_id} to the votes collection here. */
 }
-function sVote(){
- var h=top(t('vote.title'),'#/'),ids=openPolls(),v=votes();
+async function shareVote(id){
+ var cv=document.getElementById('vc');if(!cv)return;
+ var bl=await canvasBlob(cv);if(!bl){toast(t('share.failed'));return}
+ var f=new File([bl],'help-me-choose.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast(t('share.shared'));return}}catch(e){if(e&&e.name==='AbortError')return}
+ dlBlob(bl,f.name);toast(t('share.downloaded'));
+}
+function grPost(){
+ var main=st.main.filter(tk),k=0,fd=function(d){try{return new Date(d).toLocaleDateString(COPY.dateLocale,{day:'numeric',month:'long'})}catch(e){return d}};
+ var L=[t('share.grHead',{name:dname(st),n:main.length})];
+ main.forEach(function(id,i){var b=st.books[id],x=tk(id);
+  if(b){k++;L.push(t('share.grDone',{i:i+1,task:x.name,title:b.title,by:b.author?' by '+b.author:'',date:fd(b.date)}))}
+  else L.push(t('share.grOpen',{i:i+1,task:x.name}))});
+ L.push(t('share.grCount',{k:k,n:main.length}));L.push(t('share.grTrack'));
+ return L.join('\n');
+}
+function sugg(){try{return JSON.parse(localStorage.getItem('wm-suggest'))||{}}catch(e){return {}}}
+function tallyFor(taskId){
+ /* TODO(firebase): when FLAGS.firebase is on, return vote counts per candidate index here and the bars below will show. */
+ return null;
+}
+var suggestOpen=false;
+function sVote(arg){
+ var ids=openPolls(),v=votes(),h=top(t('vote.title'),'#/');
  if(!ids.length)return h+'<p class="msg">'+esc(t('vote.none'))+'</p>';
- ids.forEach(function(id){
-  var x=tk(id),has=v[id]!=null;
-  h+='<div class="td"><div class="sh">'+esc(x.short)+'</div><h2>'+esc(x.name)+'</h2><div class="sgl vl">'+RPOLL[id].map(function(b,i){
-   return '<button class="sg vt'+(v[id]===i?' on':'')+'" data-act="vote" data-id="'+id+'" data-i="'+i+'" aria-pressed="'+(v[id]===i)+'"><img alt="" src="'+grUrl(b.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span>'+(b.gr_avg?'<span class="gr">'+gstars(b.gr_avg)+'<em>'+esc(t('notes.grAvg',{avg:Number(b.gr_avg).toFixed(2)}))+'</em></span>':'')+'</div></button>'}).join('')+'</div>'+(has?'<p class="thanks">'+esc(t('vote.thanks'))+'</p>':'')+'</div>';
- });
- h+='<p class="igline"><a target="_blank" rel="noopener" href="https://www.instagram.com/wanderingmirages/">'+esc(t('vote.instagram'))+'</a></p>';
+ if(arg&&arg.indexOf('done')===0)return sVoteDone(arg.split('/')[1]||ids[ids.length-1]);
+ var id=ids.indexOf(arg)>=0?arg:ids[0],pos=ids.indexOf(id),x=tk(id),has=v[id]!=null,tl=tallyFor(id);
+ h=top(t('vote.title'),pos>0?'#/vote/'+ids[pos-1]:'#/');
+ h+='<div class="vstep"><div class="eb">'+esc(t('vote.step',{n:pos+1,m:ids.length}))+'</div><h2>'+esc(x.name)+'</h2><p class="vq">'+esc(t(has?'vote.thanks':'vote.ask'))+'</p><div class="sgl vl">'+RPOLL[id].map(function(b,i){
+  var tv=tl&&tl[i]!=null?'<div class="tb"><i style="width:'+tl[i]+'%"></i></div><em class="tp">'+esc(t('vote.pct',{n:tl[i]}))+'</em>':'';
+  return '<button class="sg vt'+(v[id]===i?' on':'')+'" data-act="vote" data-id="'+id+'" data-i="'+i+'" aria-pressed="'+(v[id]===i)+'"><img alt="" src="'+grUrl(b.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span>'+(tv||(b.gr_avg?'<span class="gr">'+gstars(b.gr_avg)+'<em>'+esc(t('notes.grAvg',{avg:Number(b.gr_avg).toFixed(2)}))+'</em></span>':''))+'</div></button>'}).join('')+'</div>';
+ var sg=(sugg()[id]||[]).length;
+ if(suggestOpen)h+='<div class="sgst"><input class="in" id="sgi" maxlength="80" placeholder="'+esc(t('vote.suggestPlaceholder'))+'" aria-label="'+esc(t('vote.suggest'))+'"><button class="cta sm2" data-act="sendsuggest" data-id="'+id+'">'+esc(t('vote.suggestSend'))+'</button></div>';
+ else h+='<button class="slink" data-act="opensuggest">'+esc(t(sg?'vote.suggested':'vote.suggest'))+'</button>';
+ if(has){var nx=ids[pos+1];h+='<a class="cta" href="#/vote/'+(nx?nx:'done/'+id)+'">'+esc(nx?t('vote.next',{name:tk(nx).name}):t('vote.finish'))+'</a>'}
+ h+='<p class="igline"><a target="_blank" rel="noopener" href="https://www.instagram.com/wanderingmirages/">'+esc(t('vote.instagram'))+'</a></p></div>';
  return h;
+}
+function lastVoteInfo(id){var v=votes(),b=RPOLL[id]&&RPOLL[id][v[id]];return b?{task:tk(id),books:RPOLL[id],i:v[id],pick:b}:null}
+function sVoteDone(id){
+ var h=top(t('vote.title'),'#/vote/'+id),info=lastVoteInfo(id);
+ h+='<div class="vdone"><h2>'+esc(t('vote.doneTitle'))+'</h2><p>'+esc(t('vote.doneLine'))+'</p>';
+ if(info)h+='<div class="pv sv"><canvas id="vc" width="1080" height="1920"></canvas></div><button class="cta" data-act="shareVote" data-id="'+id+'">'+ic('share-network')+esc(t('vote.shareStory'))+'</button><button class="cta ghost" data-act="copyvote">'+ic('link')+esc(t('vote.copyLink'))+'</button>';
+ h+='<div class="vlinks"><button data-act="joinriku">'+esc(t('vote.join'))+icb('caret-right')+'</button><a href="#/riku">'+esc(t('vote.see'))+icb('caret-right')+'</a></div></div>';
+ return h;
+}
+async function drawVote(cv,id){
+ var info=lastVoteInfo(id);if(!info)return;
+ var ctx=cv.getContext('2d'),W=1080,H=1920;
+ try{await document.fonts.load('600 80px Newsreader');await document.fonts.load('800 40px Inter');await document.fonts.load('500 40px Inter')}catch(e){}
+ var g=ctx.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#1d1b19');g.addColorStop(1,'#2e261f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.textBaseline='alphabetic';ctx.textAlign='left';
+ ctx.fillStyle='#e9c46a';ctx.font='800 34px Inter,sans-serif';if('letterSpacing' in ctx)ctx.letterSpacing='5px';ctx.fillText(t('vote.storyEyebrow'),80,170);if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+ ctx.fillStyle='#fff';ctx.font='600 84px Newsreader,serif';
+ var y=drawCanvasText(ctx,t('vote.storyTitle',{topic:info.task.short.toLowerCase()}),80,280,920,98);
+ ctx.fillStyle='#d9d2c4';ctx.font='500 42px Inter,sans-serif';
+ y=drawCanvasText(ctx,t('vote.storyLine',{title:info.pick.title}),80,y+20,920,58);
+ var n=info.books.length,gap=26,cw=Math.floor((920-gap*(n-1))/n),ch=Math.round(cw*1.5),imgs=await Promise.all(info.books.map(function(b){return b.isbn?loadImg('https://covers.openlibrary.org/b/isbn/'+b.isbn+'-L.jpg'):Promise.resolve(null)}));
+ var top0=y+50;
+ imgs.forEach(function(im,i){
+  var x=80+i*(cw+gap);
+  if(im&&im.naturalWidth>20)ctx.drawImage(im,x,top0,cw,ch);
+  else{ctx.fillStyle='#3a322a';ctx.fillRect(x,top0,cw,ch);ctx.fillStyle='#fff';ctx.font='600 34px Newsreader,serif';drawCanvasText(ctx,info.books[i].title,x+16,top0+70,cw-32,42)}
+  if(i===info.i){ctx.strokeStyle='#e9c46a';ctx.lineWidth=10;ctx.strokeRect(x-5,top0-5,cw+10,ch+10)}
+ });
+ ctx.fillStyle='#fff';ctx.font='700 40px Inter,sans-serif';ctx.fillText('challenges.wanderingmirages.com',80,1810);
 }
 function heroHtml(){
  var main=(CH.riku&&CH.riku.main)||[],n=main.length,picked=0,done=0,cv='';
  main.forEach(function(id){var p=RP[id];if(p){picked++;if(p.done)done++;cv+='<img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'">'}else cv+='<i></i>'});
- return '<div class="hero"><a class="hl" href="#/riku"><h2>'+esc(t('start.heroTitle',{n:n}))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="cv5">'+cv+'</div><div class="seeme">'+esc(t('start.heroSee'))+icb('arrow-right')+'</div></a>'+(openPolls().length?'<a class="help" href="#/vote">'+esc(t('vote.help'))+'</a>':'')+'</div>';
+ return '<div class="hero"><h2>'+esc(t('start.heroTitle',{n:n}))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="cv5">'+cv+'</div>'+(openPolls().length?'<a class="help" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>':'')+'<a class="seelnk" href="#/riku">'+esc(t('start.heroSee'))+icb('caret-right')+'</a></div>';
 }
 function sStart(){
  var h=top(t('start.title'));
@@ -371,7 +427,7 @@ function sPrint(){
 function sShare(){
  var link=buildLink(st,true);
  var nm=shareName==null?st.owner:shareName;
- return top(t('share.title'),'#/card')+'<div class="pv"><canvas id="sc" width="1080" height="1920"></canvas></div><label class="lab" for="so">'+esc(t('join.ownerPrompt'))+'</label><input class="in" id="so" maxlength="24" value="'+esc(nm)+'" placeholder="'+esc(t('join.ownerPlaceholder'))+'" autocomplete="given-name"><div class="lab">'+esc(t('share.linkLabel'))+'</div><div class="linkbox" id="lk">'+esc(link)+'</div><button class="cta" data-act="doshare">'+esc(t('share.button'))+'</button><button class="cta dark" data-act="dodl">'+esc(t('share.download'))+'</button><button class="cta ghost" data-act="copylink">'+esc(t('share.copyLink'))+'</button>'+nav('progress');
+ return top(t('share.title'),'#/card')+'<div class="pv"><canvas id="sc" width="1080" height="1920"></canvas></div><label class="lab" for="so">'+esc(t('join.ownerPrompt'))+'</label><input class="in" id="so" maxlength="24" value="'+esc(nm)+'" placeholder="'+esc(t('join.ownerPlaceholder'))+'" autocomplete="given-name"><div class="lab">'+esc(t('share.linkLabel'))+'</div><div class="linkbox" id="lk">'+esc(link)+'</div><button class="cta" data-act="doshare">'+esc(t('share.button'))+'</button><button class="cta dark" data-act="dodl">'+esc(t('share.download'))+'</button><button class="cta ghost" data-act="copylink">'+esc(t('share.copyLink'))+'</button><button class="cta ghost" data-act="copygr">'+esc(t('share.grButton'))+'</button>'+nav('progress');
 }
 function friendHtml(p){
  var owner=p.o||'',ownerLabel=owner||t('names.anonOwner'),main=(p.m||[]).filter(tk),d=p.d||{},done=main.filter(function(i){return d[i]}).length;
@@ -555,7 +611,7 @@ function render(){
   case 'finish':html=sFinish();break;
   case 'certificate':html=sCert();break;
   case 'print':html=sPrint();break;
-  case 'vote':html=sVote();break;
+  case 'vote':html=sVote(arg);break;
   case 'riku':friend={v:1,k:'riku',o:'Riku',m:CH.riku.main,a:[],d:{}};html=friendHtml(friend);break;
   case 'join':
    try{friend=b64d(arg);if(!friend||!Array.isArray(friend.m))throw 0;html=friendHtml(friend)}catch(e){friend=null;html=top(t('app.title'))+'<p class="msg">'+esc(t('join.bad'))+'</p><a class="cta" href="#/">'+esc(t('app.home'))+'</a>'}
@@ -564,6 +620,7 @@ function render(){
  }
  app.innerHTML=html;
  if(r==='share')initShare();
+ if(r==='vote'&&arg.indexOf('done')===0){var vc=document.getElementById('vc');if(vc)drawVote(vc,arg.split('/')[1]||openPolls().slice(-1)[0])}
  if(r==='library'){var q=document.getElementById('libq');if(q&&libQ)q.focus()}
 }
 var lastRoute='';
@@ -598,6 +655,13 @@ app.addEventListener('click',function(e){
  if(a==='applylib'){applyLib();return}
  if(a==='edittasks'){newDraft();draft.list=st.main.slice();editLib=true;location.hash='#/library';return}
  if(a==='vote'){submitVote(d.id,Number(d.i));render();return}
+ if(a==='opensuggest'){suggestOpen=true;render();var q=document.getElementById('sgi');if(q)q.focus();return}
+ if(a==='sendsuggest'){var q2=document.getElementById('sgi'),tx=q2&&q2.value.trim();if(tx){var sv=sugg();(sv[d.id]=sv[d.id]||[]).push(tx);try{localStorage.setItem('wm-suggest',JSON.stringify(sv))}catch(e){}
+   /* TODO(firebase): when FLAGS.firebase is on, write {taskId, text} to the suggestions collection here. */
+   toast(t('vote.suggestThanks'))}suggestOpen=false;render();return}
+ if(a==='copyvote'){copyText('https://challenges.wanderingmirages.com/#/vote').then(function(ok){toast(ok?t('vote.copied'):t('share.failed'))});return}
+ if(a==='shareVote'){shareVote(d.id);return}
+ if(a==='copygr'){copyText(grPost()).then(function(ok){toast(ok?t('share.grCopied'):t('share.failed'))});return}
  if(a==='closepanel'){panelId=null;render();return}
  if(a==='welcome'){welcomeOpen=!welcomeOpen;render();return}
  if(a==='rules'){rulesOpen=!rulesOpen;render();return}

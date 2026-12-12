@@ -234,7 +234,14 @@
   "linkLabel": "Your challenge link",
   "downloaded": "The picture has been saved to your device.",
   "failed": "The picture could not be made on this device.",
-  "shared": "Shared."
+  "shared": "Shared.",
+  "grButton": "Copy as a Goodreads post",
+  "grCopied": "The Goodreads post is copied.",
+  "grHead": "My 2027 reading challenge: {name}, {n} tasks",
+  "grDone": "{i}. {task}: {title}{by} (finished {date})",
+  "grOpen": "{i}. {task}: still choosing",
+  "grCount": "{k} of {n} read so far.",
+  "grTrack": "Track yours: https://challenges.wanderingmirages.com"
  },
  "join": {
   "kicker": "A challenge from a friend",
@@ -403,9 +410,29 @@
  },
  "vote": {
   "title": "Help me choose",
-  "help": "Help me choose",
+  "help": "Help me choose the rest",
   "thanks": "Thanks, your vote is in.",
-  "instagram": "You can also vote in my Instagram stories.",
-  "none": "There is nothing to vote on right now."
+  "none": "There is nothing to vote on right now.",
+  "step": "Task {n} of {m} still open",
+  "ask": "Which one should I read? Tap a book to vote.",
+  "suggest": "Suggest a different book",
+  "suggested": "Suggest another book",
+  "suggestPlaceholder": "Title and author",
+  "suggestSend": "Send my suggestion",
+  "suggestThanks": "Thanks, your suggestion is saved.",
+  "next": "Next task: {name}",
+  "finish": "Finish voting",
+  "pct": "{n}% of votes",
+  "doneTitle": "Thank you for helping me choose.",
+  "doneLine": "Share your vote so your friends can vote too.",
+  "shareStory": "Share to your story",
+  "copyLink": "Copy the voting link",
+  "copied": "The voting link is copied.",
+  "join": "Join my challenge",
+  "see": "See my challenge",
+  "storyEyebrow": "THE 2027 READING CHALLENGE",
+  "storyTitle": "Help Riku choose his book about {topic}",
+  "storyLine": "I voted for {title}. Which would you pick?",
+  "instagram": "You can also vote in my Instagram stories."
  }
 }
