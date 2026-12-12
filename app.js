@@ -1,6 +1,9 @@
 (function(){
 'use strict';
 var KEY='wm-challenge-2027';
+/* Bingo tile style for a tile with a book: 'a' cover fills the tile under a dark label strip, 'b' cover sits inside the cream tile with the label below. Preview with ?tile=a or ?tile=b. */
+var TILE_BOOK=(new URLSearchParams(location.search).get('tile')||'b')==='a'?'a':'b';
+document.body.classList.add('tb-'+TILE_BOOK);
 var FLAGS={firebase:true};
 var fbOk=false,siteTally={},tallyBusy={},wallList=null,wallBusy=false,siMsg='',siBusy=false,remoteHas=null,syncT=null,sgDone={};
 function fb(){return FLAGS.firebase&&fbOk&&window.wmFB}
@@ -205,15 +208,8 @@ function sVote(arg){
  return h;
 }
 function sBoard(){
- var main=(CH.riku&&CH.riku.main||[]).filter(tk),v=votes(),picked=main.filter(function(i){return RP[i]}).length,open=main.length-picked;
- var h=top(t('vote.title'),'#/')+'<div class="vb"><p class="vbl">'+esc(t('vote.boardLine',{picked:picked,open:open}))+'</p><div class="vbg">';
- main.forEach(function(id){
-  var x=tk(id),p=RP[id],poll=(RPOLL[id]||[]).length,lab='<span class="vl">'+esc(x.short)+'</span>';
-  if(p)h+='<div class="vc pk"'+pickAttr(p,id)+'><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'">'+lab+'</div>';
-  else if(poll)h+='<a class="vc op'+(v[id]!=null?' vd':'')+'" href="#/vote/'+id+'">'+ic(v[id]!=null?'check-circle':'hand-pointing')+'<b>'+esc(t(v[id]!=null?'vote.voted':'vote.voteTile'))+'</b>'+lab+'</a>';
-  else h+='<a class="vc sg'+(sgDone[id]?' vd':'')+'" href="#/vote/sg/'+id+'">'+ic('lightbulb')+'<b>'+esc(t('vote.suggestTile'))+'</b>'+lab+'</a>';
- });
- return h+'</div><p class="igline"><a target="_blank" rel="noopener" href="'+esc(t('links.instagram'))+'">'+esc(t('vote.instagram'))+'</a></p></div>';
+ var main=(CH.riku&&CH.riku.main||[]).filter(tk),picked=main.filter(function(i){return RP[i]}).length,open=main.length-picked;
+ return top(t('vote.title'),'#/')+'<div class="vb"><p class="vbl">'+esc(t('vote.boardLine',{picked:picked,open:open}))+'</p>'+rikuTiles('board')+'<p class="igline"><a target="_blank" rel="noopener" href="'+esc(t('links.instagram'))+'">'+esc(t('vote.instagram'))+'</a></p></div>';
 }
 function sSuggest(id){
  var x=tk(id);if(!x)return sBoard();
@@ -253,8 +249,8 @@ async function drawVote(cv,id){
 }
 function heroHtml(){
  var main=(CH.riku&&CH.riku.main)||[],n=main.length,picked=0,done=0,cv='';
- main.forEach(function(id){var p=RP[id];if(p){picked++;if(p.done)done++;cv+='<img alt=""'+pickAttr(p)+' src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'">'}else cv+='<i></i>'});
- return '<div class="hero"><h2>'+esc(t('start.heroTitle',{n:n}))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="cv5">'+cv+'</div>'+(openPolls().length?'<a class="help" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>':'')+'<a class="seelnk" href="#/riku">'+esc(t('start.heroSee'))+icb('caret-right')+'</a></div>';
+ main.forEach(function(id){var p=RP[id];if(p){picked++;if(p.done)done++}});cv=rikuTiles('hero');
+ return '<div class="hero"><h2>'+esc(t('start.heroTitle',{n:n}))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="hcard">'+cv+'</div>'+(openPolls().length?'<a class="help" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>':'')+'<a class="seelnk" href="#/riku">'+esc(t('start.heroSee'))+icb('caret-right')+'</a></div>';
 }
 function sStart(){
  var h=top(t('start.title'));
@@ -335,20 +331,40 @@ function sLibrary(){
  if(!draft)newDraft();
  return top(t('library.title'),editLib?'#/card':'#/make')+'<div class="search">'+icb('magnifying-glass')+'<input id="libq" type="search" value="'+esc(libQ)+'" placeholder="'+esc(t('library.search'))+'" aria-label="'+esc(t('library.search'))+'"></div><div class="themes" id="libth">'+themeChips()+'</div><div id="libBody">'+libBody()+'</div><div class="dock" id="libDock">'+libDock()+'</div>';
 }
+
+/* ---------- one bingo tile for every view ---------- */
+function tileHtml(o){
+ var tag=o.tag||'div',c='tile '+o.k+(o.adv?' adv':'')+(o.cls?' '+o.cls:''),inner='';
+ if(o.k==='free')inner='<span class="tl">'+esc(o.label)+'</span>';
+ else if(o.k==='book')inner='<span class="cvw"><span class="fb">'+esc(o.title||'')+'</span>'+(o.cover?'<img alt="" loading="lazy" src="'+esc(o.cover)+'" onerror="this.remove()">':'')+'</span><span class="tl">'+esc(o.label)+'</span>';
+ else inner=ic(o.icon)+'<span class="tl">'+esc(o.label)+'</span>';
+ if(o.badge)inner+='<span class="bd '+(o.badgeCls||'')+'">'+esc(o.badge)+'</span>';
+ return '<'+tag+' class="'+c+'"'+(o.attrs||'')+'>'+inner+'</'+tag+'>';
+}
+function tileGrid(cols,inner,cls){return '<div class="g tgrid cols'+cols+(cls?' '+cls:'')+'" style="grid-template-columns:repeat('+cols+',1fr)">'+inner+'</div>'}
+function rikuTiles(mode){
+ var main=((CH.riku&&CH.riku.main)||[]).filter(tk),v=votes(),h='';
+ main.forEach(function(id){
+  var x=tk(id),p=RP[id],S=rkStatus(id);
+  if(p){h+=tileHtml({k:'book',label:x.short,title:p.title,cover:grUrl(p.cover),cls:S.k==='done'?'fin':'',attrs:pickAttr(p,id)});return}
+  var poll=(RPOLL[id]||[]).length,href='#/vote/'+(poll?'':'sg/')+id,o={k:'open',icon:x.icon,label:x.short};
+  if(mode==='mini'){o.tag='a';o.attrs=' href="'+href+'"'}
+  if(mode==='board'){o.tag='a';o.attrs=' href="'+href+'"';
+   if(poll){var dn=v[id]!=null;o.badge=t(dn?'vote.tagVoted':'vote.tagVote');o.badgeCls=dn?'ok':''}else{o.badge=t('vote.tagSuggest');o.badgeCls='sg'}}
+  h+=tileHtml(o);
+ });
+ return tileGrid(4,h,'rk4');
+}
 function cardCell(s,c,i,P,compact){
- var cls='c',inner='',lab='';
- if(c.type==='free')return '<div class="c f">'+esc(t('card.free'))+(compact?'':'<br><small style="font:500 10px Inter">'+esc(t('card.freeFull'))+'</small>')+'</div>';
- var x=tk(c.id),b=s.books[c.id];
- if(c.type==='adv'){cls+=' adv'+(b?' d':'');
-  if(b)inner=coverHtml(b,1)+'<span class="lb">'+esc(x.short)+'</span>';else inner=ic('lock-key')+esc(t('card.advanced'));
- }else{
-  if(b)inner=coverHtml(b,1)+'<span class="lb">'+esc(x.short)+'</span>';else inner=ic(x.icon)+esc(compact?x.short:x.name);
- }
- if(P.hit[i])cls+=' line';if(panelId===c.id)cls+=' sel';
- return '<button class="'+cls+'" data-act="open" data-id="'+c.id+'" aria-label="'+esc(c.type==='adv'&&!b?t('card.advanced'):x.name)+'">'+inner+'</button>';
+ if(c.type==='free')return tileHtml({k:'free',tag:'div',label:t('card.free')});
+ var x=tk(c.id),b=s.books[c.id],o={tag:'button',label:compact?x.short:x.name,attrs:' data-act="open" data-id="'+c.id+'" aria-label="'+esc(c.type==='adv'&&!b?t('card.advanced'):x.name)+'"',cls:(P.hit[i]?'line':'')+(panelId===c.id?' sel':'')};
+ if(c.type==='adv'){o.adv=true;if(!b){o.k='adv';o.icon='lock-key';o.label=t('card.advanced')}}
+ if(b){o.k='book';o.label=x.short;o.title=b.title;o.cover=b.cover?coverUrl(b.cover,'M'):'';o.attrs+=sbAttr(b,1)}
+ else if(c.type!=='adv'){o.k='open';o.icon=x.icon}
+ return tileHtml(o);
 }
 function cardBlock(s,P,compact){
- var L=P.L,h='<div class="g cols'+L.cols+(compact?'':' full')+'" style="grid-template-columns:repeat('+L.cols+',1fr)">';
+ var L=P.L,h='<div class="g tgrid cols'+L.cols+(compact?'':' full')+'" style="grid-template-columns:repeat('+L.cols+',1fr)">';
  L.cells.forEach(function(c,i){h+=cardCell(s,c,i,P,compact)});return h+'</div>';
 }
 function panelHtml(){
@@ -469,7 +485,7 @@ function certData(P){
 }
 function certHtml(P){
  var c=certData(P),cv='';
- if(c.cls==='riku')Object.keys(st.books).slice(0,12).forEach(function(k){var b=st.books[k];if(b.cover)cv+='<img alt="" src="'+coverUrl(b.cover,'M')+'">'});
+ if(c.cls==='riku')cv=cardBlock(st,P,true);
  return '<div class="cert '+c.cls+'" id="certbox"><div class="in2"><div class="k">'+esc(t('cert.kicker')).toUpperCase()+'</div><h2>'+esc(c.head)+'</h2>'+(c.cls==='riku'?'':'<p>'+esc(t('cert.record'))+'</p>')+'<div class="nm" id="certnm">'+esc(c.n)+'</div><p id="certline">'+esc(c.line)+'</p>'+(cv?'<div class="cvs">'+cv+'</div>':'')+(c.seal?'<div class="seal">'+esc(c.seal)+'</div>':'')+'<div class="sig"><span><b>'+esc(t('app.signature'))+'</b>'+esc(c.cls==='riku'?t('cert.rikuSigned'):t('app.host'))+'</span><span><b>'+esc(fmtDate(lastDate()))+'</b>'+esc(t('cert.dateLabel'))+'</span></div></div></div>';
 }
 function sCert(){
@@ -501,12 +517,11 @@ function sRiku(){
  main.forEach(function(id){
   var x=tk(id),p=RP[id],S=rkStatus(id);
   if(S.k==='done')fin++;else if(S.k==='reading')rd++;else op++;
-  cells+=p?'<div class="mc'+(S.k==='done'?' fin':'')+'"'+pickAttr(p,id)+'><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'"><span>'+esc(x.short)+'</span></div>':'<a class="mc open" href="#/vote/'+(((RPOLL[id]||[]).length)?'':'sg/')+id+'">'+ic(x.icon)+'<span>'+esc(x.short)+'</span></a>';
   var link=((RPOLL[id]||[]).length)?'#/vote/'+id:'#/vote/sg/'+id;
   var st2=S.k==='done'?'<span class="stt fin">'+esc(t('rk.finished',{date:S.date?fmtDate(S.date):''}).replace(/\s+$/,''))+'</span>'+(S.rating?'<span class="rg"><span class="sx">★</span>'+esc(t('notes.rikuGave',{n:S.rating}))+'</span>':'')+(S.review?'<a class="rv" target="_blank" rel="noopener" href="'+esc(S.review)+'">'+esc(t('rk.review'))+'</a>':''):S.k==='reading'?'<span class="stt rd">'+esc(t('rk.reading'))+'</span>':'<span class="stt">'+esc(t('rk.choosing'))+'</span><a class="rv" href="'+link+'">'+esc(t('rk.help'))+'</a>';
   rows+='<div class="rk"><div class="rkh"><em>'+ic(x.icon)+'</em><b>'+esc(x.name)+'</b></div>'+(p?'<div class="rkb"'+pickAttr(p,id)+'><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+'</span>'+st2+'</div></div>':'<div class="rkb none"><div>'+st2+'</div></div>')+'</div>';
  });
- var h=top(t('names.riku'),'#/')+'<div class="rkpage wide"><div class="rkL"><div class="mini">'+cells+'</div><p class="rkp">'+esc(t('rk.progress',{done:fin,reading:rd,open:op,total:n}))+'</p><div class="rkact">';
+ var h=top(t('names.riku'),'#/')+'<div class="rkpage wide"><div class="rkL"><div class="rmini">'+rikuTiles('mini')+'</div><p class="rkp">'+esc(fin?t('rk.progressSome',{picked:fin+rd,total:n,done:fin}):t('rk.progressNone',{picked:fin+rd,total:n}))+'</p><div class="rkact">';
  if(openPolls().length)h+='<a class="rkhelp" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>';
  h+='<button class="rkjoin" data-act="joinfriend">'+esc(t('join.button',{owner:t('join.rikuOwner')}))+'</button><button class="rkcopy" data-act="copyfriend">'+esc(t('join.copy'))+'</button></div></div>';
  h+='<div class="rkR"><div class="rkl">'+rows+'</div>';
@@ -680,6 +695,68 @@ function qrDraw(ctx,text,x,y,size){
  for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))ctx.fillRect(x+off+c*m,y+off+r*m,m,m);
  return true;
 }
+
+/* canvas version of the same tile (share image, certificate) */
+var iconCache={};
+function iconChars(n){
+ if(iconCache[n])return iconCache[n];
+ var e=document.createElement('i');e.className='ph-duotone ph-'+n;e.style.cssText='position:absolute;left:-999px;top:0';document.body.appendChild(e);
+ var un=function(v){return v&&v.length>2?v.slice(1,-1):''};
+ var r=[un(getComputedStyle(e,'::before').content),un(getComputedStyle(e,'::after').content)];e.remove();return iconCache[n]=r;
+}
+async function tileFonts(){try{await document.fonts.load('40px "Phosphor-Duotone"','');await document.fonts.load('700 20px Inter');await document.fonts.load('600 20px Newsreader')}catch(e){}}
+function ctxRR(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+function fitText(ctx,txt,maxW,size,weight,fam){var sz=size;ctx.font=weight+' '+sz+'px '+fam;while(ctx.measureText(txt).width>maxW&&sz>size*.62){sz-=1;ctx.font=weight+' '+sz+'px '+fam}return txt}
+/* o: {k:'open'|'free'|'adv'|'book', icon, label, adv, img(HTMLImageElement|null), line} */
+function drawTile(ctx,x,y,w,o){
+ var k=w/86,r=10*k,bw=1.5*k,dark=o.k==='adv'||(o.k==='book'&&o.adv);
+ ctx.save();
+ ctxRR(ctx,x,y,w,w,r);
+ if(o.k==='free'){ctx.fillStyle='#e9c46a'}
+ else if(dark){var g=ctx.createLinearGradient(x,y,x+w*.4,y+w);g.addColorStop(0,'#2b2520');g.addColorStop(1,'#1d1b19');ctx.fillStyle=g}
+ else ctx.fillStyle='#fffaf0';
+ ctx.fill();
+ ctx.lineWidth=(dark&&o.k==='book'?2.5:bw)*(dark&&o.k==='book'?1:1);ctx.strokeStyle=o.k==='free'?'#e9c46a':dark?'#c9a24a':'#e6d8bd';
+ ctxRR(ctx,x+bw/2,y+bw/2,w-bw,w-bw,r);ctx.stroke();
+ ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ var lab=o.label||'';
+ if(o.k==='free'){ctx.fillStyle='#1d1b19';ctx.font='600 '+Math.round(w*.2)+'px Newsreader,serif';ctx.textBaseline='middle';ctx.fillText(lab,x+w/2,y+w/2);ctx.restore();return}
+ if(o.k==='book'){
+  if(TILE_BOOK==='a'){
+   ctx.save();ctxRR(ctx,x,y,w,w,r);ctx.clip();
+   if(o.img){var iw=o.img.width,ih=o.img.height,sc=Math.max(w/iw,w/ih);ctx.drawImage(o.img,x+(w-iw*sc)/2,y+(w-ih*sc)/2,iw*sc,ih*sc)}else{ctx.fillStyle='#f3dcd6';ctx.fillRect(x,y,w,w)}
+   var sh=w*.2;ctx.fillStyle='rgba(20,17,15,.82)';ctx.fillRect(x,y+w-sh,w,sh);
+   ctx.restore();
+   ctx.fillStyle='#fff';fitText(ctx,lab.toUpperCase(),w*.92,w*.095,'700','Inter,sans-serif');ctx.fillText(lab.toUpperCase(),x+w/2,y+w-sh/2+w*.035);
+  }else{
+   var ch=w*.64,cw=ch*2/3,cx=x+(w-cw)/2,cy=y+w*.08;
+   ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*k;ctx.shadowOffsetY=2*k;ctx.fillStyle='#f3dcd6';ctxRR(ctx,cx,cy,cw,ch,3*k);ctx.fill();ctx.restore();
+   if(o.img){ctx.save();ctxRR(ctx,cx,cy,cw,ch,3*k);ctx.clip();var iw2=o.img.width,ih2=o.img.height,s2=Math.max(cw/iw2,ch/ih2);ctx.drawImage(o.img,cx+(cw-iw2*s2)/2,cy+(ch-ih2*s2)/2,iw2*s2,ih2*s2);ctx.restore()}
+   ctx.fillStyle=dark?'#e9c46a':'#1d1b19';fitText(ctx,lab,w*.9,w*.115,'700','Inter,sans-serif');ctx.fillText(lab,x+w/2,y+w*.93);
+  }
+  ctx.restore();return;
+ }
+ /* open and advanced: icon and label */
+ var ic2=o.icon,isz=w*.4,col=dark?'#e9c46a':'#b3261e',ch2=iconChars(ic2);
+ ctx.font=isz+'px "Phosphor-Duotone"';ctx.textBaseline='alphabetic';
+ var iy=y+w*.52;
+ ctx.fillStyle=col;ctx.globalAlpha=.2;ctx.fillText(ch2[0],x+w/2,iy);ctx.globalAlpha=1;ctx.fillText(ch2[1],x+w/2,iy);
+ ctx.fillStyle=dark?'#e9c46a':'#1d1b19';fitText(ctx,lab,w*.9,w*.115,'700','Inter,sans-serif');ctx.fillText(lab,x+w/2,y+w*.8);
+ ctx.restore();
+}
+function tileOf(s,c,P,i){
+ if(c.type==='free')return {k:'free',label:t('card.free')};
+ var x=tk(c.id),b=s.books[c.id],o={label:x.short,adv:c.type==='adv'};
+ if(b){o.k='book';o.cover=b.cover?coverUrl(b.cover,'M'):''}
+ else if(c.type==='adv'){o.k='adv';o.icon='lock-key';o.label=t('card.advanced')}
+ else{o.k='open';o.icon=x.icon}
+ return o;
+}
+async function drawCardOnCanvas(ctx,s,P,x0,y0,cw,gap){
+ var L=P.L,cols=L.cols;await tileFonts();
+ var imgs=await Promise.all(L.cells.map(function(c){var b=c.id&&s.books[c.id];return b&&b.cover?loadImg(coverUrl(b.cover,'M')):Promise.resolve(null)}));
+ L.cells.forEach(function(c,i){var o=tileOf(s,c,P,i);o.img=imgs[i]&&imgs[i].naturalWidth>20?imgs[i]:null;drawTile(ctx,x0+(i%cols)*(cw+gap),y0+Math.floor(i/cols)*(cw+gap),cw,o)});
+}
 async function drawShare(cv){
  var ctx=cv.getContext('2d'),W=1080,H=1920,P=prog(st);
  try{await document.fonts.load('600 80px Newsreader');await document.fonts.load('800 80px Inter')}catch(e){}
@@ -689,14 +766,8 @@ async function drawShare(cv){
  ctx.fillStyle='#e9c46a';ctx.font='800 170px Inter,sans-serif';ctx.fillText(P.md+'/'+P.total,80,y+130);
  ctx.fillStyle='#e9e4da';ctx.font='500 40px Inter,sans-serif';ctx.fillText(t('share.tasksRead'),84,y+190);
  if(P.ad){ctx.fillStyle='#4a3f33';ctx.fillRect(84,y+230,520,8);ctx.fillStyle='#e9c46a';ctx.fillRect(84,y+230,Math.round(520*P.ad/P.advTotal),8);ctx.fillStyle='#e9e4da';ctx.font='500 30px Inter,sans-serif';ctx.fillText(t('progress.advCount',{done:P.ad,total:P.advTotal}),84,y+278);y+=66}
- var L=P.L,cols=L.cols,gap=14,gw=920,rows0=Math.ceil(L.cells.length/cols),gy=y+240,cw=Math.floor((gw-gap*(cols-1))/cols);cw=Math.min(cw,180,Math.floor((1330-gy)/rows0)-gap);
- var gx=80,imgs=await Promise.all(L.cells.map(function(c){var b=c.id&&st.books[c.id];return b&&b.cover?loadImg(coverUrl(b.cover,'M')):Promise.resolve(null)}));
- L.cells.forEach(function(c,i){
-  var cx=gx+(i%cols)*(cw+gap),cy=gy+Math.floor(i/cols)*(cw+gap),b=c.id&&st.books[c.id];
-    ctx.fillStyle=c.type==='free'||b?'rgba(233,196,106,.9)':c.type==='adv'?'rgba(201,162,74,.16)':'rgba(255,255,255,.12)';
-  ctx.beginPath();ctx.roundRect?ctx.roundRect(cx,cy,cw,cw,12):ctx.rect(cx,cy,cw,cw);ctx.fill();
-  if(imgs[i]){ctx.save();ctx.beginPath();ctx.roundRect?ctx.roundRect(cx,cy,cw,cw,12):ctx.rect(cx,cy,cw,cw);ctx.clip();var iw=imgs[i].width,ih=imgs[i].height,s=Math.max(cw/iw,cw/ih);ctx.drawImage(imgs[i],cx+(cw-iw*s)/2,cy+(cw-ih*s)/2,iw*s,ih*s);ctx.restore()}
- });
+ var L=P.L,cols=L.cols,gap=16,gw=920,rows0=Math.ceil(L.cells.length/cols),gy=y+240,cw=Math.floor((gw-gap*(cols-1))/cols);cw=Math.min(cw,180,Math.floor((1400-gy)/rows0)-gap);
+ await drawCardOnCanvas(ctx,st,P,80,gy,cw,gap);
  var rows=Math.ceil(L.cells.length/cols),by=gy+rows*(cw+gap)+20;
  var bx=80;ctx.font='800 34px Inter,sans-serif';
  [['bingo',P.bingo],['blackout',P.blackout],['mirage',P.mirage]].forEach(function(p){
@@ -729,8 +800,8 @@ async function certCanvas(){
  x.fillStyle=dark?'#fff':'#b3261e';x.font='italic 600 120px Newsreader,serif';var fs=120;while(x.measureText(c.n).width>W-260&&fs>40){fs-=6;x.font='italic 600 '+fs+'px Newsreader,serif'}x.fillText(c.n,W/2,yy+150);
  x.fillStyle=dark?'#e6dcc6':'#3d3a35';x.font='400 44px Newsreader,serif';yy=drawCanvasText(x,c.line,W/2,yy+270,W-400,62);
  if(c.cls==='riku'){
-  var ks=Object.keys(st.books).filter(function(k){return st.books[k].cover}).slice(0,12),im=await Promise.all(ks.map(function(k){return loadImg(coverUrl(st.books[k].cover,'M'))})),cw=Math.min(90,Math.floor((W-340)/Math.max(im.length,1))-10),ch=Math.round(cw*1.5),tot=im.length*(cw+10)-10,sx=(W-tot)/2;
-  im.forEach(function(i,n){if(i)x.drawImage(i,sx+n*(cw+10),yy+30,cw,ch)});yy+=200;
+  var L2=P.L,rows2=Math.ceil(L2.cells.length/L2.cols),tg=10,tw=Math.min(110,Math.floor((W-420-tg*(L2.cols-1))/L2.cols)),gw2=L2.cols*tw+(L2.cols-1)*tg;
+  await drawCardOnCanvas(x,st,P,Math.round((W-gw2)/2),yy+40,tw,tg);yy+=40+rows2*(tw+tg);
  }
  if(c.seal){x.fillStyle='#e9c46a';x.beginPath();x.arc(W/2,yy+130,100,0,7);x.fill();x.fillStyle='#1d1b19';x.font='800 24px Inter,sans-serif';x.fillText(c.seal,W/2,yy+138)}
  var sy=H-260;x.fillStyle=dark?'#fff':'#1d1b19';x.font='italic 600 44px Newsreader,serif';x.fillText(t('app.signature'),330,sy);x.fillText(fmtDate(lastDate()),W-330,sy);

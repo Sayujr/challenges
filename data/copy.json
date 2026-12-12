@@ -443,7 +443,10 @@
   "suggestAsk": "Which book should Riku read for this task?",
   "titleLabel": "Title",
   "authorLabel": "Author",
-  "backBoard": "Back to the tasks"
+  "backBoard": "Back to the tasks",
+  "tagVote": "Vote",
+  "tagVoted": "Voted",
+  "tagSuggest": "Suggest"
  },
  "bookcard": {
   "goodreads": "Goodreads",
@@ -476,7 +479,9 @@
   "subscribeFail": "That did not go through. Please try again in a moment.",
   "subscribeOff": "Signing up is not available right now.",
   "instagram": "Riku on Instagram",
-  "group": "The Goodreads group"
+  "group": "The Goodreads group",
+  "progressNone": "{picked} of {total} books chosen, none finished yet",
+  "progressSome": "{picked} of {total} books chosen, {done} finished"
  },
  "wall": {
   "title": "The wall",
