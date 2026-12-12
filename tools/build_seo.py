@@ -81,7 +81,7 @@ def task_page(i):
     q = re.sub(r'%20', '+', __import__('urllib.parse').parse.quote(x.get('q') or x['short']))
     b += '<div class="sgx"><a href="https://www.goodreads.com/search?q=%s&amp;search_type=lists" rel="noopener"><i class="ph-duotone ph-arrow-square-out"></i>%s</a><a href="https://www.nytimes.com/search?query=%s" rel="noopener"><i class="ph-duotone ph-arrow-square-out"></i>%s</a>' % (q, e(N['goodreads']), q, e(N['nyt']))
     if x.get('blog'): b += '<a href="https://wanderingmirages.wordpress.com/browse-reviews/" rel="noopener"><i class="ph-duotone ph-arrow-square-out"></i>%s</a>' % e(N['blog'])
-    b += '</div></div><a class="cta" href="/#/task/%s">Start the challenge</a>' % e(i)
+    b += '</div></div><a class="cta" href="/#/sizes">Start the challenge</a>'
     page = '<!DOCTYPE html>\n<html lang="en">\n<head>\n' + META + head(title, desc, url(i), ld({
         '@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url(i), 'description': desc,
         'isPartOf': {'@type': 'WebSite', 'name': SITE_NAME, 'url': SITE + '/'}})) + '\n' + HEAD_ASSETS + '\n</head>\n<body>\n<main class="app">' + b + '</main>\n</body>\n</html>\n'
