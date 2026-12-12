@@ -222,7 +222,6 @@ function sStart(){
  h+='<button class="btn3" data-act="joinmirage">'+ic('mountains')+'<span>'+esc(t('start.join'))+'<small>'+esc(t('start.joinSub'))+'</small></span>'+icb('caret-right','ar')+'</button>';
  var w=COPY.start.welcome;
  h+='<div class="cp">'+'<p>'+md(w[0])+'</p>'+(welcomeOpen?w.slice(1).map(function(p){return '<p>'+md(p)+'</p>'}).join(''):'')+'<button class="tg" data-act="welcome" aria-expanded="'+welcomeOpen+'">'+esc(t(welcomeOpen?'start.less':'start.more'))+icb(welcomeOpen?'caret-up':'caret-down')+'</button></div>';
- h+='<div class="facts"><span>'+ic('list-checks')+esc(t('start.facts.tasks'))+'</span><span>'+ic('calendar-blank')+esc(t('start.facts.dates'))+'</span><span>'+ic('headphones')+esc(t('start.facts.audio'))+'</span><span>'+ic('grid-four')+esc(t('start.facts.bingo'))+'</span></div>';
  h+='<div class="rules rc"><button class="tg" data-act="rules" aria-expanded="'+rulesOpen+'">'+esc(t('rules.title'))+icb(rulesOpen?'caret-up':'caret-down')+'</button>'+(rulesOpen?'<ul>'+COPY.rules.items.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>':'')+'</div>';
  return h;
 }
