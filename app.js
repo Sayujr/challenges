@@ -254,6 +254,7 @@ function chips(q,list,key,multi){
 function sMake(){
  if(!draft)newDraft();
  var d=draft;
+ if(!d.list.length&&!d.copyOf){d.n=d.n||12;generate()}
  var h=top(d.copyOf?t('make.copyTitle',{name:d.copyOf}):t('make.title'),'#/');
  function ob(grp,keys){return keys.map(function(k){return [k,t('make.'+grp+'.'+k)]})}
  h+='<div class="st2"><b><i>1</i>'+esc(t('make.q1'))+'</b>'+chips(0,ob('counts',['6','12','21']),'n',false)+'</div>';
@@ -262,8 +263,7 @@ function sMake(){
  h+='<div class="st2"><b><i>4</i>'+esc(t('make.q4'))+'</b>'+chips(0,ob('stretch',['0','1','2']),'stretch',false)+'</div>';
  if(d.list.length){
   h+='<div class="res"><h4>'+esc(t('make.resultTitle',{n:d.list.length}))+'</h4>';
-  d.list.slice(0,6).forEach(function(id){var x=tk(id);if(x)h+='<div class="r"><em>'+ic(x.icon)+'</em>'+esc(x.name)+'</div>'});
-  if(d.list.length>6)h+='<div class="r" style="color:#6b665f">'+esc(t('make.more',{n:d.list.length-6}))+'</div>';
+  d.list.forEach(function(id){var x=tk(id);if(x)h+='<div class="r"><em>'+ic(x.icon)+'</em>'+esc(x.name)+'</div>'});
   h+='<div class="btns"><button data-act="shuffle">'+ic('shuffle')+esc(t('make.shuffle'))+'</button><a href="#/library"><button>'+ic('list-magnifying-glass')+esc(t('make.library'))+'</button></a></div></div>';
   h+='<button class="cta" data-act="startdraft">'+esc(t('make.start'))+'</button>';
  }else{
@@ -318,18 +318,22 @@ function panelHtml(){
  var id=panelId,x=tk(id),b=st.books[id];if(!x||!b)return '';
  return '<div class="scrim" data-act="closepanel"></div><div class="sheet" role="dialog" aria-modal="true"><div class="k">'+esc(x.short)+'</div><h3>'+esc(x.name)+'</h3><div class="pb2">'+thumb(b)+'<div><b>'+esc(b.title)+'</b><span>'+esc(b.author||t('add.unknownAuthor'))+'</span>'+stars(b.stars||0)+'<span>'+esc(t('panel.finished',{date:fmtDate(b.date)}))+'</span></div></div><div class="two"><a class="cta ghost" href="#/add/'+id+'">'+esc(t('panel.change'))+'</a><a class="cta dark" href="#/task/'+id+'">'+esc(t('panel.open'))+'</a></div></div>';
 }
+function sharedBlock(P,sq){
+ var h=draftBox();
+ if(P.bingo)h+='<div class="banner" id="bingo-banner">'+ic('confetti')+'<div>'+esc(t('card.bingoBadge'))+'! <span>'+esc(t('card.bingoLine'))+'</span></div></div>';
+ if(P.blackout&&!P.mirage)h+='<div class="banner">'+ic('medal')+'<div>'+esc(t('card.blackoutBadge'))+'! <span>'+esc(t('card.blackoutLine'))+'</span></div></div>';
+ h+='<div class="wins"><div class="win b'+(P.bingo?' on':'')+'">'+esc(t('card.bingoTile'))+'<small>'+esc(sq?t('card.bingoTileSub'):t('card.bingoTileSubSmall'))+'</small></div><div class="win o'+(P.blackout?' on':'')+'">'+esc(t('card.blackoutTile'))+'<small>'+esc(t('card.blackoutTileSub'))+'</small></div></div>';
+ h+='<div class="bar3 noprint"><a href="#/print">'+ic('printer')+esc(t('card.print'))+'</a><a href="#/share">'+ic('share-network')+esc(t('card.share'))+'</a>'+(FLAGS.firebase?'<button data-act="savepop">'+ic('floppy-disk')+esc(t('card.save'))+'</button>':'')+'</div>';
+ return h;
+}
 function sCard(){
  var P=prog(st),h=top(dname(st),null,st.dr?t('draft.tag'):'');
  h+='<div class="tgls"><div class="tgl" role="group"><button data-act="view" data-v="card" class="on">'+esc(t('card.card'))+'</button><button data-act="view" data-v="list">'+esc(t('card.list'))+'</button></div>';
  h+='<div class="tgl" role="group"><button data-act="compact" data-v="1" class="'+(st.compact?'on':'')+'">'+esc(t('card.compact'))+'</button><button data-act="compact" data-v="0" class="'+(st.compact?'':'on')+'">'+esc(t('card.full'))+'</button></div></div>';
  h+=cardBlock(st,P,st.compact);
- h+=draftBox();
  var sq=P.L.cells.some(function(c){return c.type==='free'});
  h+='<div class="key"><span><b style="background:#fffaf0;border:1.5px solid #e6d8bd"></b>'+esc(t('card.legendMain',{n:P.total}))+'</span>'+(P.advTotal?'<span><b style="background:#1d1b19;border:1.5px solid #c9a24a"></b>'+esc(t('card.legendAdv'))+'</span>':'')+(sq?'<span><b style="background:#e9c46a"></b>'+esc(t('card.legendFree'))+'</span>':'')+'</div>';
- if(P.bingo)h+='<div class="banner" id="bingo-banner">'+ic('confetti')+'<div>'+esc(t('card.bingoBadge'))+'! <span>'+esc(t('card.bingoLine'))+'</span></div></div>';
- if(P.blackout&&!P.mirage)h+='<div class="banner">'+ic('medal')+'<div>'+esc(t('card.blackoutBadge'))+'! <span>'+esc(t('card.blackoutLine'))+'</span></div></div>';
- h+='<div class="wins"><div class="win b'+(P.bingo?' on':'')+'">'+esc(t('card.bingoTile'))+'<small>'+esc(sq?t('card.bingoTileSub'):t('card.bingoTileSubSmall'))+'</small></div><div class="win o'+(P.blackout?' on':'')+'">'+esc(t('card.blackoutTile'))+'<small>'+esc(t('card.blackoutTileSub'))+'</small></div></div>';
- h+='<div class="bar3 noprint"><a href="#/print">'+ic('printer')+esc(t('card.print'))+'</a><a href="#/share">'+ic('share-network')+esc(t('card.share'))+'</a>'+(FLAGS.firebase?'<button data-act="savepop">'+ic('floppy-disk')+esc(t('card.save'))+'</button>':'')+'</div>';
+ h+=sharedBlock(P,sq);
  h+='<a class="lnk" href="#/rules">'+ic('list-bullets')+esc(t('rules.link'))+'</a>';
  if(st.kind==='kids')h+='<a class="lnk" href="kids/index.html">'+ic('printer')+esc(t('card.kidsPoster'))+'</a>';
  return h+(panelId?panelHtml():'')+nav('card');
@@ -346,6 +350,9 @@ function sList(){
  st.main.filter(tk).forEach(function(id){h+=row(id)});
  var advDone=st.adv.filter(function(id){return tk(id)&&st.books[id]});
  if(advDone.length){h+='<div class="grp">'+esc(t('list.advancedHeading'))+'</div>';advDone.forEach(function(id){h+=row(id)})}
+ var sq2=prog(st).L.cells.some(function(c){return c.type==='free'});
+ h+=sharedBlock(P,sq2);
+ h+='<a class="lnk" href="#/rules">'+ic('list-bullets')+esc(t('rules.link'))+'</a>';
  return h+nav('list');
 }
 function sTask(id){
