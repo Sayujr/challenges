@@ -542,7 +542,7 @@ async function drawShare(cv){
  var y=drawCanvasText(ctx,t('share.card'),80,150,920,80);
  ctx.fillStyle='#e9c46a';ctx.font='800 170px Inter,sans-serif';ctx.fillText(P.md+'/'+P.total,80,y+130);
  ctx.fillStyle='#e9e4da';ctx.font='500 40px Inter,sans-serif';ctx.fillText(t('share.tasksRead'),84,y+190);
- if(P.ad){ctx.fillStyle='#4a3f33';ctx.fillRect(84,y+212,520,8);ctx.fillStyle='#e9c46a';ctx.fillRect(84,y+212,Math.round(520*P.ad/P.advTotal),8);ctx.fillStyle='#e9e4da';ctx.font='500 30px Inter,sans-serif';ctx.fillText(t('progress.advCount',{done:P.ad,total:P.advTotal}),84,y+256);y+=50}
+ if(P.ad){ctx.fillStyle='#4a3f33';ctx.fillRect(84,y+230,520,8);ctx.fillStyle='#e9c46a';ctx.fillRect(84,y+230,Math.round(520*P.ad/P.advTotal),8);ctx.fillStyle='#e9e4da';ctx.font='500 30px Inter,sans-serif';ctx.fillText(t('progress.advCount',{done:P.ad,total:P.advTotal}),84,y+278);y+=66}
  var L=P.L,cols=L.cols,gap=14,gw=920,rows0=Math.ceil(L.cells.length/cols),gy=y+240,cw=Math.floor((gw-gap*(cols-1))/cols);cw=Math.min(cw,180,Math.floor((1330-gy)/rows0)-gap);
  var gx=80,imgs=await Promise.all(L.cells.map(function(c){var b=c.id&&st.books[c.id];return b&&b.cover?loadImg(coverUrl(b.cover,'M')):Promise.resolve(null)}));
  L.cells.forEach(function(c,i){
