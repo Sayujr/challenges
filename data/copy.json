@@ -41,11 +41,11 @@
    "The full list is too much for me, so my own challenge is a shorter version: [see my challenge](#/riku). I used the Mirage Challenge as a jumping-off point to make my own, and you can [make yours from the full set](#/make). You can also challenge friends to join your reading challenge.",
    "Hopefully this makes 2027 a more fun and varied reading year for you!"
   ],
-  "heroTitle": "Riku is reading {n} books for {n} tasks this year.",
+  "heroTitle": "Riku is reading 12 books for his chosen challenge tasks this year.",
   "heroCount": "{done} of {total} read so far",
   "heroNone": "Nothing finished yet, the year starts on 1 January.",
-  "joinSub": "The full list of 21 tasks, for readers who want a harder year.",
-  "makeSub": "Answer four questions and get a list that suits how you read.",
+  "joinSub": "This is the hard mode.",
+  "makeSub": "Choose your own tasks and make the challenge your own.",
   "more": "Read more",
   "less": "Show less",
   "rulesShow": "Show the rules",
@@ -53,7 +53,7 @@
   "heroChosen": "{done} of {total} books chosen so far",
   "heroSee": "See my challenge",
   "joinRiku": "Join my challenge",
-  "joinRikuSub": "Take my twelve tasks and read along with me. You can change the list before you confirm it."
+  "joinRikuSub": "Choose the same 12 tasks as me this year, with your own book picks (or mine!)."
  },
  "sizes": {
   "title": "Choose a size",
@@ -400,5 +400,12 @@
   "dialogNo": "Keep editing",
   "apply": "Use this size",
   "libDone": "Save these tasks"
+ },
+ "vote": {
+  "title": "Help me choose",
+  "help": "Help me choose",
+  "thanks": "Thanks, your vote is in.",
+  "instagram": "You can also vote in my Instagram stories.",
+  "none": "There is nothing to vote on right now."
  }
 }

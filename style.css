@@ -243,3 +243,10 @@ i.ph-duotone,i.ph-bold{line-height:1}
 .top .sub{font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .draftbox{margin:14px 16px;padding:14px;border:1.5px dashed #d8c9a8;border-radius:16px;background:#fffaf0}.draftbox p{margin:0;font:400 14px/1.45 Newsreader,serif;color:#3d3a35}.draftbox .cta{margin:12px 0}
 .draftbox .dl{display:flex;gap:8px;flex-wrap:wrap}.draftbox .dl a,.draftbox .dl button{display:inline-flex;gap:6px;align-items:center;background:#f3ead8;border-radius:99px;padding:8px 12px;font:700 12.5px Inter}.draftbox .dl i{color:var(--red);font-size:15px}
+/* round 6 */
+.hero .hl{display:block;color:#fff}
+.hero .help{display:inline-block;margin-top:12px;border:1.5px solid #e9c46a;color:#e9c46a;border-radius:99px;padding:9px 16px;font:700 13px Inter}
+a.bt2.helpb{display:block;text-align:center;margin:0 0 8px}
+.vl{margin-top:10px}.sg.vt{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#fff}.sg.vt.on{border-color:var(--red);background:#fff6f3}
+.thanks{margin:10px 0 0;font:600 14px Newsreader,serif;color:var(--red)}
+.igline{margin:6px 18px;font:400 14px Newsreader,serif}.igline a{color:var(--red);text-decoration:underline;font-weight:600}

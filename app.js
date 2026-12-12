@@ -3,7 +3,7 @@
 var KEY='wm-challenge-2027';
 var FLAGS={firebase:false};
 var app=document.getElementById('app');
-var COPY,TASKS,CH,TMAP={},RB={},RP={},openRows={},welcomeOpen=false,rulesOpen=false,panelId=null,editLib=false;
+var COPY,TASKS,CH,TMAP={},RB={},RP={},RPOLL={},openRows={},welcomeOpen=false,rulesOpen=false,panelId=null,editLib=false;
 var st=null,draft=null,addS=null,sizeSel='mirage',friend=null,certName='',libQ='',libTheme='all',shareName=null;
 
 /* ---------- helpers ---------- */
@@ -131,10 +131,28 @@ function readWithGo(id,p){
  var done=function(cover){addS={id:id,q:'',results:null,loading:false,err:false,chosen:{title:p.title,author:p.author,cover:cover||0},stars:0,date:today()};location.hash='#/add/'+id};
  fetch('https://openlibrary.org/search.json?limit=1&fields=cover_i&title='+encodeURIComponent(p.title)+'&author='+encodeURIComponent(p.author)).then(function(r){return r.json()}).then(function(j){done(j.docs&&j.docs[0]&&j.docs[0].cover_i)}).catch(function(){done(0)});
 }
+function openPolls(){return ((CH.riku&&CH.riku.main)||[]).filter(function(id){return !RP[id]&&RPOLL[id]&&RPOLL[id].length})}
+function votes(){try{return JSON.parse(localStorage.getItem('wm-votes'))||{}}catch(e){return {}}}
+function submitVote(taskId,idx){
+ var v=votes();v[taskId]=idx;
+ try{localStorage.setItem('wm-votes',JSON.stringify(v))}catch(e){}
+ /* TODO(firebase): when FLAGS.firebase is on, write {taskId, book: RPOLL[taskId][idx].gr_id} to the votes collection here. */
+}
+function sVote(){
+ var h=top(t('vote.title'),'#/'),ids=openPolls(),v=votes();
+ if(!ids.length)return h+'<p class="msg">'+esc(t('vote.none'))+'</p>';
+ ids.forEach(function(id){
+  var x=tk(id),has=v[id]!=null;
+  h+='<div class="td"><div class="sh">'+esc(x.short)+'</div><h2>'+esc(x.name)+'</h2><div class="sgl vl">'+RPOLL[id].map(function(b,i){
+   return '<button class="sg vt'+(v[id]===i?' on':'')+'" data-act="vote" data-id="'+id+'" data-i="'+i+'" aria-pressed="'+(v[id]===i)+'"><img alt="" src="'+grUrl(b.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span>'+(b.gr_avg?'<span class="gr">'+gstars(b.gr_avg)+'<em>'+esc(t('notes.grAvg',{avg:Number(b.gr_avg).toFixed(2)}))+'</em></span>':'')+'</div></button>'}).join('')+'</div>'+(has?'<p class="thanks">'+esc(t('vote.thanks'))+'</p>':'')+'</div>';
+ });
+ h+='<p class="igline"><a target="_blank" rel="noopener" href="https://www.instagram.com/wanderingmirages/">'+esc(t('vote.instagram'))+'</a></p>';
+ return h;
+}
 function heroHtml(){
  var main=(CH.riku&&CH.riku.main)||[],n=main.length,picked=0,done=0,cv='';
  main.forEach(function(id){var p=RP[id];if(p){picked++;if(p.done)done++;cv+='<img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'">'}else cv+='<i></i>'});
- return '<a class="hero" href="#/riku"><h2>'+esc(t('start.heroTitle',{n:n}))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="cv5">'+cv+'</div><div class="seeme">'+esc(t('start.heroSee'))+icb('arrow-right')+'</div></a>';
+ return '<div class="hero"><a class="hl" href="#/riku"><h2>'+esc(t('start.heroTitle',{n:n}))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="cv5">'+cv+'</div><div class="seeme">'+esc(t('start.heroSee'))+icb('arrow-right')+'</div></a>'+(openPolls().length?'<a class="help" href="#/vote">'+esc(t('vote.help'))+'</a>':'')+'</div>';
 }
 function sStart(){
  var h=top(t('start.title'));
@@ -365,7 +383,7 @@ function friendHtml(p){
  main.slice(0,6).forEach(function(i){var x=tk(i),b=d[i];
   h+='<div class="tk">'+(b&&b[0]?'<img alt="" src="'+coverUrl(b[0],'M')+'" onerror="this.remove()">':'<div class="e">'+ic(x.icon)+'</div>')+'<div>'+esc(x.name)+'<small>'+esc(b?(b[1]||''):t('join.notRead'))+'</small></div></div>'});
  if(main.length>6)h+='<div class="moreln">'+esc(t('join.more',{n:main.length-6}))+'</div>';
- h+='<button class="bt" data-act="joinfriend">'+esc(t('join.button',{owner:owner||(p.k==='riku'?t('join.rikuOwner'):ownerLabel)}))+'</button><button class="bt2" data-act="copyfriend">'+esc(t('join.copy'))+'</button></div></div>';
+ h+=(p.k==='riku'&&openPolls().length?'<a class="bt2 helpb" href="#/vote">'+esc(t('vote.help'))+'</a>':'')+'<button class="bt" data-act="joinfriend">'+esc(t('join.button',{owner:owner||(p.k==='riku'?t('join.rikuOwner'):ownerLabel)}))+'</button><button class="bt2" data-act="copyfriend">'+esc(t('join.copy'))+'</button></div></div>';
  h+='<div class="h3s">'+esc(t('join.otherTitle'))+'</div><div class="sidec"><a class="sc" href="#/sizes">'+ic('star')+'<b>'+esc(t('join.otherMirage'))+'</b><span>'+esc(t('join.otherMirageLine'))+'</span></a><a class="sc" href="#/make" data-act="newdraft">'+ic('sliders-horizontal')+'<b>'+esc(t('join.otherMake'))+'</b><span>'+esc(t('join.otherMakeLine'))+'</span></a></div>';
  return h;
 }
@@ -537,6 +555,7 @@ function render(){
   case 'finish':html=sFinish();break;
   case 'certificate':html=sCert();break;
   case 'print':html=sPrint();break;
+  case 'vote':html=sVote();break;
   case 'riku':friend={v:1,k:'riku',o:'Riku',m:CH.riku.main,a:[],d:{}};html=friendHtml(friend);break;
   case 'join':
    try{friend=b64d(arg);if(!friend||!Array.isArray(friend.m))throw 0;html=friendHtml(friend)}catch(e){friend=null;html=top(t('app.title'))+'<p class="msg">'+esc(t('join.bad'))+'</p><a class="cta" href="#/">'+esc(t('app.home'))+'</a>'}
@@ -578,6 +597,7 @@ app.addEventListener('click',function(e){
  if(a==='confirmdraft'){confirmDraft();return}
  if(a==='applylib'){applyLib();return}
  if(a==='edittasks'){newDraft();draft.list=st.main.slice();editLib=true;location.hash='#/library';return}
+ if(a==='vote'){submitVote(d.id,Number(d.i));render();return}
  if(a==='closepanel'){panelId=null;render();return}
  if(a==='welcome'){welcomeOpen=!welcomeOpen;render();return}
  if(a==='rules'){rulesOpen=!rulesOpen;render();return}
@@ -627,8 +647,8 @@ window.addEventListener('hashchange',onHash);
 window.addEventListener('afterprint',function(){document.body.classList.remove('printcert')});
 
 /* ---------- boot ---------- */
-Promise.all(['data/copy.json','data/tasks.json','data/challenges.json','data/riku-books.json','data/riku-picks.json'].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})})).then(function(a){
- COPY=a[0];TASKS=a[1].tasks;CH=a[2];RB=a[3];RP=a[4];
+Promise.all(['data/copy.json','data/tasks.json','data/challenges.json','data/riku-books.json','data/riku-picks.json','data/riku-polls.json'].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})})).then(function(a){
+ COPY=a[0];TASKS=a[1].tasks;CH=a[2];RB=a[3];RP=a[4];RPOLL=a[5];
  TASKS.forEach(function(x){TMAP[x.id]=x});
  CH.kids.kidsTasks.forEach(function(x){TMAP[x.id]=x;});
  st=loadState();
