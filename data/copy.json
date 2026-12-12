@@ -1,0 +1,328 @@
+{
+ "app": {
+  "title": "The 2027 Reading Challenge",
+  "back": "Back",
+  "home": "Home",
+  "loading": "Loading the challenge.",
+  "loadError": "The challenge data could not be loaded. Please check your connection and reload the page.",
+  "tabs": {
+   "card": "Card",
+   "list": "List",
+   "progress": "Progress"
+  },
+  "signature": "Riku Sayuj",
+  "host": "Host"
+ },
+ "names": {
+  "mirage": "The Mirage Challenge",
+  "riku": "Riku's challenge",
+  "12": "The twelve-task challenge",
+  "6": "The starter six",
+  "kids": "Kids Book Bingo",
+  "custom": "My 2027 challenge",
+  "friend": "{owner}'s challenge",
+  "anonOwner": "A friend"
+ },
+ "start": {
+  "title": "The 2027 Reading Challenge",
+  "p1": "Every December I put together a list of reading tasks for the year ahead. This year there are 21, about two a month, and each one is meant to lead you to a book you might not have found on your own.",
+  "p2": "You can take my list as it is, choose a smaller size, or build a list of your own. Audiobooks, graphic novels and rereads all count, and one book can cover more than one task.",
+  "facts": {
+   "tasks": "21 tasks",
+   "dates": "Jan to Dec 2027",
+   "audio": "Audiobooks count",
+   "bingo": "Bingo or checklist"
+  },
+  "join": "Join the Mirage Challenge",
+  "see": "See Riku's books",
+  "make": "Make your own",
+  "resume": "Continue my challenge",
+  "resumeSub": "{name}, {done} of {total} tasks done"
+ },
+ "sizes": {
+  "title": "Choose a size",
+  "mirage": {
+   "label": "The Mirage Challenge",
+   "line": "The full list of 21 tasks, with three advanced squares waiting on the card."
+  },
+  "12": {
+   "label": "Twelve tasks",
+   "line": "A gentler list with one task for each month of the year."
+  },
+  "6": {
+   "label": "The starter six",
+   "line": "Six tasks for anyone who reads a few books a year."
+  },
+  "kids": {
+   "label": "Read with kids",
+   "line": "Twelve picture book and read-aloud tasks to share with children."
+  },
+  "unit": "tasks",
+  "start": "Start this challenge"
+ },
+ "make": {
+  "title": "Make your own",
+  "q1": "How many books?",
+  "q2": "What do you like?",
+  "q3": "How do you read?",
+  "q4": "How much stretch?",
+  "counts": {
+   "6": "6",
+   "12": "12",
+   "21": "21"
+  },
+  "likes": {
+   "literary": "Literary",
+   "scifi": "Sci-fi",
+   "history": "History",
+   "science": "Science",
+   "crime": "Crime",
+   "memoir": "Memoir",
+   "india": "India"
+  },
+  "ways": {
+   "paper": "Paper",
+   "audio": "Audiobooks",
+   "short": "Short books",
+   "kids": "With kids"
+  },
+  "stretch": {
+   "0": "Comfy",
+   "1": "A little",
+   "2": "Push me"
+  },
+  "resultTitle": "Your {n}-task challenge",
+  "more": "and {n} more",
+  "shuffle": "Shuffle",
+  "library": "Browse the task library",
+  "start": "Start this challenge",
+  "emptyTitle": "Your list will appear here",
+  "copyTitle": "Change a copy of {name}"
+ },
+ "library": {
+  "title": "Task library",
+  "search": "Search tasks, such as poetry or India",
+  "all": "All",
+  "themes": {
+   "world": "Around the world",
+   "moods": "Moods and moments",
+   "classics": "Classics",
+   "people": "People and places",
+   "reading": "Reading and genres",
+   "kids": "Reading with kids"
+  },
+  "count": "Your list has",
+  "countUnit": "{n} tasks",
+  "done": "Done",
+  "add": "Add this task",
+  "remove": "Take this task out",
+  "none": "No task matches that search."
+ },
+ "card": {
+  "compact": "Compact",
+  "full": "Full",
+  "card": "Card",
+  "list": "List",
+  "free": "Free",
+  "freeFull": "Free square, any book",
+  "advanced": "Advanced",
+  "legendMain": "{n} tasks",
+  "legendAdv": "3 advanced",
+  "legendFree": "Free",
+  "bingoBadge": "Bingo",
+  "bingoLine": "You finished a line.",
+  "blackoutBadge": "Blackout",
+  "blackoutLine": "Every task on the card is done.",
+  "bingoTile": "Bingo",
+  "bingoTileSub": "Any full line",
+  "bingoTileSubSmall": "Any full row or column",
+  "blackoutTile": "Blackout",
+  "blackoutTileSub": "Every task on the card",
+  "print": "Print",
+  "share": "Share",
+  "save": "Save",
+  "progress": "See my progress",
+  "kidsPoster": "Open the printable poster"
+ },
+ "list": {
+  "title": "My checklist",
+  "count": "{done} of {total} read",
+  "notRead": "Not read yet",
+  "stars": "{n} out of 5 stars",
+  "advancedHeading": "Advanced tasks"
+ },
+ "task": {
+  "title": "Task {n}",
+  "yourPick": "Your pick",
+  "add": "Add a book",
+  "change": "Change the book",
+  "remove": "Remove this book",
+  "noNote": "",
+  "advancedLabel": "Advanced task",
+  "locked": "Advanced task, read at any time during the year.",
+  "covers": "This task can cover up to three tasks from the main list that you have not finished."
+ },
+ "add": {
+  "title": "Add a book",
+  "forTask": "For the task: {task}",
+  "placeholder": "Title of the book",
+  "search": "Search",
+  "searching": "Searching Open Library.",
+  "noResults": "Open Library did not find a match. You can use the title exactly as you typed it.",
+  "offline": "The search could not be reached. You can still use the title exactly as you typed it.",
+  "useTyped": "Use what I typed",
+  "authorPlaceholder": "Author, if you know it",
+  "chosen": "Chosen book",
+  "stars": "Your rating",
+  "starLabel": "{n} stars",
+  "date": "Date finished",
+  "save": "Save this book",
+  "unknownAuthor": "Unknown author",
+  "poweredBy": "Book data and covers from Open Library."
+ },
+ "progress": {
+  "title": "My progress",
+  "levels": {
+   "bingo": "Bingo",
+   "blackout": "Blackout",
+   "mirage": "Mirage"
+  },
+  "mainLabel": "The {n} tasks",
+  "mainCount": "{done} of {total}",
+  "advCount": "{done} of {total} advanced",
+  "bingoDone": "You have finished a line, so you have reached Bingo.",
+  "bingoTodo": "You have not finished a line yet.",
+  "blackoutDone": "Every task on the card is covered, so you have reached Blackout.",
+  "blackoutTodo": "{n} tasks are still open.",
+  "mirageDone": "You finished everything on the card, including the advanced squares.",
+  "mirageTodo": "The advanced squares are still open.",
+  "certificate": "Download my certificate",
+  "finishTitle": "{level}",
+  "share": "Share my card"
+ },
+ "share": {
+  "title": "Share my progress",
+  "card": "My 2027 Reading Challenge",
+  "tasksRead": "tasks read so far",
+  "badgeBingo": "Bingo",
+  "badgeBlackout": "Blackout",
+  "badgeMirage": "Mirage",
+  "latest": "Latest: {book}, for {task}",
+  "hashtag": "#MIRAGECHALLENGE2027",
+  "scan": "Scan to join",
+  "message": "I am reading the 2027 Reading Challenge. Here is my list if you would like to read along.",
+  "button": "Share the picture",
+  "download": "Download the picture",
+  "copyLink": "Copy my challenge link",
+  "copied": "The link is copied to the clipboard.",
+  "linkLabel": "Your challenge link",
+  "downloaded": "The picture has been saved to your device.",
+  "failed": "The picture could not be made on this device.",
+  "shared": "Shared."
+ },
+ "join": {
+  "kicker": "A challenge from a friend",
+  "title": "{owner}'s challenge",
+  "summary": "{total} tasks, {done} done",
+  "notRead": "Not read yet",
+  "more": "and {n} more tasks",
+  "button": "Join {owner}'s challenge",
+  "copy": "Make a copy and change it",
+  "otherTitle": "Other ways to read",
+  "otherMirage": "The Mirage Challenge",
+  "otherMirageLine": "The main list of 21 tasks",
+  "otherMake": "Make your own",
+  "otherMakeLine": "Choose from the task library",
+  "bad": "This link could not be read. It may have been cut short when it was shared.",
+  "alreadyTitle": "You already have a challenge on this device",
+  "alreadyLine": "Joining will replace the one you have now, and the books you added to it will be lost.",
+  "alreadyConfirm": "Replace it and join",
+  "alreadyCancel": "Keep my challenge",
+  "rikuOwner": "Riku",
+  "ownerPrompt": "Your first name for the link",
+  "ownerPlaceholder": "First name"
+ },
+ "finish": {
+  "bingoTitle": "Bingo",
+  "bingoLine": "You finished a line on the 2027 Reading Challenge on {date}.",
+  "blackoutTitle": "Blackout",
+  "blackoutLine": "You finished every task of the 2027 Reading Challenge on {date}.",
+  "mirageTitle": "Mirage",
+  "mirageLine": "You finished the whole card, advanced squares included, on {date}.",
+  "rikuTitle": "Riku's challenge",
+  "rikuLine": "You finished all {n} tasks of Riku's challenge on {date}.",
+  "share": "Share my card",
+  "certificate": "Download my certificate"
+ },
+ "cert": {
+  "title": "Certificate",
+  "kicker": "Wandering Mirages",
+  "heading": "The 2027 Reading Challenge",
+  "record": "This is to record that",
+  "namePlaceholder": "Your name",
+  "nameLabel": "Name for the certificate",
+  "bingoLine": "{name} finished a full line of the 2027 Reading Challenge.",
+  "blackoutLine": "{name} read a book for every one of the {n} tasks this year and completed the full card.",
+  "mirageHeading": "The Mirage Challenge",
+  "mirageLine": "{name} read a book for all twenty-one tasks and all three advanced tasks this year, every square on the card.",
+  "rikuHeading": "I completed Riku's challenge",
+  "rikuLine": "{name} completed all {n} tasks from Riku's challenge.",
+  "rikuSigned": "Signed by the host",
+  "seal": {
+   "bingo": "BINGO",
+   "blackout": "BLACKOUT",
+   "mirage": "MIRAGE"
+  },
+  "dateLabel": "Date",
+  "download": "Download as a picture",
+  "print": "Print the certificate",
+  "kidsHeading": "Super Reader!",
+  "kidsRecord": "This certificate goes to",
+  "kidsLine": "for finishing a whole row of Kids Book Bingo.",
+  "kidsFoot": "Wandering Mirages Kids Book Bingo, 2027",
+  "yourName": "Your name"
+ },
+ "save": {
+  "heading": "Save the challenge?",
+  "line": "Save your challenge to open it on any device you use.",
+  "email": "Save with email",
+  "google": "Save with Google",
+  "code": "Get a private code",
+  "later": "Not now"
+ },
+ "print": {
+  "title": "Print my card",
+  "button": "Print this page",
+  "footer": "wanderingmirages.com, the 2027 Reading Challenge",
+  "nameLine": "Name",
+  "listHeading": "My checklist"
+ },
+ "kids": {
+  "pageTitle": "Kids Book Bingo",
+  "heading": "Kids Book Bingo",
+  "sub": "",
+  "nameLine": "My name:",
+  "footLeft": "wanderingmirages.com",
+  "footRight": "Print at home, free",
+  "paperLabel": "Paper size",
+  "a4": "A4",
+  "letter": "Letter",
+  "printPoster": "Print the poster",
+  "certificateTab": "Certificate",
+  "posterTab": "Poster",
+  "childName": "Child's first name",
+  "childNamePlaceholder": "First name",
+  "books": "Books read",
+  "bookPlaceholder": "Title of a book they read",
+  "addBook": "Add this book",
+  "printCert": "Print the certificate",
+  "back": "Back to the challenge"
+ },
+ "levels": {
+  "bingo": "Bingo",
+  "blackout": "Blackout",
+  "mirage": "Mirage",
+  "none": "Getting started"
+ },
+ "dateLocale": "en-GB"
+}

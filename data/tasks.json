@@ -1,0 +1,716 @@
+{
+ "tasks": [
+  {
+   "id": "1",
+   "name": "Read a novel in translation",
+   "short": "Translated",
+   "icon": "globe-hemisphere-west",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "2",
+   "name": "A book about books",
+   "short": "About books",
+   "icon": "books",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [
+     "paper"
+    ],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "3",
+   "name": "Read a Shakespeare play",
+   "short": "Shakespeare",
+   "icon": "mask-happy",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "4",
+   "name": "Read a book by a Nobel Prize winner",
+   "short": "Nobel",
+   "icon": "medal",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [
+     "paper"
+    ],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "5",
+   "name": "Read something written over a hundred years ago",
+   "short": "Century old",
+   "icon": "hourglass-medium",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary",
+     "history"
+    ],
+    "ways": [
+     "paper"
+    ],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "6",
+   "name": "A book from your birth year",
+   "short": "Your birth year",
+   "icon": "cake",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "7",
+   "name": "A book that takes you to India",
+   "short": "India",
+   "icon": "map-pin",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "india"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "8",
+   "name": "Read a memoir",
+   "short": "Memoir",
+   "icon": "pen-nib",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "memoir"
+    ],
+    "ways": [],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "10",
+   "name": "A book over 600 pages",
+   "short": "Over 600 pages",
+   "icon": "stack",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [
+     "paper"
+    ],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "11",
+   "name": "Science fiction",
+   "short": "Science fiction",
+   "icon": "rocket-launch",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "scifi",
+     "science"
+    ],
+    "ways": [],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "13",
+   "name": "Read a poetry collection",
+   "short": "Poetry",
+   "icon": "moon-stars",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [
+     "short"
+    ],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "15",
+   "name": "A book by a debut author",
+   "short": "Debut",
+   "icon": "plant",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "16",
+   "name": "Read a history book",
+   "short": "History",
+   "icon": "bank",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "history"
+    ],
+    "ways": [
+     "paper"
+    ],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "17",
+   "name": "Read a book about science",
+   "short": "Science",
+   "icon": "atom",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "science"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "18",
+   "name": "Reread a book",
+   "short": "Reread",
+   "icon": "arrows-clockwise",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "19",
+   "name": "A graphic novel",
+   "short": "Graphic novel",
+   "icon": "chat-circle-text",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [
+     "short"
+    ],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "22",
+   "name": "An audiobook",
+   "short": "Audiobook",
+   "icon": "headphones",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [
+     "audio"
+    ],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "23",
+   "name": "A book from a list on this blog",
+   "short": "From this blog",
+   "icon": "bookmark-simple",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "24",
+   "name": "A book adapted to film this year",
+   "short": "On screen this year",
+   "icon": "film-slate",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "63",
+   "name": "Read a book set in Africa",
+   "short": "Africa",
+   "icon": "globe-hemisphere-east",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "64",
+   "name": "Read a book set in South America",
+   "short": "South America",
+   "icon": "compass",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "27",
+   "name": "Read a book from a library near you",
+   "short": "Library",
+   "icon": "buildings",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "28",
+   "name": "Read a book set where you live",
+   "short": "Home",
+   "icon": "house-line",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "31",
+   "name": "Read a collection of short stories",
+   "short": "Short stories",
+   "icon": "notebook",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary",
+     "india"
+    ],
+    "ways": [
+     "short"
+    ],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "34",
+   "name": "A crime novel",
+   "short": "Crime novel",
+   "icon": "magnifying-glass",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "crime"
+    ],
+    "ways": [
+     "audio"
+    ],
+    "stretch": 0
+   }
+  },
+  {
+   "id": "37",
+   "name": "A book by an Indian writer",
+   "short": "Indian writer",
+   "icon": "flower-lotus",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "india"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "39",
+   "name": "A classic you think you already know",
+   "short": "Familiar classic",
+   "icon": "columns",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary",
+     "history"
+    ],
+    "ways": [
+     "paper"
+    ],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "40",
+   "name": "Read a biography",
+   "short": "Biography",
+   "icon": "user-circle",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "history",
+     "memoir"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "41",
+   "name": "A philosophy book",
+   "short": "Philosophy",
+   "icon": "lightbulb",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "science"
+    ],
+    "ways": [],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "42",
+   "name": "A book about a place you want to visit",
+   "short": "Place to visit",
+   "icon": "airplane-tilt",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "43",
+   "name": "Read a book in a genre you usually skip",
+   "short": "New genre",
+   "icon": "shuffle",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "scifi"
+    ],
+    "ways": [],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "45",
+   "name": "A book from a country you have never read",
+   "short": "New country",
+   "icon": "flag",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "67",
+   "name": "A book set in the mountains",
+   "short": "Mountains",
+   "icon": "mountains",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "68",
+   "name": "A book set by a river or the sea",
+   "short": "River or sea",
+   "icon": "waves",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "69",
+   "name": "A book set in a city you have lived in",
+   "short": "A city you know",
+   "icon": "city",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "71",
+   "name": "A book from the diaspora",
+   "short": "Diaspora",
+   "icon": "path",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary",
+     "india"
+    ],
+    "ways": [],
+    "stretch": 2
+   }
+  },
+  {
+   "id": "74",
+   "name": "Read a work of magical realism",
+   "short": "Magical",
+   "icon": "sparkle",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "75",
+   "name": "A book about myths and legends",
+   "short": "Myths and legends",
+   "icon": "tree",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "scifi"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "85",
+   "name": "A book about a family across generations",
+   "short": "Family saga",
+   "icon": "users-three",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [
+     "audio"
+    ],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "A3",
+   "name": "Finish a whole series you started this year",
+   "short": "Finish a series",
+   "icon": "list-numbers",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "A4",
+   "name": "A book you started twice and never finished",
+   "short": "Started twice",
+   "icon": "repeat",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "A5",
+   "name": "A classic of philosophy, read in full",
+   "short": "Philosophy classic",
+   "icon": "scales",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "A6",
+   "name": "A book written before 1700",
+   "short": "Before 1700",
+   "icon": "scroll",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "A8",
+   "name": "An epic poem",
+   "short": "Epic poem",
+   "icon": "sword",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "A11",
+   "name": "A book over a thousand years old",
+   "short": "Over 1,000 years old",
+   "icon": "hourglass-high",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "A14",
+   "name": "A book that has been banned somewhere",
+   "short": "Banned somewhere",
+   "icon": "prohibit",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "A17",
+   "name": "Read a Russian novel over 700 pages",
+   "short": "Big Russian",
+   "icon": "snowflake",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "A18",
+   "name": "A book on a subject you know nothing about",
+   "short": "New subject",
+   "icon": "question",
+   "note": "",
+   "advanced": true
+  },
+  {
+   "id": "90",
+   "name": "Read a retelling of a classic",
+   "short": "Retold",
+   "icon": "arrows-merge",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "91",
+   "name": "Read a book about music",
+   "short": "Music",
+   "icon": "music-notes",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "92",
+   "name": "Read a book on sports",
+   "short": "Sport",
+   "icon": "soccer-ball",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "93",
+   "name": "Read a book by a diaspora writer",
+   "short": "Diaspora",
+   "icon": "airplane-takeoff",
+   "note": "",
+   "advanced": false,
+   "tags": {
+    "likes": [
+     "literary"
+    ],
+    "ways": [],
+    "stretch": 1
+   }
+  },
+  {
+   "id": "A19",
+   "name": "Read a graphic novel over 400 pages",
+   "short": "Big graphic novel",
+   "icon": "chat-circle-text",
+   "note": "",
+   "advanced": true
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kids Book Bingo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf8f2;color:#202e4d;font-family:Inter,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar a,.bar button{font:700 13px Inter;border-radius:99px;padding:9px 14px;background:#efe8db;color:#1d1b19;text-decoration:none;border:0;cursor:pointer}
+.bar .on{background:#1d1b19;color:#fff}.bar .p{background:#b3261e;color:#fff}
+.bar label{font:700 13px Inter;display:flex;gap:6px;align-items:center}
+.sheet{background:#fff8e7;border-radius:16px;padding:clamp(14px,4vw,28px) clamp(12px,4vw,24px);aspect-ratio:210/297;display:flex;flex-direction:column;box-shadow:0 10px 30px -18px #0006}
+.sheet.letter{aspect-ratio:8.5/11}
+.sheet h1{margin:0;text-align:center;font:700 clamp(30px,8vw,44px)/1 Fredoka,Inter;color:#202e4d}
+.sheet .sb{text-align:center;font:600 17px Fredoka,Inter;color:#4a5578;margin:8px 0 18px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1;align-content:center}
+.pc{aspect-ratio:1;border:3px dashed #c9bfae;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 clamp(11px,3.3vw,17px)/1.15 Fredoka,Inter;color:#202e4d;padding:6px;min-width:0}
+.pc i{font-size:clamp(28px,9vw,48px);margin-bottom:6px}
+.nm{margin:20px 6px 0;font:700 20px Fredoka,Inter;border-bottom:3px solid #202e4d;padding-bottom:6px}
+.ft{display:flex;justify-content:space-between;margin:12px 6px 0;font:600 12px Inter;color:#8a8478}
+.cert{background:linear-gradient(180deg,#bde0fe,#fff1c1);padding:20px;border-radius:16px;aspect-ratio:210/297}
+.cert.letter{aspect-ratio:8.5/11}
+.cert .in{background:#fff;border-radius:26px;height:100%;padding:36px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 0 #0001}
+.cert h2{margin:6px 0;font:700 44px/1.05 Fredoka,Inter;color:#202e4d}.cert .cn{font:700 60px/1.05 Fredoka,Inter;color:#ff6b6b;margin:20px 0;word-break:break-word}
+.cert p{margin:0;font:600 20px/1.4 Fredoka,Inter;color:#4a5578}.cert .stars i{font-size:46px;color:#ffd166}
+.books{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0}.books img{width:70px;height:105px;border-radius:6px;object-fit:cover;box-shadow:0 3px 0 #0002}
+.books span{font:600 14px Fredoka,Inter;background:#eef2ff;border-radius:99px;padding:6px 12px}
+.form{background:#fff;border:1px solid #eadfcc;border-radius:14px;padding:14px;margin-bottom:14px}
+.form label{display:block;font:700 13px Inter;margin:6px 0 4px}.form input{width:100%;border:1px solid #e0d6c4;border-radius:10px;padding:10px;font-size:15px}
+.form .row{display:flex;gap:8px}.form .row button{flex:none;background:#1d1b19;color:#fff;border:0;border-radius:10px;padding:0 14px;font:700 13px Inter;cursor:pointer}
+.bl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bl span{font:600 13px Inter;background:#f6f0e4;border-radius:99px;padding:5px 10px}
+[hidden]{display:none!important}
+@media print{body{background:#fff}.noprint{display:none!important}.wrap{max-width:none;padding:0}.sheet,.cert{box-shadow:none;border-radius:0;width:100%;height:100vh;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cert{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style id="pagesize">@page{size:A4;margin:0}</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script>
+(function(){
+var KEY='wm-challenge-2027',COPY,CH,paper='a4',tab=location.hash==='#certificate'?'cert':'poster',childName='',typed=[];
+var root=document.getElementById('root');
+function t(k){return k.split('.').reduce(function(a,x){return a&&a[x]},COPY)||''}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function kidsState(){try{var s=JSON.parse(localStorage.getItem(KEY));return s&&s.kind==='kids'?s:null}catch(e){return null}}
+function render(){
+ var p=t('kids'),h='<div class="bar noprint"><a href="../#/card">'+esc(p.back)+'</a><a href="#poster" class="'+(tab==='poster'?'on':'')+'" data-tab="poster">'+esc(p.posterTab)+'</a><a href="#certificate" class="'+(tab==='cert'?'on':'')+'" data-tab="cert">'+esc(p.certificateTab)+'</a><label>'+esc(p.paperLabel)+'<select id="paper"><option value="a4"'+(paper==='a4'?' selected':'')+'>'+esc(p.a4)+'</option><option value="letter"'+(paper==='letter'?' selected':'')+'>'+esc(p.letter)+'</option></select></label><button class="p" id="pr">'+esc(tab==='poster'?p.printPoster:p.printCert)+'</button></div>';
+ if(tab==='poster'){
+  h+='<div class="sheet '+paper+'"><h1>'+esc(p.heading)+'</h1>'+(p.sub?'<div class="sb">'+esc(p.sub)+'</div>':'')+'<div class="pg">'+CH.kids.kidsTasks.map(function(k){return '<div class="pc"><i class="ph-duotone ph-'+k.icon+'" style="color:'+k.color+'"></i>'+esc(k.name)+'</div>'}).join('')+'</div><div class="nm">'+esc(p.nameLine)+'</div><div class="ft"><span>'+esc(p.footLeft)+'</span><span>'+esc(p.footRight)+'</span></div></div>';
+ }else{
+  var s=kidsState(),covers=[];
+  if(s)Object.keys(s.books||{}).forEach(function(k){var b=s.books[k];if(b.cover)covers.push(b.cover);else typed.indexOf(b.title)<0&&typed.push(b.title)});
+  h+='<div class="form noprint"><label for="cname">'+esc(p.childName)+'</label><input id="cname" value="'+esc(childName)+'" placeholder="'+esc(p.childNamePlaceholder)+'" maxlength="24"><label for="bk">'+esc(p.books)+'</label><div class="row"><input id="bk" placeholder="'+esc(p.bookPlaceholder)+'"><button id="addb">'+esc(p.addBook)+'</button></div><div class="bl">'+typed.map(function(b){return '<span>'+esc(b)+'</span>'}).join('')+'</div></div>';
+  h+='<div class="cert '+paper+'"><div class="in"><div class="stars"><i class="ph-duotone ph-star"></i><i class="ph-duotone ph-star"></i><i class="ph-duotone ph-star"></i></div><h2>'+esc(t('cert.kidsHeading'))+'</h2><p>'+esc(t('cert.kidsRecord'))+'</p><div class="cn" id="cn">'+esc(childName||t('kids.childNamePlaceholder'))+'</div><p>'+esc(t('cert.kidsLine'))+'</p><div class="books">'+covers.slice(0,8).map(function(c){return '<img alt="" src="https://covers.openlibrary.org/b/id/'+c+'-M.jpg">'}).join('')+typed.slice(0,8).map(function(b){return '<span>'+esc(b)+'</span>'}).join('')+'</div><p style="font-size:15px;margin-top:auto">'+esc(t('cert.kidsFoot'))+'</p></div></div>';
+ }
+ root.innerHTML=h;
+ document.getElementById('pagesize').textContent='@page{size:'+(paper==='a4'?'A4':'letter')+';margin:0}';
+ document.getElementById('paper').onchange=function(e){paper=e.target.value;render()};
+ document.getElementById('pr').onclick=function(){window.print()};
+ root.querySelectorAll('[data-tab]').forEach(function(a){a.onclick=function(){tab=a.dataset.tab;setTimeout(render,0)}});
+ var cn=document.getElementById('cname');if(cn)cn.oninput=function(e){childName=e.target.value;document.getElementById('cn').textContent=childName.trim()||t('kids.childNamePlaceholder')};
+ var ab=document.getElementById('addb');if(ab)ab.onclick=function(){var v=document.getElementById('bk').value.trim();if(v){typed.push(v);render()}};
+}
+Promise.all(['../data/copy.json','../data/challenges.json'].map(function(u){return fetch(u).then(function(r){return r.json()})})).then(function(a){COPY=a[0];CH=a[1];document.title=COPY.kids.pageTitle;render()});
+})();
+</script>
+</body>
+</html>
