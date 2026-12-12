@@ -2,7 +2,7 @@
    the app works without it, and wmFB.ready resolves to false when Firebase cannot start. */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,signInAnonymously,onAuthStateChanged,isSignInWithEmailLink,sendSignInLinkToEmail,signInWithEmailLink,linkWithCredential,EmailAuthProvider,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp,getDocs,query,orderBy,limit,where,getCountFromServer,deleteDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp,getDocs,query,orderBy,limit,where,getCountFromServer,deleteDoc,updateDoc,increment} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import {getAnalytics,logEvent,isSupported} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js';
 
 var cfg=window.FIREBASE_CONFIG;
@@ -114,5 +114,16 @@ api.tally=async function(taskId,n){
 api.suggest=async function(taskId,text){await api.anon();await addDoc(collection(db,'suggestions'),{taskId:String(taskId),text:text,createdAt:serverTimestamp()})};
 api.subscribe=async function(email,source){await api.anon();await addDoc(collection(db,'subscribers'),{email:email,createdAt:serverTimestamp(),source:source})};
 
+api.stats=async function(){var s=await getDoc(doc(db,'stats','totals'));return s.exists()?s.data():null};
+api.stat=async function(field){
+  await api.anon();var ref=doc(db,'stats','totals');
+  try{await updateDoc(ref,{[field]:increment(1)})}
+  catch(e){
+    if(e&&e.code==='not-found'){
+      try{await setDoc(ref,{started:0,confirmed:0,finished:0})}catch(e2){}
+      await updateDoc(ref,{[field]:increment(1)});
+    }else throw e;
+  }
+};
 window.wmFB=api;
 api.ready.then(function(ok){window.dispatchEvent(new CustomEvent('wm-fb',{detail:ok}))});

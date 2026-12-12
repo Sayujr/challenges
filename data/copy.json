@@ -55,7 +55,8 @@
   "joinRiku": "Join my challenge",
   "joinRikuSub": "Choose the same 12 tasks as me this year, with your own book picks (or mine!).",
   "signin": "Save or restore my challenge",
-  "wall": "See who has joined"
+  "wall": "See who has joined",
+  "ticker": "{started} readers have started a 2027 challenge"
  },
  "sizes": {
   "title": "Choose a size",

@@ -71,6 +71,25 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // Anonymous totals: public to read. Created once with zeros, then each update raises exactly one counter by 1.
+    match /stats/totals {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['started', 'confirmed', 'finished'])
+        && request.resource.data.keys().hasAll(['started', 'confirmed', 'finished'])
+        && request.resource.data.started == 0
+        && request.resource.data.confirmed == 0
+        && request.resource.data.finished == 0;
+      allow update: if signedIn() && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['started'])
+          && request.resource.data.started == resource.data.started + 1)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmed'])
+          && request.resource.data.confirmed == resource.data.confirmed + 1)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['finished'])
+          && request.resource.data.finished == resource.data.finished + 1));
+      allow delete: if false;
+    }
+
     // The wall: public to read, each entry writable only by its owner.
     match /wall/{id} {
       allow read: if true;

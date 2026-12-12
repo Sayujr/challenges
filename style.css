@@ -380,3 +380,4 @@ a.tile,button.tile{cursor:pointer}
 @media (min-width:900px){.c2 .books{margin-left:0;margin-right:0}.books span{font-size:38px}}
 .g .tile .ck i{font-size:14cqw!important}
 .tb-a .tile.book .tl{letter-spacing:0;font-size:max(6.5px,9.5cqw);padding:3% 2%}.tb-a .tile.book .tl i{font-size:1.15em;margin-right:.2em}
+.ticker{margin:6px 2px;font:600 13px Inter;color:var(--mut,#6b6258)}
