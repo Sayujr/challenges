@@ -319,3 +319,39 @@ a.bt2.helpb{display:block;text-align:center;margin:0 0 8px}
 .wl{padding:0 16px}.wc{font:800 15px Inter;margin:0 0 12px}.wl .in{width:100%;margin:0 0 10px}.wl .lab{margin:0 0 6px}
 .we{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.we b{display:block;font:700 15px Inter}.we span{font-size:12px;color:var(--mute)}.we em{font:700 13px Inter;font-style:normal}
 .we .wp{grid-column:1/3;height:5px;border-radius:9px;background:#f0e8d8}.we .wp i{display:block;height:100%;border-radius:9px;background:var(--red)}.we.me b::after{content:" \2605";color:var(--gold)}
+
+/* round 14: site bar and desktop width */
+.sitebar{background:var(--ink);color:#fff}
+.sitebar .bi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;height:36px}
+.sitebar .br{font:600 15px Newsreader,serif;white-space:nowrap;letter-spacing:.01em}
+.sitebar nav{display:flex;gap:14px;align-items:center}
+.sitebar nav a{font:700 11.5px Inter;color:#e9e4da;white-space:nowrap}.sitebar nav a:hover{color:var(--gold)}
+.sitebar nav .dk{display:none}
+@media (max-width:420px){.sitebar .bi{padding:0 10px;gap:6px}.sitebar .br{font-size:13.5px}.sitebar nav{gap:9px}.sitebar nav a{font-size:10.5px}}
+@media (min-width:700px){.sitebar .bi{height:44px}.sitebar nav a{font-size:13px}.sitebar nav{gap:22px}.sitebar nav .dk{display:inline}}
+@media print{.sitebar{display:none}}
+@media (min-width:900px){
+ .app:has(.wide){max-width:1100px}
+ .app:has(.wide) .top{padding-left:24px;padding-right:24px}
+ /* start */
+ .sgrid{display:grid;grid-template-columns:460px 1fr;grid-template-rows:auto 1fr;column-gap:32px;padding:0 24px;align-items:start}
+ .shero{grid-column:1;grid-row:1/span 2}.sres{grid-column:2;grid-row:1}.srest{grid-column:2;grid-row:2}
+ .sgrid:not(:has(.sres)) .shero{grid-row:1}.sgrid:not(:has(.sres)) .srest{grid-row:1}
+ .sgrid .hero,.sgrid .btn3,.sgrid .cp,.sgrid .rules{margin-left:0;margin-right:0}.sgrid .btn3{width:100%}
+ .sgrid .hero{padding:24px 22px}.sgrid .hero h2{font-size:30px}.sgrid .hero .cv5 img,.sgrid .hero .cv5 i{width:56px;height:84px}
+ /* card */
+ .c2{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:32px;padding:0 24px;align-items:start}
+ .c1{min-width:0}.c3{min-width:0;padding-top:8px}.c2 .tgls,.c2 .g,.c2 .key{margin-left:0;margin-right:0}
+ .c3 .draftbox,.c3 .wins,.c3 .bar3,.c3 .banner,.c3 .lnk{margin-left:0;margin-right:0}
+ /* list */
+ .lgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start;padding:0 24px}
+ .app:has(.lgrid) .prog,.app:has(.lgrid) .cnt,.app:has(.lgrid) .grp{margin-left:24px;margin-right:24px}
+ .app:has(.lgrid) .wins,.app:has(.lgrid) .bar3,.app:has(.lgrid) .draftbox,.app:has(.lgrid) .banner,.app:has(.lgrid) .lnk{margin-left:24px;margin-right:24px}
+ /* task */
+ .td{margin-left:24px;margin-right:24px}
+ .tdc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+ .tdr .sgh{margin-top:2px}
+ .app:has(.tdc) .mine,.app:has(.tdc) .cta{max-width:420px;margin-left:24px}
+ .app:has(.tdc) .mine{margin-bottom:10px}
+ .rkpage{grid-template-columns:400px 1fr;padding:0 24px}
+}

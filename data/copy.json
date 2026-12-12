@@ -243,7 +243,8 @@
   "grDone": "{i}. {task}: {title}{by} (finished {date})",
   "grOpen": "{i}. {task}: still choosing",
   "grCount": "{k} of {n} read so far.",
-  "grTrack": "Track yours: https://challenges.wanderingmirages.com"
+  "grTrack": "Track yours: https://challenges.wanderingmirages.com",
+  "openGroup": "Open the Goodreads group"
  },
  "join": {
   "kicker": "A challenge from a friend",
@@ -455,7 +456,9 @@
  },
  "links": {
   "instagram": "https://www.instagram.com/wanderingmirages/",
-  "group": ""
+  "group": "https://www.goodreads.com/group/show/7284245-the-mirage-reading-challenge-2027",
+  "site": "https://wanderingmirages.wordpress.com/",
+  "kids": "kids/index.html"
  },
  "rk": {
   "progress": "{done} of {total} finished, {reading} being read now and {open} still being chosen.",
@@ -523,5 +526,12 @@
   "signedIn": "Signed in as {email}.",
   "signOut": "Sign out",
   "fail": "That did not work. Please try again in a moment."
+ },
+ "bar": {
+  "brand": "Wandering Mirages",
+  "blog": "Blog",
+  "kids": "Kids Book Bingo",
+  "vote": "Help me choose",
+  "group": "Goodreads group"
  }
 }
