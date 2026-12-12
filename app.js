@@ -2,7 +2,7 @@
 'use strict';
 var KEY='wm-challenge-2027';
 /* Bingo tile style for a tile with a book: 'a' cover fills the tile under a dark label strip, 'b' cover sits inside the cream tile with the label below. Preview with ?tile=a or ?tile=b. */
-var TILE_BOOK=(new URLSearchParams(location.search).get('tile')||'b')==='a'?'a':'b';
+var TILE_BOOK=(new URLSearchParams(location.search).get('tile')||'a')==='b'?'b':'a';
 document.body.classList.add('tb-'+TILE_BOOK);
 var FLAGS={firebase:true};
 var fbOk=false,siteTally={},tallyBusy={},wallList=null,wallBusy=false,siMsg='',siBusy=false,remoteHas=null,syncT=null,sgDone={};
@@ -336,7 +336,7 @@ function sLibrary(){
 function tileHtml(o){
  var tag=o.tag||'div',c='tile '+o.k+(o.adv?' adv':'')+(o.cls?' '+o.cls:''),inner='';
  if(o.k==='free')inner='<span class="tl">'+esc(o.label)+'</span>';
- else if(o.k==='book')inner='<span class="cvw"><span class="fb">'+esc(o.title||'')+'</span>'+(o.cover?'<img alt="" loading="lazy" src="'+esc(o.cover)+'" onerror="this.remove()">':'')+'</span><span class="tl">'+esc(o.label)+'</span>';
+ else if(o.k==='book')inner='<span class="cvw"><span class="fb">'+esc(o.title||'')+'</span>'+(o.cover?'<img alt="" loading="lazy" src="'+esc(o.cover)+'" onerror="this.remove()">':'')+'</span><span class="tl">'+(o.icon?ic(o.icon):'')+esc(o.label)+'</span>';
  else inner=ic(o.icon)+'<span class="tl">'+esc(o.label)+'</span>';
  if(o.badge)inner+='<span class="bd '+(o.badgeCls||'')+'">'+esc(o.badge)+'</span>';
  return '<'+tag+' class="'+c+'"'+(o.attrs||'')+'>'+inner+'</'+tag+'>';
@@ -346,7 +346,7 @@ function rikuTiles(mode){
  var main=((CH.riku&&CH.riku.main)||[]).filter(tk),v=votes(),h='';
  main.forEach(function(id){
   var x=tk(id),p=RP[id],S=rkStatus(id);
-  if(p){h+=tileHtml({k:'book',label:x.short,title:p.title,cover:grUrl(p.cover),cls:S.k==='done'?'fin':'',attrs:pickAttr(p,id)});return}
+  if(p){h+=tileHtml({k:'book',icon:x.icon,label:x.short,title:p.title,cover:grUrl(p.cover),cls:S.k==='done'?'fin':'',attrs:pickAttr(p,id)});return}
   var poll=(RPOLL[id]||[]).length,href='#/vote/'+(poll?'':'sg/')+id,o={k:'open',icon:x.icon,label:x.short};
   if(mode==='mini'){o.tag='a';o.attrs=' href="'+href+'"'}
   if(mode==='board'){o.tag='a';o.attrs=' href="'+href+'"';
@@ -359,7 +359,7 @@ function cardCell(s,c,i,P,compact){
  if(c.type==='free')return tileHtml({k:'free',tag:'div',label:t('card.free')});
  var x=tk(c.id),b=s.books[c.id],o={tag:'button',label:compact?x.short:x.name,attrs:' data-act="open" data-id="'+c.id+'" aria-label="'+esc(c.type==='adv'&&!b?t('card.advanced'):x.name)+'"',cls:(P.hit[i]?'line':'')+(panelId===c.id?' sel':'')};
  if(c.type==='adv'){o.adv=true;if(!b){o.k='adv';o.icon='lock-key';o.label=t('card.advanced')}}
- if(b){o.k='book';o.label=x.short;o.title=b.title;o.cover=b.cover?coverUrl(b.cover,'M'):'';o.attrs+=sbAttr(b,1)}
+ if(b){o.k='book';o.icon=x.icon;o.label=x.short;o.title=b.title;o.cover=b.cover?coverUrl(b.cover,'M'):'';o.attrs+=sbAttr(b,1)}
  else if(c.type!=='adv'){o.k='open';o.icon=x.icon}
  return tileHtml(o);
 }
@@ -727,7 +727,11 @@ function drawTile(ctx,x,y,w,o){
    if(o.img){var iw=o.img.width,ih=o.img.height,sc=Math.max(w/iw,w/ih);ctx.drawImage(o.img,x+(w-iw*sc)/2,y+(w-ih*sc)/2,iw*sc,ih*sc)}else{ctx.fillStyle='#f3dcd6';ctx.fillRect(x,y,w,w)}
    var sh=w*.2;ctx.fillStyle='rgba(20,17,15,.82)';ctx.fillRect(x,y+w-sh,w,sh);
    ctx.restore();
-   ctx.fillStyle='#fff';fitText(ctx,lab.toUpperCase(),w*.92,w*.095,'700','Inter,sans-serif');ctx.fillText(lab.toUpperCase(),x+w/2,y+w-sh/2+w*.035);
+   var ut=lab.toUpperCase(),isz2=w*.12,iw3=o.icon?isz2*1.25:0;
+   ctx.font='700 '+(w*.095)+'px Inter,sans-serif';fitText(ctx,ut,w*.92-iw3,w*.095,'700','Inter,sans-serif');
+   var tw2=ctx.measureText(ut).width,sx2=x+(w-(tw2+iw3))/2,ty=y+w-sh/2+w*.035;
+   if(o.icon){var cc=iconChars(o.icon);ctx.textAlign='left';ctx.font=isz2+'px "Phosphor-Duotone"';ctx.fillStyle='#e9c46a';ctx.globalAlpha=.3;ctx.fillText(cc[0],sx2,ty);ctx.globalAlpha=1;ctx.fillText(cc[1],sx2,ty);ctx.font='700 '+Math.round(w*.095)+'px Inter,sans-serif';fitText(ctx,ut,w*.92-iw3,w*.095,'700','Inter,sans-serif')}
+   ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(ut,sx2+iw3,ty);ctx.textAlign='center';
   }else{
    var ch=w*.64,cw=ch*2/3,cx=x+(w-cw)/2,cy=y+w*.08;
    ctx.save();ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=6*k;ctx.shadowOffsetY=2*k;ctx.fillStyle='#f3dcd6';ctxRR(ctx,cx,cy,cw,ch,3*k);ctx.fill();ctx.restore();
@@ -746,7 +750,7 @@ function drawTile(ctx,x,y,w,o){
 }
 function tileOf(s,c,P,i){
  if(c.type==='free')return {k:'free',label:t('card.free')};
- var x=tk(c.id),b=s.books[c.id],o={label:x.short,adv:c.type==='adv'};
+ var x=tk(c.id),b=s.books[c.id],o={label:x.short,adv:c.type==='adv',icon:x.icon};
  if(b){o.k='book';o.cover=b.cover?coverUrl(b.cover,'M'):''}
  else if(c.type==='adv'){o.k='adv';o.icon='lock-key';o.label=t('card.advanced')}
  else{o.k='open';o.icon=x.icon}

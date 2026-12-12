@@ -359,3 +359,6 @@ a.tile,button.tile{cursor:pointer}
 @media (min-width:900px){.rkL .rmini .g{margin:0}.sgrid .hero .hcard .g{gap:6px}}
 .cvs{display:block}.cvs .g{width:100%}
 .cvs .tile.line{box-shadow:none}
+
+.tb-b .tile.book .tl i{display:none}
+.tb-a .tile.book .tl{white-space:nowrap;display:block;text-overflow:ellipsis}.tb-a .tile.book .tl i{display:inline-block;font-size:1.25em;color:var(--gold);vertical-align:-.2em;margin-right:.3em}
