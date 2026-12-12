@@ -117,13 +117,9 @@ api.subscribe=async function(email,source){await api.anon();await addDoc(collect
 api.stats=async function(){var s=await getDoc(doc(db,'stats','totals'));return s.exists()?s.data():null};
 api.stat=async function(field){
   await api.anon();var ref=doc(db,'stats','totals');
-  try{await updateDoc(ref,{[field]:increment(1)})}
-  catch(e){
-    if(e&&e.code==='not-found'){
-      try{await setDoc(ref,{started:0,confirmed:0,finished:0})}catch(e2){}
-      await updateDoc(ref,{[field]:increment(1)});
-    }else throw e;
-  }
+  var cur=await getDoc(ref);
+  if(!cur.exists()){try{await setDoc(ref,{started:0,confirmed:0,finished:0})}catch(e){}}
+  await updateDoc(ref,{[field]:increment(1)});
 };
 window.wmFB=api;
 api.ready.then(function(ok){window.dispatchEvent(new CustomEvent('wm-fb',{detail:ok}))});
