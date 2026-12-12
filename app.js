@@ -156,8 +156,11 @@ function grPost(){
 }
 function sugg(){try{return JSON.parse(localStorage.getItem('wm-suggest'))||{}}catch(e){return {}}}
 function tallyFor(taskId){
- /* TODO(firebase): when FLAGS.firebase is on, return vote counts per candidate index here and the bars below will show. */
- return null;
+ /* TODO(firebase): when FLAGS.firebase is on, set site[i] to the number of site votes for candidate i. Until then the tally stays hidden. */
+ var site=null;
+ if(!site)return null;
+ var c=RPOLL[taskId],tot=0,n=c.map(function(b,i){var k=(site[i]||0)+(b.ig||0);tot+=k;return k});
+ return tot?n.map(function(k){return Math.round(100*k/tot)}):null;
 }
 var suggestOpen=false;
 function sVote(arg){
