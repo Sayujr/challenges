@@ -5,7 +5,7 @@
    "name": "Read a novel in translation",
    "short": "Translated",
    "icon": "globe-hemisphere-west",
-   "note": "Reading a book in translation opens up writers and places that English-language shelves rarely reach. The translator shapes how the book sounds, so it is worth noticing their name on the cover.",
+   "note": "Reading a book in translation opens up writers and places that English-language shelves rarely reach. My reviews of translated books are linked below.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -23,7 +23,13 @@
     "42205",
     "678974"
    ],
-   "blog": true
+   "blog": true,
+   "links": [
+    {
+     "label": "My translated picks",
+     "url": "https://wanderingmirages.wordpress.com/hand-picked/translated/"
+    }
+   ]
   },
   {
    "id": "2",
@@ -57,7 +63,7 @@
    "name": "Read a Shakespeare play",
    "short": "Shakespeare",
    "icon": "mask-happy",
-   "note": "A play is meant to be heard, so it helps to read it aloud or watch a staged version alongside the text. Shakespeare is a good place to start because the language rewards a slow second look.",
+   "note": "A play is meant to be heard, so it helps to read it aloud or watch a staged version alongside the text. Shakespeare is a good place to start, because most of the plays are amazing!",
    "advanced": true,
    "q": "Shakespeare plays",
    "suggest": [
@@ -75,7 +81,7 @@
    "name": "Read a book by a Nobel Prize winner",
    "short": "Nobel",
    "icon": "medal",
-   "note": "Nobel winners span every continent and a century of changing styles. The prize is a reasonable shortcut to writers who shaped how their own language is written.",
+   "note": "Nobel winners span every continent and a century of changing styles. They have shaped the literary landscape we live in.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -102,7 +108,7 @@
    "name": "Read something written over a hundred years ago",
    "short": "Century old",
    "icon": "hourglass-medium",
-   "note": "A book that has stayed in print for over a hundred years has usually earned it. You also get to see which worries and jokes have not changed at all.",
+   "note": "Call it the Lindy effect: a book that has stayed in print for over a hundred years has usually earned it.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -146,7 +152,7 @@
    "name": "A book that takes you to India",
    "short": "India",
    "icon": "map-pin",
-   "note": "Indian writing is wide, from vernacular fiction in translation to history and essays. Pick a book where India is the setting and the subject, not just the backdrop.",
+   "note": "Indian writing is wide, from vernacular fiction in translation to history and essays. Pick a book where India is the setting and the subject.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -245,7 +251,7 @@
    "name": "Read a poetry collection",
    "short": "Poetry",
    "icon": "moon-stars",
-   "note": "Poetry is short but dense, so a few poems read slowly are enough for a sitting. A single collection is easy to finish and easy to return to.",
+   "note": "Poetry is short but dense, so read a few poems slowly at every sitting. A single collection is easy to finish and easy to return to.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -290,7 +296,7 @@
    "name": "Read a history book",
    "short": "History",
    "icon": "bank",
-   "note": "History gives your reading of everything else a floor to stand on. Choose a period or place you know little about and let the book fill it in.",
+   "note": "History gives your reading of everything else a floor to stand on. Choose a period or place you know little about, or one you are curious about, and let the book fill it in.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -342,7 +348,7 @@
    "name": "Reread a book",
    "short": "Reread",
    "icon": "arrows-clockwise",
-   "note": "A reread shows you how much a book stays the same and how much you have changed. It also asks you to choose, honestly, which books are worth another year of your life.",
+   "note": "A reread shows you how much a book stays the same and how much you have changed.",
    "advanced": false,
    "tags": {
     "likes": [],
@@ -442,7 +448,7 @@
    "name": "Read a book set in Africa",
    "short": "Africa",
    "icon": "globe-hemisphere-east",
-   "note": "Africa is a continent of more than fifty countries and the shelves in the West show only a small part of it. A book set there, ideally by someone who lives or has lived there, widens the map.",
+   "note": "Africa is a continent of more than fifty countries, and the shelves in the West show only a small part of it. A book set there, ideally by someone who lives or has lived there, widens the map.",
    "advanced": false,
    "tags": {
     "likes": [],
@@ -463,7 +469,7 @@
    "name": "Read a book set in South America",
    "short": "South America",
    "icon": "compass",
-   "note": "South American writers gave the world some of its most inventive fiction and poetry. A single book is enough to see why so many later writers wrote in their shadow.",
+   "note": "South American writers gave the world some of its most inventive fiction and poetry. Personally, I need to read more from there; the ones I have read are below.",
    "advanced": false,
    "tags": {
     "likes": [],
@@ -486,7 +492,7 @@
    "name": "Read a book from a library near you",
    "short": "Library",
    "icon": "buildings",
-   "note": "Borrowing a book from a library near you costs nothing and lets you take a chance on something you might not buy. It also keeps a local shelf alive.",
+   "note": "Borrowing a book from a library near you costs nothing and lets you take a chance on something you might not buy. Support your local library!",
    "advanced": false,
    "tags": {
     "likes": [],
@@ -625,7 +631,7 @@
    "name": "Read a biography",
    "short": "Biography",
    "icon": "user-circle",
-   "note": "A biography lets you spend a few hundred pages inside one person's decisions and see how much of a life comes down to timing. The good ones are careful about what they cannot know.",
+   "note": "A biography is someone else's account of a life, unlike a memoir, so it can see what its subject could not. The good ones are careful about what they cannot know.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -817,7 +823,7 @@
    "name": "Read a work of magical realism",
    "short": "Magical",
    "icon": "sparkle",
-   "note": "Magical realism treats the impossible as ordinary, which lets a book say true things about history and family in a strange voice. It rewards patience in the first fifty pages.",
+   "note": "Magical realism treats the impossible as ordinary, which lets a book say true things about history and family in a strange voice. It rewards patience in the first fifty pages. My favourites have been One Hundred Years of Solitude, Love in the Time of Cholera and Midnight's Children.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -992,7 +998,7 @@
    "name": "Read a Russian novel over 700 pages",
    "short": "Big Russian",
    "icon": "snowflake",
-   "note": "A Russian novel of this size is a long commitment, and many readers find it worth every page. A cast list and a steady few chapters a day make it manageable.",
+   "note": "A Russian novel of this size is a long commitment, and many readers find it worth every page. A cast list and a steady few chapters a day make it manageable; some cast lists and reading guides are linked below.",
    "advanced": true,
    "q": "Russian novels",
    "suggest": [
@@ -1000,7 +1006,13 @@
     "7135",
     "152"
    ],
-   "blog": true
+   "blog": true,
+   "links": [
+    {
+     "label": "Cast lists and reading guides",
+     "url": "https://www.google.com/search?q=Russian+novel+character+list+reading+guide"
+    }
+   ]
   },
   {
    "id": "A18",
@@ -1018,7 +1030,7 @@
    "name": "Read a retelling of a classic",
    "short": "Retold",
    "icon": "arrows-merge",
-   "note": "A retelling puts an old story in a new voice, often giving the minor characters the chance to speak. It is best read with some memory of the original.",
+   "note": "A retelling puts an old story in a new voice, often giving the minor characters the chance to speak.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -1040,7 +1052,7 @@
    "name": "Read a book about music",
    "short": "Music",
    "icon": "music-notes",
-   "note": "Music shows up in books as subject, structure and sound, from a musician's life to a novel built like a piece. A book about music can make you hear something you have been ignoring.",
+   "note": "Some of the best writing about music comes from people who played it, and some from people who simply listened very closely. Either way, a good one sends you back to the music.",
    "advanced": false,
    "tags": {
     "likes": [],
@@ -1104,7 +1116,7 @@
    "name": "Read a graphic novel over 400 pages",
    "short": "Big graphic novel",
    "icon": "chat-circle-text",
-   "note": "A graphic novel over four hundred pages is a serious book with images, often a complete story or a collected run. It is a good choice for a month when you want to read long but look at something.",
+   "note": "A graphic novel over four hundred pages is a serious book with pictures, often a complete story or a collected run. It suits a month when you want to read long but also look at something.",
    "advanced": true,
    "q": "long graphic novels",
    "suggest": [

@@ -42,10 +42,10 @@
    "The full list is too much for me, so my own challenge is a shorter version: [see my challenge](#/riku). I used the Mirage Challenge as a jumping-off point to make my own, and you can [make yours from the full set](#/make). You can also challenge friends to join your reading challenge.",
    "Hopefully this makes 2027 a more fun and varied reading year for you!"
   ],
-  "heroTitle": "Riku is reading {n} books for {n} prompts this year.",
+  "heroTitle": "Riku is reading {n} books for {n} tasks this year.",
   "heroCount": "{done} of {total} read so far",
   "heroNone": "Nothing finished yet, the year starts on 1 January.",
-  "seeSub": "Follow the books I pick for each prompt this year.",
+  "seeSub": "Follow the books I pick for each task this year.",
   "joinSub": "Take the same list in any size, from six books to all twenty-one.",
   "makeSub": "Answer four questions and get a list that suits how you read.",
   "more": "Read more",

@@ -31,6 +31,7 @@ function pickHtml(x){
 function tipsHtml(x){
  var h='';
  if(x.note)h+='<p class="tnote">'+esc(x.note)+'</p>';
+ if(x.links&&x.links.length)h+='<div class="sgx tl">'+x.links.map(function(l){return '<a target="_blank" rel="noopener" href="'+esc(l.url)+'">'+ic('arrow-square-out')+esc(l.label)+'</a>'}).join('')+'</div>';
  var sg=(x.suggest||[]).map(function(g){return RB[g]}).filter(Boolean);
  if(sg.length){h+='<div class="sgh">'+esc(t('notes.suggestions'))+'</div><div class="sgl">'+sg.map(function(b){
   return '<div class="sg"><img alt="" loading="lazy" src="'+grUrl(b.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span>'+ratingRow(b)+(b.review?'<a class="rv" target="_blank" rel="noopener" href="'+esc(b.review)+'">'+esc(t('notes.review'))+'</a>':'')+'</div></div>'}).join('')+'</div>'}
