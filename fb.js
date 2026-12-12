@@ -1,0 +1,118 @@
+/* Firebase layer. Loaded as a module after data/firebase-config.js. Everything is optional:
+   the app works without it, and wmFB.ready resolves to false when Firebase cannot start. */
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,signInAnonymously,onAuthStateChanged,isSignInWithEmailLink,sendSignInLinkToEmail,signInWithEmailLink,linkWithCredential,EmailAuthProvider,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp,getDocs,query,orderBy,limit,where,getCountFromServer,deleteDoc} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getAnalytics,logEvent,isSupported} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js';
+
+var cfg=window.FIREBASE_CONFIG;
+var api={ready:null,user:null,code:localStorage.getItem('wm-code')||'',emailPending:false};
+var app,auth,db,an=null,anonP=null;
+var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function newCode(){var a=new Uint8Array(8);crypto.getRandomValues(a);var s='';for(var i=0;i<8;i++)s+=ALPHA[a[i]%32];return s}
+function norm(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function changed(){window.dispatchEvent(new Event('wm-auth'))}
+
+api.ready=(async function(){
+  if(!cfg)return false;
+  try{
+    app=initializeApp(cfg);auth=getAuth(app);db=getFirestore(app);
+    try{if(await isSupported())an=getAnalytics(app)}catch(e){}
+    await new Promise(function(res){var off=onAuthStateChanged(auth,function(u){api.user=u;off();res()})});
+    if(isSignInWithEmailLink(auth,location.href)){
+      var em=localStorage.getItem('wm-email');
+      if(em)await api.finishEmail(em);else api.emailPending=true;
+    }
+    onAuthStateChanged(auth,function(u){api.user=u;changed()});
+    return true;
+  }catch(e){console.warn('firebase off',e);return false}
+})();
+
+api.anon=function(){
+  if(!auth)return Promise.reject(new Error('off'));
+  if(auth.currentUser)return Promise.resolve(auth.currentUser);
+  if(!anonP)anonP=signInAnonymously(auth).then(function(c){api.user=c.user;changed();return c.user}).finally(function(){anonP=null});
+  return anonP;
+};
+api.uid=function(){return auth&&auth.currentUser?auth.currentUser.uid:null};
+api.isEmail=function(){return !!(auth&&auth.currentUser&&!auth.currentUser.isAnonymous)};
+api.email=function(){return api.isEmail()?auth.currentUser.email:''};
+api.track=function(n,p){try{if(an)logEvent(an,n,p||{})}catch(e){}};
+api.sendEmailLink=async function(email){
+  localStorage.setItem('wm-email',email);
+  await sendSignInLinkToEmail(auth,email,{url:location.origin+location.pathname+'?signin=1',handleCodeInApp:true});
+};
+api.finishEmail=async function(email){
+  try{
+    var cur=auth.currentUser;
+    if(cur&&cur.isAnonymous){
+      try{await linkWithCredential(cur,EmailAuthProvider.credentialWithLink(email,location.href))}
+      catch(e){await signInWithEmailLink(auth,email,location.href)}
+    }else await signInWithEmailLink(auth,email,location.href);
+    api.emailPending=false;localStorage.removeItem('wm-email');
+    history.replaceState(null,'',location.pathname+'#/signin');changed();return true;
+  }catch(e){console.warn(e);return false}
+};
+api.signOut=async function(){await signOut(auth);api.code='';localStorage.removeItem('wm-code');changed()};
+
+/* private code */
+api.makeCode=async function(stateJson){
+  var u=await api.anon();
+  if(api.code)return api.code;
+  for(var i=0;i<5;i++){
+    var c=newCode();
+    try{await setDoc(doc(db,'codes',c),{uid:u.uid,state:stateJson||'',createdAt:serverTimestamp(),updatedAt:serverTimestamp()});api.code=c;localStorage.setItem('wm-code',c);return c}catch(e){if(i===4)throw e}
+  }
+};
+api.restore=async function(code){
+  code=norm(code);if(code.length!==8)return null;
+  await api.anon();
+  var s=await getDoc(doc(db,'codes',code));
+  if(!s.exists())return null;
+  return s.data().state||null;
+};
+
+/* save */
+api.save=async function(stateJson){
+  var u=auth&&auth.currentUser;if(!u)return;
+  await setDoc(doc(db,'challenges',u.uid),{state:stateJson,updatedAt:serverTimestamp()});
+  if(api.code)await setDoc(doc(db,'codes',api.code),{uid:u.uid,state:stateJson,updatedAt:serverTimestamp()},{merge:true});
+};
+api.load=async function(){
+  var u=auth&&auth.currentUser;if(!u)return null;
+  var s=await getDoc(doc(db,'challenges',u.uid));
+  return s.exists()?s.data().state:null;
+};
+
+/* wall */
+api.wallPublish=async function(e){
+  var u=await api.anon();
+  await setDoc(doc(db,'wall',u.uid),{name:e.name,challengeKind:e.kind,done:e.done,total:e.total,updatedAt:serverTimestamp()});
+};
+api.wallList=async function(){
+  await api.anon();
+  var s=await getDocs(query(collection(db,'wall'),orderBy('updatedAt','desc'),limit(60)));
+  return s.docs.map(function(d){var x=d.data();return {id:d.id,name:x.name,kind:x.challengeKind,done:x.done,total:x.total,mine:auth.currentUser&&auth.currentUser.uid===d.id}});
+};
+api.wallRemove=async function(){var u=auth.currentUser;if(u)await deleteDoc(doc(db,'wall',u.uid))};
+
+/* votes and suggestions and subscribers */
+api.vote=async function(taskId,choice){
+  var u=await api.anon();
+  await setDoc(doc(db,'votes',String(taskId),'ballots',u.uid),{choice:choice,createdAt:serverTimestamp()});
+};
+api.tally=async function(taskId,n){
+  await api.anon();
+  var out=[];
+  for(var i=0;i<n;i++){
+    var c=await getCountFromServer(query(collection(db,'votes',String(taskId),'ballots'),where('choice','==',i)));
+    out.push(c.data().count);
+  }
+  return out;
+};
+api.suggest=async function(taskId,text){await api.anon();await addDoc(collection(db,'suggestions'),{taskId:String(taskId),text:text,createdAt:serverTimestamp()})};
+api.subscribe=async function(email,source){await api.anon();await addDoc(collection(db,'subscribers'),{email:email,createdAt:serverTimestamp(),source:source})};
+
+window.wmFB=api;
+api.ready.then(function(ok){window.dispatchEvent(new CustomEvent('wm-fb',{detail:ok}))});

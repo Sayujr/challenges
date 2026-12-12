@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isStr(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
+    function onlyKeys(keys) { return request.resource.data.keys().hasOnly(keys); }
+
+    // The saved challenge: only its owner can read or write it.
+    match /challenges/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && onlyKeys(['state', 'updatedAt'])
+        && request.resource.data.state is string
+        && request.resource.data.state.size() <= 60000
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Private codes: created once by the owner, readable by exact id only (no listing).
+    // The code holds a copy of the challenge so another device can restore it.
+    match /codes/{code} {
+      allow get: if code.matches('^[A-Z2-9]{8}$');
+      allow list: if false;
+      allow create: if signedIn() && code.matches('^[A-Z2-9]{8}$')
+        && onlyKeys(['uid', 'state', 'createdAt', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.state is string
+        && request.resource.data.state.size() <= 60000
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if signedIn() && resource.data.uid == request.auth.uid
+        && onlyKeys(['uid', 'state', 'createdAt', 'updatedAt'])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.state is string
+        && request.resource.data.state.size() <= 60000
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Votes: one ballot per user, written once, never changed. Ballots hold no personal data.
+    match /votes/{taskId}/ballots/{uid} {
+      allow read: if true;
+      allow create: if signedIn() && request.auth.uid == uid
+        && taskId.size() <= 8
+        && onlyKeys(['choice', 'createdAt'])
+        && request.resource.data.choice is int
+        && request.resource.data.choice >= 0 && request.resource.data.choice < 10
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Suggestions and newsletter sign-ups: write only, nobody can read them from the app.
+    match /suggestions/{id} {
+      allow read: if false;
+      allow create: if signedIn()
+        && onlyKeys(['taskId', 'text', 'createdAt'])
+        && isStr(request.resource.data.taskId, 8)
+        && isStr(request.resource.data.text, 160)
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+    match /subscribers/{id} {
+      allow read: if false;
+      allow create: if signedIn()
+        && onlyKeys(['email', 'createdAt', 'source'])
+        && isStr(request.resource.data.email, 254)
+        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && isStr(request.resource.data.source, 20)
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // The wall: public to read, each entry writable only by its owner.
+    match /wall/{id} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.auth.uid == id
+        && onlyKeys(['name', 'challengeKind', 'done', 'total', 'updatedAt'])
+        && isStr(request.resource.data.name, 24)
+        && isStr(request.resource.data.challengeKind, 12)
+        && request.resource.data.done is int && request.resource.data.done >= 0 && request.resource.data.done <= 100
+        && request.resource.data.total is int && request.resource.data.total >= 1 && request.resource.data.total <= 100
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if signedIn() && request.auth.uid == id;
+    }
+  }
+}

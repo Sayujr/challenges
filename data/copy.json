@@ -53,7 +53,9 @@
   "heroChosen": "{done} of {total} books chosen so far",
   "heroSee": "See my challenge",
   "joinRiku": "Join my challenge",
-  "joinRikuSub": "Choose the same 12 tasks as me this year, with your own book picks (or mine!)."
+  "joinRikuSub": "Choose the same 12 tasks as me this year, with your own book picks (or mine!).",
+  "signin": "Save or restore my challenge",
+  "wall": "See who has joined"
  },
  "sizes": {
   "title": "Choose a size",
@@ -309,7 +311,6 @@
   "heading": "Save the challenge?",
   "line": "Save your challenge to open it on any device you use.",
   "email": "Save with email",
-  "google": "Save with Google",
   "code": "Get a private code",
   "later": "Not now"
  },
@@ -433,7 +434,15 @@
   "storyEyebrow": "THE 2027 READING CHALLENGE",
   "storyTitle": "Help Riku choose his book about {topic}",
   "storyLine": "I voted for {title}. Which would you pick?",
-  "instagram": "You can also vote in my Instagram stories."
+  "instagram": "You can also vote in my Instagram stories.",
+  "boardLine": "These are Riku's 12 tasks for 2027. {picked} books are chosen and {open} tasks are still open.",
+  "voteTile": "Vote",
+  "voted": "Voted",
+  "suggestTile": "Suggest a book",
+  "suggestAsk": "Which book should Riku read for this task?",
+  "titleLabel": "Title",
+  "authorLabel": "Author",
+  "backBoard": "Back to the tasks"
  },
  "bookcard": {
   "goodreads": "Goodreads",
@@ -443,5 +452,76 @@
   "gave": "Riku gave it {n}",
   "use": "Use this book for {task}",
   "close": "Close"
+ },
+ "links": {
+  "instagram": "https://www.instagram.com/wanderingmirages/",
+  "group": ""
+ },
+ "rk": {
+  "progress": "{done} of {total} finished, {reading} being read now and {open} still being chosen.",
+  "reading": "Reading now",
+  "finished": "Finished {date}",
+  "choosing": "Still choosing",
+  "help": "Help me choose",
+  "review": "Read the review",
+  "followTitle": "Follow along",
+  "followLine": "Leave an email address to hear when Riku finishes a book and posts the review.",
+  "emailPlaceholder": "Your email",
+  "subscribe": "Follow along",
+  "subscribed": "Thanks, you are on the list.",
+  "subscribeBad": "That email address does not look right.",
+  "subscribeFail": "That did not go through. Please try again in a moment.",
+  "subscribeOff": "Signing up is not available right now.",
+  "instagram": "Riku on Instagram",
+  "group": "The Goodreads group"
+ },
+ "wall": {
+  "title": "The wall",
+  "count": "{n} added",
+  "loading": "Loading the wall.",
+  "empty": "Nobody has added a challenge yet.",
+  "nameLabel": "Name on the wall",
+  "add": "Add my challenge to the wall",
+  "update": "Update my entry",
+  "remove": "Take me off the wall",
+  "added": "Your challenge is on the wall.",
+  "startFirst": "Start a challenge to add it here",
+  "entry": "{done} of {total}"
+ },
+ "si": {
+  "title": "Save and restore",
+  "off": "Saving is not available right now. Your challenge stays on this device.",
+  "codeHead": "Private code",
+  "codeLine": "A private code lets you open this challenge on another device. Write it down and keep it to yourself.",
+  "getCode": "Get my private code",
+  "copyCode": "Copy the code",
+  "copied": "The code is copied.",
+  "sendSelf": "Send it to myself",
+  "mailSubject": "My 2027 Reading Challenge code",
+  "mailBody": "My private code for the 2027 Reading Challenge is {code}.\n\nTo open my challenge on another device, go to {link} and use the code.\n",
+  "saveHead": "Saved challenge",
+  "saveLine": "Save this challenge to your account so it can be restored later.",
+  "saveOn": "This challenge is saved and stays up to date.",
+  "saveNow": "Save this challenge now",
+  "saved": "Your challenge is saved.",
+  "useRemote": "Use the challenge saved in my account",
+  "restoreHead": "Restore with a code",
+  "restoreLabel": "Private code",
+  "restorePh": "8 characters",
+  "restoreBtn": "Restore my challenge",
+  "restoreBad": "That code was not found.",
+  "restored": "Your challenge is back on this device.",
+  "emailHead": "Sign in with email",
+  "emailLine": "We send a one-time link to your email. There is no password.",
+  "emailPh": "Your email",
+  "emailSend": "Send me a link",
+  "emailSent": "The link is on its way to {email}.",
+  "emailBad": "That email address does not look right.",
+  "emailFail": "The link could not be used. Please check the address and try again.",
+  "emailNeed": "Enter the email address you used so the sign-in can finish.",
+  "emailFinish": "Finish signing in",
+  "signedIn": "Signed in as {email}.",
+  "signOut": "Sign out",
+  "fail": "That did not work. Please try again in a moment."
  }
 }
