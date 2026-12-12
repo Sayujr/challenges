@@ -5,7 +5,7 @@
    "name": "Read a novel in translation",
    "short": "Translated",
    "icon": "globe-hemisphere-west",
-   "note": "",
+   "note": "Reading a book in translation opens up writers and places that English-language shelves rarely reach. The translator shapes how the book sounds, so it is worth noticing their name on the cover.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -13,14 +13,22 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "translated novels",
+   "suggest": [
+    "30267604",
+    "8686068",
+    "15648",
+    "60371625"
+   ],
+   "blog": true
   },
   {
    "id": "2",
    "name": "A book about books",
    "short": "About books",
    "icon": "books",
-   "note": "",
+   "note": "Books about reading and writing change how you read everything that comes after them. They are also a good way to find your next three books.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -30,22 +38,38 @@
      "paper"
     ],
     "stretch": 1
-   }
+   },
+   "q": "books about books",
+   "suggest": [
+    "15799592",
+    "11175728",
+    "28637",
+    "368916"
+   ],
+   "blog": true
   },
   {
    "id": "3",
    "name": "Read a Shakespeare play",
    "short": "Shakespeare",
    "icon": "mask-happy",
-   "note": "",
-   "advanced": true
+   "note": "A play is meant to be heard, so it helps to read it aloud or watch a staged version alongside the text. Shakespeare is a good place to start because the language rewards a slow second look.",
+   "advanced": true,
+   "q": "Shakespeare plays",
+   "suggest": [
+    "1420",
+    "5849597",
+    "1622",
+    "49919215"
+   ],
+   "blog": true
   },
   {
    "id": "4",
    "name": "Read a book by a Nobel Prize winner",
    "short": "Nobel",
    "icon": "medal",
-   "note": "",
+   "note": "Nobel winners span every continent and a century of changing styles. The prize is a reasonable shortcut to writers who shaped how their own language is written.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -55,14 +79,22 @@
      "paper"
     ],
     "stretch": 2
-   }
+   },
+   "q": "Nobel Prize in Literature winners",
+   "suggest": [
+    "9712",
+    "11991",
+    "983077",
+    "400412"
+   ],
+   "blog": true
   },
   {
    "id": "5",
    "name": "Read something written over a hundred years ago",
    "short": "Century old",
    "icon": "hourglass-medium",
-   "note": "",
+   "note": "A book that has stayed in print for over a hundred years has usually earned it. You also get to see which worries and jokes have not changed at all.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -73,27 +105,38 @@
      "paper"
     ],
     "stretch": 2
-   }
+   },
+   "q": "classic novels",
+   "suggest": [
+    "6185",
+    "152",
+    "485894",
+    "1420"
+   ],
+   "blog": true
   },
   {
    "id": "6",
    "name": "A book from your birth year",
    "short": "Your birth year",
    "icon": "cake",
-   "note": "",
+   "note": "Reading something published in the year you were born is a quiet way to see what the world was reading when you arrived. It also gives you a fixed starting point when the shelves feel endless.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 0
-   }
+   },
+   "q": "books published in the year you were born",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "7",
    "name": "A book that takes you to India",
    "short": "India",
    "icon": "map-pin",
-   "note": "",
+   "note": "Indian writing is wide, from vernacular fiction in translation to history and essays. Pick a book where India is the setting and the subject, not just the backdrop.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -101,14 +144,22 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "Indian novels",
+   "suggest": [
+    "30267604",
+    "5211",
+    "13184358",
+    "14836"
+   ],
+   "blog": true
   },
   {
    "id": "8",
    "name": "Read a memoir",
    "short": "Memoir",
    "icon": "pen-nib",
-   "note": "",
+   "note": "A memoir is the closest you can get to someone explaining their own life in their own words. The best ones are honest about what the writer got wrong.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -116,14 +167,22 @@
     ],
     "ways": [],
     "stretch": 0
-   }
+   },
+   "q": "memoirs",
+   "suggest": [
+    "35133922",
+    "27220736",
+    "6277039",
+    "112803"
+   ],
+   "blog": true
   },
   {
    "id": "10",
    "name": "A book over 600 pages",
    "short": "Over 600 pages",
    "icon": "stack",
-   "note": "",
+   "note": "A long book asks for steady attention over weeks, and rewards it with a world you can live in. Split it into small daily sections and it stops feeling like a wall.",
    "advanced": false,
    "tags": {
     "likes": [],
@@ -131,14 +190,22 @@
      "paper"
     ],
     "stretch": 2
-   }
+   },
+   "q": "long novels",
+   "suggest": [
+    "18245",
+    "16130",
+    "152",
+    "7135"
+   ],
+   "blog": true
   },
   {
    "id": "11",
    "name": "Science fiction",
    "short": "Science fiction",
    "icon": "rocket-launch",
-   "note": "",
+   "note": "Science fiction is the genre that asks what would happen if one thing about the world were different. It is often the quickest way into big questions about technology and society.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -147,14 +214,22 @@
     ],
     "ways": [],
     "stretch": 0
-   }
+   },
+   "q": "science fiction novels",
+   "suggest": [
+    "52397",
+    "8935689",
+    "16690",
+    "190165394"
+   ],
+   "blog": true
   },
   {
    "id": "13",
    "name": "Read a poetry collection",
    "short": "Poetry",
    "icon": "moon-stars",
-   "note": "",
+   "note": "Poetry is short but dense, so a few poems read slowly are enough for a sitting. A single collection is easy to finish and easy to return to.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -164,14 +239,22 @@
      "short"
     ],
     "stretch": 1
-   }
+   },
+   "q": "poetry collections",
+   "suggest": [
+    "400412",
+    "5932",
+    "293918",
+    "759706"
+   ],
+   "blog": true
   },
   {
    "id": "15",
    "name": "A book by a debut author",
    "short": "Debut",
    "icon": "plant",
-   "note": "",
+   "note": "A debut shows a writer before they have a reputation to protect, which often makes for a braver book. It is also a way to follow a new voice from the start.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -179,14 +262,17 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "debut novels",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "16",
    "name": "Read a history book",
    "short": "History",
    "icon": "bank",
-   "note": "",
+   "note": "History gives your reading of everything else a floor to stand on. Choose a period or place you know little about and let the book fill it in.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -196,14 +282,22 @@
      "paper"
     ],
     "stretch": 1
-   }
+   },
+   "q": "history books",
+   "suggest": [
+    "43726521",
+    "2767",
+    "29036",
+    "53504637"
+   ],
+   "blog": true
   },
   {
    "id": "17",
    "name": "Read a book about science",
    "short": "Science",
    "icon": "atom",
-   "note": "",
+   "note": "A good science book explains how we know something, not just what is known. You can come away understanding a field you never studied.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -211,27 +305,42 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "popular science books",
+   "suggest": [
+    "5544",
+    "27213168",
+    "10483171",
+    "23013953"
+   ],
+   "blog": true
   },
   {
    "id": "18",
    "name": "Reread a book",
    "short": "Reread",
    "icon": "arrows-clockwise",
-   "note": "",
+   "note": "A reread shows you how much a book stays the same and how much you have changed. It also asks you to choose, honestly, which books are worth another year of your life.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "books worth rereading",
+   "suggest": [
+    "16005",
+    "15648",
+    "28637"
+   ],
+   "blog": true
   },
   {
    "id": "19",
    "name": "A graphic novel",
    "short": "Graphic novel",
    "icon": "chat-circle-text",
-   "note": "",
+   "note": "A graphic novel puts the pictures to real work, so the pacing and the silences carry meaning too. It is a fast read that is often more affecting than it looks.",
    "advanced": false,
    "tags": {
     "likes": [],
@@ -239,14 +348,22 @@
      "short"
     ],
     "stretch": 0
-   }
+   },
+   "q": "graphic novels",
+   "suggest": [
+    "9522",
+    "64229",
+    "438068",
+    "25104"
+   ],
+   "blog": true
   },
   {
    "id": "22",
    "name": "An audiobook",
    "short": "Audiobook",
    "icon": "headphones",
-   "note": "",
+   "note": "An audiobook makes use of walks, commutes and chores that would otherwise be lost to reading. A good narrator can change how a familiar kind of book feels.",
    "advanced": false,
    "tags": {
     "likes": [],
@@ -254,92 +371,127 @@
      "audio"
     ],
     "stretch": 0
-   }
+   },
+   "q": "audiobooks",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "23",
    "name": "A book from a list on this blog",
    "short": "From this blog",
    "icon": "bookmark-simple",
-   "note": "",
+   "note": "The blog is full of reviews of books that have already been read and argued over. Pick one that makes you curious and see whether you agree.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 0
-   }
+   },
+   "q": "book reviews",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "24",
    "name": "A book adapted to film this year",
    "short": "On screen this year",
    "icon": "film-slate",
-   "note": "",
+   "note": "Reading the book before or after a film adaptation shows what each form can and cannot do. It is also a good excuse to talk about the book with someone who only saw the film.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 0
-   }
+   },
+   "q": "books adapted into films",
+   "suggest": [
+    "930",
+    "11713",
+    "38447",
+    "88815"
+   ],
+   "blog": true
   },
   {
    "id": "63",
    "name": "Read a book set in Africa",
    "short": "Africa",
    "icon": "globe-hemisphere-east",
-   "note": "",
+   "note": "Africa is a continent of more than fifty countries and the shelves in the West show only a small part of it. A book set there, ideally by someone who lives or has lived there, widens the map.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 2
-   }
+   },
+   "q": "African novels",
+   "suggest": [
+    "37781",
+    "20939933",
+    "22738563"
+   ],
+   "blog": true
   },
   {
    "id": "64",
    "name": "Read a book set in South America",
    "short": "South America",
    "icon": "compass",
-   "note": "",
+   "note": "South American writers gave the world some of its most inventive fiction and poetry. A single book is enough to see why so many later writers wrote in their shadow.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 2
-   }
+   },
+   "q": "Latin American literature",
+   "suggest": [
+    "320",
+    "426504",
+    "9712",
+    "5932"
+   ],
+   "blog": true
   },
   {
    "id": "27",
    "name": "Read a book from a library near you",
    "short": "Library",
    "icon": "buildings",
-   "note": "",
+   "note": "Borrowing a book from a library near you costs nothing and lets you take a chance on something you might not buy. It also keeps a local shelf alive.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 0
-   }
+   },
+   "q": "library books",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "28",
    "name": "Read a book set where you live",
    "short": "Home",
    "icon": "house-line",
-   "note": "",
+   "note": "A book set where you live lets you check an author's version of a place against your own. You may find streets you walk every day turned into something new.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 0
-   }
+   },
+   "q": "books set in your city",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "31",
    "name": "Read a collection of short stories",
    "short": "Short stories",
    "icon": "notebook",
-   "note": "",
+   "note": "A story collection gives you many small worlds in one book, so you can stop at any story and still feel you have read something whole. It is also an easy way to try a writer you have not read.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -350,14 +502,22 @@
      "short"
     ],
     "stretch": 1
-   }
+   },
+   "q": "short story collections",
+   "suggest": [
+    "50279109",
+    "432341",
+    "17961",
+    "32559"
+   ],
+   "blog": true
   },
   {
    "id": "34",
    "name": "A crime novel",
    "short": "Crime novel",
    "icon": "magnifying-glass",
-   "note": "",
+   "note": "A good crime novel is a puzzle built from people, and it works as a quick way into a place and a time. It is easy to finish in a few evenings.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -367,14 +527,19 @@
      "audio"
     ],
     "stretch": 0
-   }
+   },
+   "q": "crime novels",
+   "suggest": [
+    "8686068"
+   ],
+   "blog": true
   },
   {
    "id": "37",
    "name": "A book by an Indian writer",
    "short": "Indian writer",
    "icon": "flower-lotus",
-   "note": "",
+   "note": "Writers in India work in many languages and often write about the country in ways visitors miss. Pick someone who lives and writes there, in English or in translation.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -382,14 +547,22 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "Indian authors novels",
+   "suggest": [
+    "30267604",
+    "5211",
+    "13184358",
+    "14836"
+   ],
+   "blog": true
   },
   {
    "id": "39",
    "name": "A classic you think you already know",
    "short": "Familiar classic",
    "icon": "columns",
-   "note": "",
+   "note": "Some classics are so well known that you feel you have read them. Reading one properly often shows you that the famous version is a rough summary.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -400,14 +573,21 @@
      "paper"
     ],
     "stretch": 2
-   }
+   },
+   "q": "classic novels",
+   "suggest": [
+    "6185",
+    "181309",
+    "1420"
+   ],
+   "blog": true
   },
   {
    "id": "40",
    "name": "Read a biography",
    "short": "Biography",
    "icon": "user-circle",
-   "note": "",
+   "note": "A biography lets you spend a few hundred pages inside one person's decisions and see how much of a life comes down to timing. The good ones are careful about what they cannot know.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -416,14 +596,22 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "biographies",
+   "suggest": [
+    "80571",
+    "16130",
+    "10884",
+    "326851"
+   ],
+   "blog": true
   },
   {
    "id": "41",
    "name": "A philosophy book",
    "short": "Philosophy",
    "icon": "lightbulb",
-   "note": "",
+   "note": "Philosophy is a set of questions that stay open, so you can start almost anywhere. Pick a book that argues with itself rather than one that only tells you what to think.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -431,27 +619,41 @@
     ],
     "ways": [],
     "stretch": 2
-   }
+   },
+   "q": "philosophy books",
+   "suggest": [
+    "52756428",
+    "49020941",
+    "17842962",
+    "385"
+   ],
+   "blog": true
   },
   {
    "id": "42",
    "name": "A book about a place you want to visit",
    "short": "Place to visit",
    "icon": "airplane-tilt",
-   "note": "",
+   "note": "Reading about a place before you go makes the trip richer, and reading about one you may never visit still gives you the walk. Choose somewhere you actually want to be.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "travel books",
+   "suggest": [
+    "28",
+    "21329000"
+   ],
+   "blog": true
   },
   {
    "id": "43",
    "name": "Read a book in a genre you usually skip",
    "short": "New genre",
    "icon": "shuffle",
-   "note": "",
+   "note": "Most readers drift toward the same two or three genres. Choosing one you usually skip is the quickest way to find out what you have been missing.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -459,66 +661,87 @@
     ],
     "ways": [],
     "stretch": 2
-   }
+   },
+   "q": "books in a genre you usually skip",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "45",
    "name": "A book from a country you have never read",
    "short": "New country",
    "icon": "flag",
-   "note": "",
+   "note": "A book from a country you have never read teaches you its names, foods and worries along the way. Look at your last twenty books and pick a place that is not on that list.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 2
-   }
+   },
+   "q": "novels from other countries",
+   "suggest": [
+    "199793608",
+    "983077",
+    "30267604"
+   ],
+   "blog": true
   },
   {
    "id": "67",
    "name": "A book set in the mountains",
    "short": "Mountains",
    "icon": "mountains",
-   "note": "",
+   "note": "A mountain setting tends to strip a story down to weather, effort and a few people. It is a good match for a cold evening and a long sitting.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "mountain books",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "68",
    "name": "A book set by a river or the sea",
    "short": "River or sea",
    "icon": "waves",
-   "note": "",
+   "note": "Water changes how a story moves, whether it is a river that carries people along or a sea that keeps them in. It is a good setting for slow, absorbing reading.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "books about the sea",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "69",
    "name": "A book set in a city you have lived in",
    "short": "A city you know",
    "icon": "city",
-   "note": "",
+   "note": "A book set in a city you have lived in lets you check it against your own memory. You may find that the author noticed things you walked past for years.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "novels set in your city",
+   "suggest": [
+    "368916"
+   ],
+   "blog": true
   },
   {
    "id": "71",
    "name": "A book from the diaspora",
    "short": "Diaspora",
    "icon": "path",
-   "note": "",
+   "note": "Writers from the diaspora write about two places at once, often in sentences that carry both. Their books tend to be about belonging more than about either country.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -527,14 +750,22 @@
     ],
     "ways": [],
     "stretch": 2
-   }
+   },
+   "q": "diaspora novels",
+   "suggest": [
+    "17262100",
+    "33917",
+    "88815",
+    "20939933"
+   ],
+   "blog": true
   },
   {
    "id": "74",
    "name": "Read a work of magical realism",
    "short": "Magical",
    "icon": "sparkle",
-   "note": "",
+   "note": "Magical realism treats the impossible as ordinary, which lets a book say true things about history and family in a strange voice. It rewards patience in the first fifty pages.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -542,14 +773,22 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "magical realism",
+   "suggest": [
+    "320",
+    "14836",
+    "198428",
+    "42205"
+   ],
+   "blog": true
   },
   {
    "id": "75",
    "name": "A book about myths and legends",
    "short": "Myths and legends",
    "icon": "tree",
-   "note": "",
+   "note": "Myths are the oldest stories we still tell, and the same few keep returning in new clothes. Reading one in a fresh translation or retelling shows why.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -557,14 +796,22 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "myths and legends",
+   "suggest": [
+    "11250317",
+    "12912",
+    "1519",
+    "22917"
+   ],
+   "blog": true
   },
   {
    "id": "85",
    "name": "A book about a family across generations",
    "short": "Family saga",
    "icon": "users-three",
-   "note": "",
+   "note": "A family saga lets you watch a few people change across decades while the country around them changes too. It is a good way to read history without a textbook.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -574,86 +821,147 @@
      "audio"
     ],
     "stretch": 1
-   }
+   },
+   "q": "family sagas",
+   "suggest": [
+    "320",
+    "17262100",
+    "95186"
+   ],
+   "blog": true
   },
   {
    "id": "A3",
    "name": "Finish a whole series you started this year",
    "short": "Finish a series",
    "icon": "list-numbers",
-   "note": "",
-   "advanced": true
+   "note": "Finishing a series you began this year means following a story to the end, not just the first good volume. Choose one with a known last book so you can plan it.",
+   "advanced": true,
+   "q": "book series",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "A4",
    "name": "A book you started twice and never finished",
    "short": "Started twice",
    "icon": "repeat",
-   "note": "",
-   "advanced": true
+   "note": "Most of us have a book we abandoned twice. Reading it to the end tells you whether the problem was the book or the moment.",
+   "advanced": true,
+   "q": "hard books to finish",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "A5",
    "name": "A classic of philosophy, read in full",
    "short": "Philosophy classic",
    "icon": "scales",
-   "note": "",
-   "advanced": true
+   "note": "A philosophy classic read in full is very different from the famous quotations drawn from it. Allow a few weeks and a notebook.",
+   "advanced": true,
+   "q": "philosophy classics",
+   "suggest": [
+    "72064",
+    "528895",
+    "6615848",
+    "30735"
+   ],
+   "blog": true
   },
   {
    "id": "A6",
    "name": "A book written before 1700",
    "short": "Before 1700",
    "icon": "scroll",
-   "note": "",
-   "advanced": true
+   "note": "A book from before 1700 shows how the world sounded before the modern novel existed. A good translation or a modern edition with notes makes it much easier.",
+   "advanced": true,
+   "q": "books written before 1700",
+   "suggest": [
+    "15648",
+    "12912",
+    "16005",
+    "30735"
+   ],
+   "blog": true
   },
   {
    "id": "A8",
    "name": "An epic poem",
    "short": "Epic poem",
    "icon": "sword",
-   "note": "",
-   "advanced": true
+   "note": "An epic poem is a long story told in verse, often meant to be heard in sittings. Choose a translation that reads like prose and take a canto at a time.",
+   "advanced": true,
+   "q": "epic poems",
+   "suggest": [
+    "12912",
+    "15648",
+    "16005"
+   ],
+   "blog": true
   },
   {
    "id": "A11",
    "name": "A book over a thousand years old",
    "short": "Over 1,000 years old",
    "icon": "hourglass-high",
-   "note": "",
-   "advanced": true
+   "note": "A book over a thousand years old has survived many readers who copied it, argued with it and translated it. A good modern translation makes it easier than you might expect.",
+   "advanced": true,
+   "q": "ancient books",
+   "suggest": [
+    "12912",
+    "1519",
+    "2398604",
+    "1365"
+   ],
+   "blog": true
   },
   {
    "id": "A14",
    "name": "A book that has been banned somewhere",
    "short": "Banned somewhere",
    "icon": "prohibit",
-   "note": "",
-   "advanced": true
+   "note": "A book that has been banned somewhere shows what someone feared it might do. Reading it is a good way to judge for yourself.",
+   "advanced": true,
+   "q": "banned books",
+   "suggest": [
+    "10762786",
+    "38447",
+    "22624"
+   ],
+   "blog": true
   },
   {
    "id": "A17",
    "name": "Read a Russian novel over 700 pages",
    "short": "Big Russian",
    "icon": "snowflake",
-   "note": "",
-   "advanced": true
+   "note": "A Russian novel of this size is a long commitment, and many readers find it worth every page. A cast list and a steady few chapters a day make it manageable.",
+   "advanced": true,
+   "q": "Russian novels",
+   "suggest": [
+    "18245",
+    "7135",
+    "152"
+   ],
+   "blog": true
   },
   {
    "id": "A18",
    "name": "A book on a subject you know nothing about",
    "short": "New subject",
    "icon": "question",
-   "note": "",
-   "advanced": true
+   "note": "Choosing a subject you know nothing about is the quickest way to feel like a beginner again. Start with a short, well-regarded introduction.",
+   "advanced": true,
+   "q": "books for beginners",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "90",
    "name": "Read a retelling of a classic",
    "short": "Retold",
    "icon": "arrows-merge",
-   "note": "",
+   "note": "A retelling puts an old story in a new voice, often giving the minor characters the chance to speak. It is best read with some memory of the original.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -661,40 +969,57 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "retellings of classics",
+   "suggest": [
+    "127278133",
+    "11250317"
+   ],
+   "blog": true
   },
   {
    "id": "91",
    "name": "Read a book about music",
    "short": "Music",
    "icon": "music-notes",
-   "note": "",
+   "note": "Music shows up in books as subject, structure and sound, from a musician's life to a novel built like a piece. A book about music can make you hear something you have been ignoring.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "books about music",
+   "suggest": [],
+   "blog": false
   },
   {
    "id": "92",
    "name": "Read a book on sports",
    "short": "Sport",
    "icon": "soccer-ball",
-   "note": "",
+   "note": "A good sports book is about attention and fear as much as a game. You do not need to follow the sport to enjoy the story.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "sports books",
+   "suggest": [
+    "11398479",
+    "2195464",
+    "41014339",
+    "199793608"
+   ],
+   "blog": true
   },
   {
    "id": "93",
    "name": "Read a book by a diaspora writer",
    "short": "Diaspora",
    "icon": "airplane-takeoff",
-   "note": "",
+   "note": "Writers who live away from where their family comes from often see both places clearly. Their books tend to be about belonging more than about either country.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -702,15 +1027,30 @@
     ],
     "ways": [],
     "stretch": 1
-   }
+   },
+   "q": "diaspora novels",
+   "suggest": [
+    "17262100",
+    "33917",
+    "88815",
+    "20939933"
+   ],
+   "blog": true
   },
   {
    "id": "A19",
    "name": "Read a graphic novel over 400 pages",
    "short": "Big graphic novel",
    "icon": "chat-circle-text",
-   "note": "",
-   "advanced": true
+   "note": "A graphic novel over four hundred pages is a serious book with images, often a complete story or a collected run. It is a good choice for a month when you want to read long but look at something.",
+   "advanced": true,
+   "q": "long graphic novels",
+   "suggest": [
+    "1025685",
+    "3375878",
+    "10864102"
+   ],
+   "blog": true
   }
  ]
 }

@@ -25,8 +25,6 @@
  },
  "start": {
   "title": "The 2027 Reading Challenge",
-  "p1": "Every December I put together a list of reading tasks for the year ahead. This year there are 21, about two a month, and each one is meant to lead you to a book you might not have found on your own.",
-  "p2": "You can take my list as it is, choose a smaller size, or build a list of your own. Audiobooks, graphic novels and rereads all count, and one book can cover more than one task.",
   "facts": {
    "tasks": "21 tasks",
    "dates": "Jan to Dec 2027",
@@ -37,7 +35,13 @@
   "see": "See Riku's books",
   "make": "Make your own",
   "resume": "Continue my challenge",
-  "resumeSub": "{name}, {done} of {total} tasks done"
+  "resumeSub": "{name}, {done} of {total} tasks done",
+  "welcome": [
+   "People often ask me how I choose my books. One way is that I try to be deliberate about it at the start of the year: I set out a few directions I want my reading to go in, as reading tasks for the year ahead. From 2027 I'm making it a public challenge. Maybe it will help you read more widely too!",
+   "The main challenge (branded as the Mirage Challenge now, lol) has 21 tasks, with three harder ones for anyone who wants more. Each task tries to point you to a book you might not have picked up on your own, and when you open a task you'll find some suggestions.",
+   "The full list is too much for me, so my own challenge is a shorter version: [see my challenge](#/riku). I used the Mirage Challenge as a jumping-off point to make my own, and you can [make yours from the full set](#/make). You can also challenge friends to join your reading challenge.",
+   "Hopefully this makes 2027 a more fun and varied reading year for you!"
+  ]
  },
  "sizes": {
   "title": "Choose a size",
@@ -324,5 +328,32 @@
   "mirage": "Mirage",
   "none": "Getting started"
  },
- "dateLocale": "en-GB"
+ "dateLocale": "en-GB",
+ "rules": {
+  "title": "Rules",
+  "items": [
+   "Any format counts: print, ebook or audiobook, it's all the same. But only finished books count!",
+   "One book counts towards one task only.",
+   "Rereads count.",
+   "The challenge runs from 1 January to 31 December 2027."
+  ],
+  "link": "Rules"
+ },
+ "dup": {
+  "title": "This book is already on your card",
+  "line": "{book} is counted for the task \"{task}\". One book counts towards one task only.",
+  "move": "Move it to this task",
+  "other": "Choose another book"
+ },
+ "notes": {
+  "suggestions": "Riku's suggestions",
+  "review": "Read the review",
+  "goodreads": "Goodreads lists",
+  "nyt": "New York Times articles",
+  "blog": "Browse the blog",
+  "show": "Show the task details",
+  "hide": "Hide the task details",
+  "addBook": "Add a book",
+  "changeBook": "Change the book"
+ }
 }
