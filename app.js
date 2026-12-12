@@ -215,7 +215,7 @@ function heroHtml(){
 }
 function sStart(){
  var h=top(t('start.title'));
- if(st){var p=prog(st);h+='<a class="btn3" href="#/card">'+ic('book-open')+'<span>'+esc(t('start.resume'))+'<small>'+esc(t('start.resumeSub',{name:dname(st),done:p.md+p.ad,total:p.total+p.advTotal}))+'</small></span>'+icb('caret-right','ar')+'</a>'}
+ if(st){var p=prog(st);h+='<a class="btn3" href="#/card">'+ic('book-open')+'<span>'+esc(t('start.resume'))+'<small>'+esc(t('start.resumeSub',{name:dname(st),done:p.md,total:p.total}))+'</small></span>'+icb('caret-right','ar')+'</a>'}
  h+=heroHtml();
  h+='<button class="btn3 p" data-act="joinriku">'+ic('users-three')+'<span>'+esc(t('start.joinRiku'))+'<small>'+esc(t('start.joinRikuSub'))+'</small></span>'+icb('caret-right','ar')+'</button>';
  h+='<a class="btn3" href="#/make" data-act="newdraft">'+ic('sliders-horizontal')+'<span>'+esc(t('start.make'))+'<small>'+esc(t('start.makeSub'))+'</small></span>'+icb('caret-right','ar')+'</a>';
@@ -540,8 +540,9 @@ async function drawShare(cv){
  var g=ctx.createLinearGradient(0,0,W*.4,H);g.addColorStop(0,'#1d1b19');g.addColorStop(1,'#3a2f25');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#fff';ctx.font='600 72px Newsreader,serif';ctx.textBaseline='alphabetic';ctx.textAlign='left';
  var y=drawCanvasText(ctx,t('share.card'),80,150,920,80);
- ctx.fillStyle='#e9c46a';ctx.font='800 170px Inter,sans-serif';ctx.fillText(P.md+P.ad+'/'+(P.total+P.advTotal),80,y+130);
+ ctx.fillStyle='#e9c46a';ctx.font='800 170px Inter,sans-serif';ctx.fillText(P.md+'/'+P.total,80,y+130);
  ctx.fillStyle='#e9e4da';ctx.font='500 40px Inter,sans-serif';ctx.fillText(t('share.tasksRead'),84,y+190);
+ if(P.ad){ctx.fillStyle='#4a3f33';ctx.fillRect(84,y+212,520,8);ctx.fillStyle='#e9c46a';ctx.fillRect(84,y+212,Math.round(520*P.ad/P.advTotal),8);ctx.fillStyle='#e9e4da';ctx.font='500 30px Inter,sans-serif';ctx.fillText(t('progress.advCount',{done:P.ad,total:P.advTotal}),84,y+256);y+=50}
  var L=P.L,cols=L.cols,gap=14,gw=920,rows0=Math.ceil(L.cells.length/cols),gy=y+240,cw=Math.floor((gw-gap*(cols-1))/cols);cw=Math.min(cw,180,Math.floor((1330-gy)/rows0)-gap);
  var gx=80,imgs=await Promise.all(L.cells.map(function(c){var b=c.id&&st.books[c.id];return b&&b.cover?loadImg(coverUrl(b.cover,'M')):Promise.resolve(null)}));
  L.cells.forEach(function(c,i){
