@@ -32,7 +32,7 @@
    "bingo": "Bingo or checklist"
   },
   "join": "Join the Mirage Challenge",
-  "see": "See Riku's books",
+  "see": "See Riku's challenge",
   "make": "Make your own",
   "resume": "Continue my challenge",
   "resumeSub": "{name}, {done} of {total} tasks done",
@@ -41,7 +41,18 @@
    "The main challenge (branded as the Mirage Challenge now, lol) has 21 tasks, with three harder ones for anyone who wants more. Each task tries to point you to a book you might not have picked up on your own, and when you open a task you'll find some suggestions.",
    "The full list is too much for me, so my own challenge is a shorter version: [see my challenge](#/riku). I used the Mirage Challenge as a jumping-off point to make my own, and you can [make yours from the full set](#/make). You can also challenge friends to join your reading challenge.",
    "Hopefully this makes 2027 a more fun and varied reading year for you!"
-  ]
+  ],
+  "heroTitle": "Riku is reading {n} books for {n} prompts this year.",
+  "heroCount": "{done} of {total} read so far",
+  "heroNone": "Nothing finished yet, the year starts on 1 January.",
+  "seeSub": "Follow the books I pick for each prompt this year.",
+  "joinSub": "Take the same list in any size, from six books to all twenty-one.",
+  "makeSub": "Answer four questions and get a list that suits how you read.",
+  "more": "Read more",
+  "less": "Show less",
+  "rulesShow": "Show the rules",
+  "rulesHide": "Hide the rules",
+  "heroChosen": "{done} of {total} books chosen so far"
  },
  "sizes": {
   "title": "Choose a size",
@@ -354,6 +365,22 @@
   "show": "Show the task details",
   "hide": "Hide the task details",
   "addBook": "Add a book",
-  "changeBook": "Change the book"
+  "changeBook": "Change the book",
+  "grAvg": "{avg} on Goodreads",
+  "rikuGave": "Riku gave it {n}"
+ },
+ "readalong": {
+  "label": "Read along with Riku",
+  "when": "I am reading this in {when}.",
+  "by": "{author}",
+  "button": "Read with me",
+  "soon": "Riku's pick for this task is coming soon.",
+  "added": "{title} is now on this task."
+ },
+ "panel": {
+  "finished": "Finished {date}",
+  "change": "Change book",
+  "open": "Open the task",
+  "close": "Close"
  }
 }
