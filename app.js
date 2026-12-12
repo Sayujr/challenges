@@ -558,7 +558,7 @@ async function drawShare(cv){
   ctx.fillStyle='#e9c46a';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,w,76,38):ctx.rect(bx,by,w,76);ctx.fill();ctx.fillStyle='#1d1b19';ctx.fillText(tx,bx+30,by+51);bx+=w+16;
  });
  var last=null;Object.keys(st.books).forEach(function(k){var b=st.books[k];if(!last||(b.date||'')>=(last.b.date||''))last={b:b,k:k}});
- if(last){ctx.fillStyle='#e9e4da';ctx.font='500 38px Inter,sans-serif';drawCanvasText(ctx,t('share.latest',{book:last.b.title,task:tk(last.k).name}),80,by+(bx>80?150:60),920,50)}
+ if(last){ctx.fillStyle='#e9e4da';ctx.font='500 38px Inter,sans-serif';drawCanvasText(ctx,t('share.latest',{book:last.b.title,task:tk(last.k).short}),80,by+(bx>80?150:60),920,50)}
  ctx.fillStyle='#e9c46a';ctx.font='800 36px Inter,sans-serif';ctx.fillText(t('share.hashtag'),80,1700);
  ctx.fillStyle='#fff';ctx.font='700 34px Inter,sans-serif';ctx.fillText(t('share.scan'),80,1760);
  var qlink=buildLink(st,false);
