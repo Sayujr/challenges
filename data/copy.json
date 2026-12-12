@@ -160,7 +160,29 @@
   "share": "Share",
   "save": "Save",
   "progress": "See my progress",
-  "kidsPoster": "Open the printable poster"
+  "kidsPoster": "Open the printable poster",
+  "bingoRow": "the {n} row",
+  "bingoCol": "the {n} column",
+  "bingoDiagDown": "the diagonal from top left to bottom right",
+  "bingoDiagUp": "the diagonal from top right to bottom left",
+  "bingoFinished": "You finished {what}.",
+  "bingoFinishedMore": "You finished {what} and {k} more.",
+  "bingoOrd": [
+   "first",
+   "second",
+   "third",
+   "fourth",
+   "fifth",
+   "sixth",
+   "seventh"
+  ],
+  "books": [
+   "B",
+   "O",
+   "O",
+   "K",
+   "S"
+  ]
  },
  "list": {
   "title": "My checklist",

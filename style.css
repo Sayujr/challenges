@@ -362,3 +362,21 @@ a.tile,button.tile{cursor:pointer}
 
 .tb-b .tile.book .tl i{display:none}
 .tb-a .tile.book .tl{white-space:nowrap;display:block;text-overflow:ellipsis}.tb-a .tile.book .tl i{display:inline-block;font-size:1.25em;color:var(--gold);vertical-align:-.2em;margin-right:.3em}
+
+/* round 15: tile details */
+.books{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 14px 0}
+.books span{text-align:center;font:600 30px/1 Newsreader,serif;color:var(--red)}
+.books+.g{margin-top:2px}
+.tile.open,.tile.book{border:2px solid var(--ink)}
+.tile.adv{border-width:2.5px}.tile.free{border:0}
+.tile .ck{position:absolute;top:4%;right:4%;width:22cqw;height:22cqw;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1.5px #fff;display:flex;align-items:center;justify-content:center;z-index:2}
+.tile .ck i{font-size:14cqw;color:var(--ink);margin:0}
+.tile.line{border-color:var(--red);box-shadow:0 0 0 1.5px var(--red);z-index:1}
+.g.full .tile.open{gap:3%}
+.g.full .tile.open i{font-size:27cqw}
+.g.full .tile .tl{-webkit-line-clamp:3;font-size:max(8px,11.5cqw);line-height:1.15}
+.g.full .tile.adv i{font-size:34cqw}
+.pr .books{margin:6px 0 0}.pr .books+.g{margin-top:2px}
+@media (min-width:900px){.c2 .books{margin-left:0;margin-right:0}.books span{font-size:38px}}
+.g .tile .ck i{font-size:14cqw!important}
+.tb-a .tile.book .tl{letter-spacing:0;font-size:max(6.5px,9.5cqw);padding:3% 2%}.tb-a .tile.book .tl i{font-size:1.15em;margin-right:.2em}
