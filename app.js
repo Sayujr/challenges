@@ -17,24 +17,32 @@ function icb(n,c){return '<i class="ph-bold ph-'+n+(c?' '+c:'')+'"></i>'}
 function md(s){return esc(s).replace(/\[([^\]]+)\]\((#[^)]+)\)/g,function(m,a,h){return '<a class="inl" href="'+h+'"'+(h==='#/make'?' data-act="newdraft"':'')+'>'+a+'</a>'})}
 function grUrl(key){return 'https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/'+key+'._SY180_.jpg'}
 function gstars(n){var r=Math.round(n),h='<span class="stars gs" aria-hidden="true">';for(var i=1;i<=5;i++)h+=ic('star',i<=r?'on':'');return h+'</span>'}
+function bkAttr(o,hov){
+ var a=hov?' data-hover-only':'';function p(k,v){if(v!=null&&v!=='')a+=' data-'+k+'="'+esc(v)+'"'}
+ p('gr-id',o.gr);p('isbn',o.isbn);p('title',o.title);p('author',o.author);p('cover',o.cover);p('cover-url',o.coverUrl);p('avg',o.avg);p('rating',o.rating);p('review',o.review);p('desc',o.desc);p('task',o.task);
+ return ' data-bookcard="1"'+a;
+}
+function rbAttr(g,b,task){return bkAttr({gr:g,isbn:b.isbn,title:b.title,author:b.author,cover:b.cover,avg:b.gr_avg,rating:b.rating,review:b.review,desc:b.desc,task:task})}
+function sbAttr(b,hov){return bkAttr({title:b.title,author:b.author,coverUrl:b.cover?coverUrl(b.cover,'L'):'',isbn:b.isbn},hov)}
 function ratingRow(b){
  var h='';
  if(b.gr_avg)h+='<span class="gr">'+gstars(b.gr_avg)+'<em>'+esc(t('notes.grAvg',{avg:Number(b.gr_avg).toFixed(2)}))+'</em></span>';
  return h+'<span class="rg"><span class="sx">\u2605</span>'+esc(t('notes.rikuGave',{n:b.rating}))+'</span>';
 }
+function pickAttr(p,task){return bkAttr({gr:p.gr,isbn:p.isbn,title:p.title,author:p.author,cover:p.cover,avg:p.gr_avg,rating:p.rating,review:p.review,task:task})}
 function pickHtml(x){
  if(!CH.riku||CH.riku.main.indexOf(x.id)<0)return '';
  var p=RP[x.id];
  if(!p)return '<p class="soon">'+esc(t('readalong.soon'))+'</p>';
- return '<div class="ra"><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><div class="k">'+esc(t('readalong.label'))+'</div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+(p.when?'. '+esc(t('readalong.when',{when:p.when})):'')+'</span><button data-act="readwith" data-id="'+x.id+'">'+esc(t('readalong.button'))+'</button></div></div>';
+ return '<div class="ra"'+pickAttr(p,x.id)+'><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><div class="k">'+esc(t('readalong.label'))+'</div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+(p.when?'. '+esc(t('readalong.when',{when:p.when})):'')+'</span><button data-act="readwith" data-id="'+x.id+'">'+esc(t('readalong.button'))+'</button></div></div>';
 }
 function tipsHtml(x){
  var h='';
  if(x.note)h+='<p class="tnote">'+esc(x.note)+'</p>';
  if(x.links&&x.links.length)h+='<div class="sgx tl">'+x.links.map(function(l){return '<a target="_blank" rel="noopener" href="'+esc(l.url)+'">'+ic('arrow-square-out')+esc(l.label)+'</a>'}).join('')+'</div>';
- var sg=(x.suggest||[]).map(function(g){return RB[g]}).filter(Boolean);
- if(sg.length){h+='<div class="sgh">'+esc(t('notes.suggestions'))+'</div><div class="sgl">'+sg.map(function(b){
-  return '<div class="sg"><img alt="" loading="lazy" src="'+grUrl(b.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span>'+ratingRow(b)+(b.review?'<a class="rv" target="_blank" rel="noopener" href="'+esc(b.review)+'">'+esc(t('notes.review'))+'</a>':'')+'</div></div>'}).join('')+'</div>'}
+ var sg=(x.suggest||[]).map(function(g){return RB[g]?[g,RB[g]]:null}).filter(Boolean);
+ if(sg.length){h+='<div class="sgh">'+esc(t('notes.suggestions'))+'</div><div class="sgl">'+sg.map(function(pr){var b=pr[1];
+  return '<div class="sg"'+rbAttr(pr[0],b,x.id)+'><img alt="" loading="lazy" src="'+grUrl(b.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span>'+ratingRow(b)+(b.review?'<a class="rv" target="_blank" rel="noopener" href="'+esc(b.review)+'">'+esc(t('notes.review'))+'</a>':'')+'</div></div>'}).join('')+'</div>'}
  var q=encodeURIComponent(x.q||x.short);
  h+='<div class="sgx"><a target="_blank" rel="noopener" href="https://www.goodreads.com/search?q='+q+'&search_type=lists">'+ic('arrow-square-out')+esc(t('notes.goodreads'))+'</a><a target="_blank" rel="noopener" href="https://www.nytimes.com/search?query='+q+'">'+ic('arrow-square-out')+esc(t('notes.nyt'))+'</a>'+(x.blog?'<a target="_blank" rel="noopener" href="https://wanderingmirages.wordpress.com/browse-reviews/">'+ic('arrow-square-out')+esc(t('notes.blog'))+'</a>':'')+'</div>';
  return h;
@@ -47,8 +55,8 @@ function toast(m){var e=document.getElementById('toast');e.textContent=m;e.class
 function loadState(){try{var s=JSON.parse(localStorage.getItem(KEY));return s&&s.v===1?s:null}catch(e){return null}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function stars(n){var h='<span class="stars" role="img" aria-label="'+esc(t('list.stars',{n:n}))+'">';for(var i=1;i<=5;i++)h+=ic('star',i<=n?'on':'');return h+'</span>'}
-function coverHtml(b){return '<div class="fb">'+esc(b.title)+'</div>'+(b.cover?'<img alt="" loading="lazy" src="'+coverUrl(b.cover)+'" onerror="this.remove()">':'')}
-function thumb(b){return b.cover?'<img class="cv" alt="" loading="lazy" src="'+coverUrl(b.cover,'M')+'" onerror="this.style.visibility=\'hidden\'">':'<div class="cv"></div>'}
+function coverHtml(b,h){return '<div class="fb">'+esc(b.title)+'</div>'+(b.cover?'<img alt=""'+(h?sbAttr(b,1):'')+' loading="lazy" src="'+coverUrl(b.cover)+'" onerror="this.remove()">':'')}
+function thumb(b){return b.cover?'<img class="cv" alt=""'+sbAttr(b)+' loading="lazy" src="'+coverUrl(b.cover,'M')+'" onerror="this.style.visibility=\'hidden\'">':'<div class="cv"></div>'}
 
 /* ---------- challenge model ---------- */
 function mkState(kind,o){
@@ -115,8 +123,9 @@ function top(title,back,sub){
 function nav(on){
  return '<nav class="nav noprint"><a href="#/card" class="'+(on==='card'?'on':'')+'">'+ic('squares-four')+t('app.tabs.card')+'</a><a href="#/list" class="'+(on==='list'?'on':'')+'">'+ic('list-checks')+t('app.tabs.list')+'</a><a href="#/progress" class="'+(on==='progress'?'on':'')+'">'+ic('chart-bar')+t('app.tabs.progress')+'</a></nav>';
 }
-function readWith(id){
- var p=RP[id];if(!p||!st)return;
+function readWith(id){useBook(id,RP[id])}
+function useBook(id,p){
+ if(!p||!st)return;
  if(st.main.indexOf(id)<0&&st.adv.indexOf(id)<0){
   var e=document.createElement('div');e.className='dim';
   e.innerHTML='<div class="pop" role="dialog" aria-modal="true"><h4>'+esc(t('readalong.addTitle'))+'</h4><p>'+esc(t('readalong.addLine',{task:tk(id).name,title:p.title}))+'</p><button class="pb r" id="ry">'+esc(t('readalong.addYes'))+'</button><button class="pb g" id="rn">'+esc(t('readalong.addNo'))+'</button></div>';
@@ -171,7 +180,7 @@ function sVote(arg){
  h=top(t('vote.title'),pos>0?'#/vote/'+ids[pos-1]:'#/');
  h+='<div class="vstep"><div class="eb">'+esc(t('vote.step',{n:pos+1,m:ids.length}))+'</div><h2>'+esc(x.name)+'</h2><p class="vq">'+esc(t(has?'vote.thanks':'vote.ask'))+'</p><div class="sgl vl">'+RPOLL[id].map(function(b,i){
   var tv=tl&&tl[i]!=null?'<div class="tb"><i style="width:'+tl[i]+'%"></i></div><em class="tp">'+esc(t('vote.pct',{n:tl[i]}))+'</em>':'';
-  return '<button class="sg vt'+(v[id]===i?' on':'')+'" data-act="vote" data-id="'+id+'" data-i="'+i+'" aria-pressed="'+(v[id]===i)+'"><img alt="" src="'+grUrl(b.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span>'+(tv||(b.gr_avg?'<span class="gr">'+gstars(b.gr_avg)+'<em>'+esc(t('notes.grAvg',{avg:Number(b.gr_avg).toFixed(2)}))+'</em></span>':''))+'</div></button>'}).join('')+'</div>';
+  return '<button class="sg vt'+(v[id]===i?' on':'')+'" data-act="vote" data-id="'+id+'" data-i="'+i+'" aria-pressed="'+(v[id]===i)+'"><img alt=""'+bkAttr({gr:b.gr_id,isbn:b.isbn,title:b.title,author:b.author,cover:b.cover,avg:b.gr_avg})+' src="'+grUrl(b.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(b.title)+'</b><span>'+esc(b.author)+'</span>'+(tv||(b.gr_avg?'<span class="gr">'+gstars(b.gr_avg)+'<em>'+esc(t('notes.grAvg',{avg:Number(b.gr_avg).toFixed(2)}))+'</em></span>':''))+'</div></button>'}).join('')+'</div>';
  var sg=(sugg()[id]||[]).length;
  if(suggestOpen)h+='<div class="sgst"><input class="in" id="sgi" maxlength="80" placeholder="'+esc(t('vote.suggestPlaceholder'))+'" aria-label="'+esc(t('vote.suggest'))+'"><button class="cta sm2" data-act="sendsuggest" data-id="'+id+'">'+esc(t('vote.suggestSend'))+'</button></div>';
  else h+='<button class="slink" data-act="opensuggest">'+esc(t(sg?'vote.suggested':'vote.suggest'))+'</button>';
@@ -210,7 +219,7 @@ async function drawVote(cv,id){
 }
 function heroHtml(){
  var main=(CH.riku&&CH.riku.main)||[],n=main.length,picked=0,done=0,cv='';
- main.forEach(function(id){var p=RP[id];if(p){picked++;if(p.done)done++;cv+='<img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'">'}else cv+='<i></i>'});
+ main.forEach(function(id){var p=RP[id];if(p){picked++;if(p.done)done++;cv+='<img alt=""'+pickAttr(p)+' src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'">'}else cv+='<i></i>'});
  return '<div class="hero"><h2>'+esc(t('start.heroTitle',{n:n}))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="cv5">'+cv+'</div>'+(openPolls().length?'<a class="help" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>':'')+'<a class="seelnk" href="#/riku">'+esc(t('start.heroSee'))+icb('caret-right')+'</a></div>';
 }
 function sStart(){
@@ -294,9 +303,9 @@ function cardCell(s,c,i,P,compact){
  if(c.type==='free')return '<div class="c f">'+esc(t('card.free'))+(compact?'':'<br><small style="font:500 10px Inter">'+esc(t('card.freeFull'))+'</small>')+'</div>';
  var x=tk(c.id),b=s.books[c.id];
  if(c.type==='adv'){cls+=' adv'+(b?' d':'');
-  if(b)inner=coverHtml(b)+'<span class="lb">'+esc(x.short)+'</span>';else inner=ic('lock-key')+esc(t('card.advanced'));
+  if(b)inner=coverHtml(b,1)+'<span class="lb">'+esc(x.short)+'</span>';else inner=ic('lock-key')+esc(t('card.advanced'));
  }else{
-  if(b)inner=coverHtml(b)+'<span class="lb">'+esc(x.short)+'</span>';else inner=ic(x.icon)+esc(compact?x.short:x.name);
+  if(b)inner=coverHtml(b,1)+'<span class="lb">'+esc(x.short)+'</span>';else inner=ic(x.icon)+esc(compact?x.short:x.name);
  }
  if(P.hit[i])cls+=' line';if(panelId===c.id)cls+=' sel';
  return '<button class="'+cls+'" data-act="open" data-id="'+c.id+'" aria-label="'+esc(c.type==='adv'&&!b?t('card.advanced'):x.name)+'">'+inner+'</button>';
@@ -715,7 +724,7 @@ window.addEventListener('afterprint',function(){document.body.classList.remove('
 
 /* ---------- boot ---------- */
 Promise.all(['data/copy.json','data/tasks.json','data/challenges.json','data/riku-books.json','data/riku-picks.json','data/riku-polls.json'].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})})).then(function(a){
- COPY=a[0];TASKS=a[1].tasks;CH=a[2];RB=a[3];RP=a[4];RPOLL=a[5];
+ COPY=a[0];if(window.WMBookCard)WMBookCard.configure({strings:COPY.bookcard,taskLabel:function(i){return tk(i)?tk(i).short:i},onUse:function(o){if(!st){location.hash='#/';return}useBook(o.task,{title:o.title,author:o.author})}});TASKS=a[1].tasks;CH=a[2];RB=a[3];RP=a[4];RPOLL=a[5];
  TASKS.forEach(function(x){TMAP[x.id]=x});
  CH.kids.kidsTasks.forEach(function(x){TMAP[x.id]=x;});
  st=loadState();

@@ -68,17 +68,17 @@ def task_page(i):
     b += '<div class="td"><div class="sh">%s</div><h1 class="h1">%s: 2027 reading challenge</h1><p class="tnote">%s</p>' % (e(x['short']), e(x['name']), e(x['note']))
     if x.get('links'):
         b += '<div class="sgx tl">' + ''.join('<a href="%s" rel="noopener"><i class="ph-duotone ph-arrow-square-out"></i>%s</a>' % (e(l['url']), e(l['label'])) for l in x['links']) + '</div>'
-    sg = [RB[g] for g in x.get('suggest', []) if g in RB]
+    sg = [(g, RB[g]) for g in x.get('suggest', []) if g in RB]
     if sg:
         b += '<h2 class="sgh">%s</h2><div class="sgl">' % e(N['suggestions'])
-        for k in sg:
+        for g, k in sg:
             avg = ''
             if k.get('gr_avg'):
                 r = round(float(k['gr_avg']))
                 st = ''.join('<i class="ph-duotone ph-star%s"></i>' % (' on' if n <= r else '') for n in range(1, 6))
                 avg = '<span class="gr"><span class="stars gs">%s</span><em>%s</em></span>' % (st, e(N['grAvg'].format(avg='%.2f' % float(k['gr_avg']))))
             rv = '<a class="rv" href="%s">%s</a>' % (e(k['review']), e(N['review'])) if k.get('review') else ''
-            b += '<div class="sg"><img alt="" loading="lazy" width="40" height="60" src="%s"><div><b>%s</b><span>%s</span>%s<span class="rg"><span class="sx">★</span>%s</span>%s</div></div>' % (gr_img(k['cover']), e(k['title']), e(k['author']), avg, e(N['rikuGave'].format(n=k['rating'])), rv)
+            b += '<div class="sg" data-bookcard="1" data-gr-id="%s"><img alt="" loading="lazy" width="40" height="60" src="%s"><div><b>%s</b><span>%s</span>%s<span class="rg"><span class="sx">★</span>%s</span>%s</div></div>' % (e(g), gr_img(k['cover']), e(k['title']), e(k['author']), avg, e(N['rikuGave'].format(n=k['rating'])), rv)
         b += '</div>'
     q = re.sub(r'%20', '+', __import__('urllib.parse').parse.quote(x.get('q') or x['short']))
     b += '<div class="sgx"><a href="https://www.goodreads.com/search?q=%s&amp;search_type=lists" rel="noopener"><i class="ph-duotone ph-arrow-square-out"></i>%s</a><a href="https://www.nytimes.com/search?query=%s" rel="noopener"><i class="ph-duotone ph-arrow-square-out"></i>%s</a>' % (q, e(N['goodreads']), q, e(N['nyt']))
@@ -86,7 +86,7 @@ def task_page(i):
     b += '</div></div><a class="cta" href="/#/sizes">Start the challenge</a>'
     page = '<!DOCTYPE html>\n<html lang="en">\n<head>\n' + META + head(title, desc, url(i), ld({
         '@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url(i), 'description': desc,
-        'isPartOf': {'@type': 'WebSite', 'name': SITE_NAME, 'url': SITE + '/'}})) + '\n' + HEAD_ASSETS + '\n</head>\n<body>\n<main class="app">' + b + '</main>\n</body>\n</html>\n'
+        'isPartOf': {'@type': 'WebSite', 'name': SITE_NAME, 'url': SITE + '/'}})) + '\n' + HEAD_ASSETS + '\n</head>\n<body>\n<main class="app">' + b + '</main>\n<script src="/books-hover.js" defer></script>\n</body>\n</html>\n'
     d = os.path.join(ROOT, 'tasks', SL[i]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page)
 

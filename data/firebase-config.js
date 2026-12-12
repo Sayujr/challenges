@@ -1,0 +1,1 @@
+window.FIREBASE_CONFIG={apiKey:"AIzaSyDFO-bUbGydFEyuPniQLBUkiUIB5WOLBu4",authDomain:"mirage-challenges.firebaseapp.com",projectId:"mirage-challenges",storageBucket:"mirage-challenges.firebasestorage.app",messagingSenderId:"856009203311",appId:"1:856009203311:web:8d71f2d7c5644c14fe379a",measurementId:"G-19YCPLNJW7"};

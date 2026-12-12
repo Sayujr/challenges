@@ -434,5 +434,14 @@
   "storyTitle": "Help Riku choose his book about {topic}",
   "storyLine": "I voted for {title}. Which would you pick?",
   "instagram": "You can also vote in my Instagram stories."
+ },
+ "bookcard": {
+  "goodreads": "Goodreads",
+  "bookshop": "Buy on Bookshop",
+  "review": "Read the review",
+  "avg": "{avg} on Goodreads",
+  "gave": "Riku gave it {n}",
+  "use": "Use this book for {task}",
+  "close": "Close"
  }
 }
