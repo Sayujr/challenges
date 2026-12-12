@@ -381,3 +381,26 @@ a.tile,button.tile{cursor:pointer}
 .g .tile .ck i{font-size:14cqw!important}
 .tb-a .tile.book .tl{letter-spacing:0;font-size:max(6.5px,9.5cqw);padding:3% 2%}.tb-a .tile.book .tl i{font-size:1.15em;margin-right:.2em}
 .ticker{margin:6px 2px;font:600 13px Inter;color:var(--mut,#6b6258)}
+/* round 16: frame A */
+.frm{padding:20px;background:#fbf8f2;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.frm .frc{border:2.5px solid #b3261e;padding:6px;background:#fbf8f2}
+.frm .fri{position:relative;border:1px solid #b3261e;padding:16px 14px 20px}
+.frm .fo{position:absolute;width:15px;height:15px;background:#e9c46a;border:1.2px solid #c9a24a;transform:rotate(45deg);box-shadow:0 0 0 3px #fbf8f2}
+.frm .fo::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#b3261e}
+.frm .fo.tl{left:-16px;top:-16px}.frm .fo.tr{right:-16px;top:-16px}.frm .fo.bl{left:-16px;bottom:-16px}.frm .fo.br{right:-16px;bottom:-16px}
+.frm .frt{display:flex;align-items:center;gap:12px;margin:2px 4px 14px}
+.frm .frt i{flex:1;height:1px;background:#c9a24a}
+.frm .frt div{text-align:center;font:600 26px/1.1 Newsreader,serif;color:#b3261e}
+.frm .frt b{font-weight:600}.frm .frt small{display:block;margin-top:6px;font:800 11px Inter;letter-spacing:.34em;color:#8a6d1f}
+.frm.maroon{padding:26px;background-color:#5a1420}
+.frm.maroon .frc{background:#fbf6ea;border-color:#c9a24a}
+.frm.maroon .fri{border-color:#c9a24a}
+.frm.maroon .fo{box-shadow:0 0 0 3px #fbf6ea}.frm.maroon .fo::after{background:#7a1a28}
+.frm.maroon .frt div{color:#7a1a28}
+.frm .books{margin:4px 0 0}.frm .g{margin:6px 0 4px}
+.frm .cert,.frm .cert.mirage{background:none;box-shadow:none;color:#1d1b19;padding:0}
+.frm .cert .in2,.frm .cert.mirage .in2{border:0;padding:12px 4px}
+.frm .cert.mirage .k{color:var(--red)}.frm .cert.mirage h2{color:#1d1b19}.frm .cert.mirage .nm{color:var(--red)}.frm .cert.mirage p{color:#3d3a35}.frm .cert.mirage .sig b{color:#1d1b19}.frm .cert.mirage .sig{color:#6b665f}
+.frm .cert.riku .in2{background:none}
+@media (max-width:480px){.frm{padding:12px}.frm.maroon{padding:16px}.frm .fri{padding:14px 9px 16px}.frm .frt div{font-size:22px}}
+.pr{padding:0 12px}

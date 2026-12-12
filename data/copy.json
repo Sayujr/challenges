@@ -561,5 +561,8 @@
   "kids": "Kids Book Bingo",
   "vote": "Help me choose",
   "group": "Goodreads group"
+ },
+ "frame": {
+  "year": "2027"
  }
 }
