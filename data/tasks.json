@@ -177,7 +177,7 @@
    "name": "Read a memoir",
    "short": "Memoir",
    "icon": "pen-nib",
-   "note": "A memoir is the closest you can get to someone explaining their own life in their own words. The best ones are honest about what the writer got wrong.",
+   "note": "A memoir is the closest you can get to living someone else's life.",
    "advanced": false,
    "tags": {
     "likes": [
@@ -448,7 +448,7 @@
    "name": "Read a book set in Africa",
    "short": "Africa",
    "icon": "globe-hemisphere-east",
-   "note": "Africa is a continent of more than fifty countries, and the shelves in the West show only a small part of it. A book set there, ideally by someone who lives or has lived there, widens the map.",
+   "note": "Africa is a continent of more than fifty countries, and the shelves in the West show only a small part of it. A book set there, ideally by someone who lives or has lived there, widens the map. I have not read nearly enough from there myself; the ones I have are below.",
    "advanced": false,
    "tags": {
     "likes": [],

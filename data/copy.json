@@ -32,7 +32,6 @@
    "bingo": "Bingo or checklist"
   },
   "join": "Join the Mirage Challenge",
-  "see": "See Riku's challenge",
   "make": "Make your own",
   "resume": "Continue my challenge",
   "resumeSub": "{name}, {done} of {total} tasks done",
@@ -45,14 +44,16 @@
   "heroTitle": "Riku is reading {n} books for {n} tasks this year.",
   "heroCount": "{done} of {total} read so far",
   "heroNone": "Nothing finished yet, the year starts on 1 January.",
-  "seeSub": "Follow the books I pick for each task this year.",
-  "joinSub": "Take the same list in any size, from six books to all twenty-one.",
+  "joinSub": "The full list of 21 tasks, for readers who want a harder year.",
   "makeSub": "Answer four questions and get a list that suits how you read.",
   "more": "Read more",
   "less": "Show less",
   "rulesShow": "Show the rules",
   "rulesHide": "Hide the rules",
-  "heroChosen": "{done} of {total} books chosen so far"
+  "heroChosen": "{done} of {total} books chosen so far",
+  "heroSee": "See my challenge",
+  "joinRiku": "Join my challenge",
+  "joinRikuSub": "Take my twelve tasks and read along with me. You can change the list before you confirm it."
  },
  "sizes": {
   "title": "Choose a size",
@@ -375,12 +376,29 @@
   "by": "{author}",
   "button": "Read with me",
   "soon": "Riku's pick for this task is coming soon.",
-  "added": "{title} is now on this task."
+  "added": "{title} is now on this task.",
+  "addTitle": "Add this task first?",
+  "addLine": "{task} is not in your challenge yet. Add it, and then log {title} on it.",
+  "addYes": "Add the task",
+  "addNo": "Not now"
  },
  "panel": {
   "finished": "Finished {date}",
   "change": "Change book",
   "open": "Open the task",
   "close": "Close"
+ },
+ "draft": {
+  "tag": "Draft",
+  "line": "This list is a draft, so you can still change it. Books you log now are kept.",
+  "confirm": "Confirm my 2027 challenge",
+  "size": "Change the size",
+  "tasks": "Add or remove tasks",
+  "dialogTitle": "Confirm your challenge",
+  "dialogLine": "Once you confirm, the list of tasks is locked for the year. You can keep logging books as before.",
+  "dialogYes": "Confirm",
+  "dialogNo": "Keep editing",
+  "apply": "Use this size",
+  "libDone": "Save these tasks"
  }
 }

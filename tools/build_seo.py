@@ -9,6 +9,8 @@ def J(p): return json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 COPY, TASKS, CH, RB = J('data/copy.json'), J('data/tasks.json')['tasks'], J('data/challenges.json'), J('data/riku-books.json')
 TM = {t['id']: t for t in TASKS}
 MAIN, ADV = CH['mirage']['main'], CH['mirage']['advanced']
+REST = [t['id'] for t in TASKS if t['id'] not in MAIN + ADV]
+ALL = MAIN + ADV + REST
 e = lambda s: html.escape(str(s), quote=True)
 N = COPY['notes']
 TITLE = 'The 2027 Reading Challenge: 21 Tasks, Book Bingo and Book Lists'
@@ -17,7 +19,7 @@ IMG = SITE + '/img/mirage-card.png'
 
 def slugs():
     seen, out = {}, {}
-    for i in MAIN + ADV:
+    for i in ALL:
         s = re.sub(r'[^a-z0-9]+', '-', TM[i]['short'].lower()).strip('-')
         if s in seen: s = s + '-' + re.sub(r'[^a-z0-9]+', '-', i.lower())
         seen[s] = i; out[i] = s
@@ -93,7 +95,7 @@ def tasks_index():
     desc = COPY['start']['welcome'][1].split('(')[0].strip() if False else 'The main challenge has 21 tasks, with three harder ones for anyone who wants more.'
     def lst(ids): return '<ul class="tl2">' + ''.join('<li><a href="/tasks/%s/"><b>%s</b><span>%s</span></a></li>' % (SL[i], e(TM[i]['short']), e(TM[i]['name'])) for i in ids) + '</ul>'
     b = '<div class="top"><a class="bk" href="/" aria-label="%s"><i class="ph-bold ph-arrow-left"></i></a><div><h1 class="ttl">%s</h1></div></div>' % (e(COPY['app']['back']), e(SITE_NAME))
-    b += '<div class="td"><h2 class="sgh">Main challenge tasks</h2>%s<h2 class="sgh">Advanced tasks</h2>%s</div><a class="cta" href="/">Start the challenge</a>' % (lst(MAIN), lst(ADV))
+    b += '<div class="td"><h2 class="sgh">Main challenge tasks</h2>%s<h2 class="sgh">Advanced tasks</h2>%s<h2 class="sgh">More tasks</h2>%s</div><a class="cta" href="/#/sizes">Start the challenge</a>' % (lst(MAIN), lst(ADV), lst(REST))
     page = '<!DOCTYPE html>\n<html lang="en">\n<head>\n' + META + head(title, desc, SITE + '/tasks/') + '\n' + HEAD_ASSETS + '\n</head>\n<body>\n<main class="app">' + b + '</main>\n</body>\n</html>\n'
     os.makedirs(os.path.join(ROOT, 'tasks'), exist_ok=True)
     open(os.path.join(ROOT, 'tasks', 'index.html'), 'w', encoding='utf-8').write(page)
@@ -122,10 +124,10 @@ def kids():
     sub('kids/index.html', 'seo-head', '\n' + head(t, d, SITE + '/kids/') + '\n')
 
 def maps():
-    urls = [SITE + '/', SITE + '/tasks/', SITE + '/kids/'] + [url(i) for i in MAIN + ADV]
+    urls = [SITE + '/', SITE + '/tasks/', SITE + '/kids/'] + [url(i) for i in ALL]
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('<url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
 
-for i in MAIN + ADV: task_page(i)
+for i in ALL: task_page(i)
 tasks_index(); home(); kids(); maps()
-print('built', len(MAIN + ADV), 'task pages')
+print('built', len(ALL), 'task pages')
