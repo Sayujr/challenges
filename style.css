@@ -232,3 +232,8 @@ i.ph-duotone,i.ph-bold{line-height:1}
 .sg .gr{display:flex;align-items:center;gap:6px;font:500 12px Inter;color:#3d3a35;margin:1px 0 3px}.sg .gr em{font-style:normal}
 .sg .gs i{font-size:13px}
 .sg .rg{display:inline-flex;align-items:center;gap:3px;background:#fbe9e5;color:#8a2a22;border-radius:99px;padding:2px 9px;font:700 11.5px Inter;margin:0 0 2px}.sg .rg .sx{display:inline;margin:0;font-size:11px;color:var(--red)}
+/* seo pages */
+.h1{margin:4px 0 6px;font:600 24px/1.15 Newsreader,serif}
+.tl2{list-style:none;margin:6px 0 14px;padding:0}.tl2 a{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.tl2 b{display:block;font:800 10.5px Inter;letter-spacing:.1em;color:var(--red);text-transform:uppercase}.tl2 span{font:500 15px Newsreader,serif}
+.seo{padding:22px 18px}.seo h1{font:600 26px/1.15 Newsreader,serif;margin:0 0 10px}.seo h2{font:600 19px Newsreader,serif}.seo p,.seo li{font:400 15px/1.5 Newsreader,serif}.seo a{color:var(--red);text-decoration:underline}
+.td h2.sgh{font:800 11px Inter;letter-spacing:.1em;margin:14px 0 8px}

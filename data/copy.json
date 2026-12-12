@@ -6,8 +6,8 @@
   "loading": "Loading the challenge.",
   "loadError": "The challenge data could not be loaded. Please check your connection and reload the page.",
   "tabs": {
-   "card": "Card",
-   "list": "List",
+   "card": "Bingo card",
+   "list": "Checklist",
    "progress": "Progress"
   },
   "signature": "Riku Sayuj",
@@ -136,8 +136,8 @@
  "card": {
   "compact": "Compact",
   "full": "Full",
-  "card": "Card",
-  "list": "List",
+  "card": "Bingo card",
+  "list": "Checklist",
   "free": "Free",
   "freeFull": "Free",
   "advanced": "Advanced",
