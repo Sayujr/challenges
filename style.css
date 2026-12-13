@@ -335,8 +335,8 @@ a.tile,button.tile{cursor:pointer}
 .tile.adv{background:linear-gradient(160deg,#2b2520,#1d1b19);border-color:#c9a24a;color:var(--gold)}.tile.adv i{color:var(--gold)}
 .tile.line{box-shadow:0 0 0 3px var(--red);z-index:1}.tile.sel{box-shadow:0 0 0 3px var(--red);z-index:1}
 .tile.fin{box-shadow:inset 0 0 0 3px var(--gold)}
-.tile .bd{position:absolute;top:5cqw;right:5cqw;font:800 max(7.5px,11cqw)/1 Inter,sans-serif;background:var(--red);color:#fff;border-radius:99px;padding:3cqw 5cqw}
-.tile .bd.ok{background:#2f6b34}.tile .bd.sg{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.tile .bd{position:absolute;top:2px;right:2px;font:800 max(7px,10cqw)/1 Inter,sans-serif;background:var(--red);color:#fff;border-radius:0 6px 0 6px;padding:4cqw 6cqw;z-index:2}
+.tile .bd.ok{background:#2f6b34}.tile .bd.sg{background:#fbf3e3;color:var(--red);box-shadow:inset 0 -1px 0 #e6d8bd,inset 1px 0 0 #e6d8bd}
 .g.full .tile .tl{-webkit-line-clamp:3;font-size:max(8px,11cqw)}.g.full .tile i{font-size:34cqw}
 /* tile with a book */
 .tile .cvw{position:relative;display:block;background:#f3dcd6;overflow:hidden}
@@ -404,3 +404,6 @@ a.tile,button.tile{cursor:pointer}
 .frm .cert.riku .in2{background:none}
 @media (max-width:480px){.frm{padding:12px}.frm.maroon{padding:16px}.frm .fri{padding:14px 9px 16px}.frm .frt div{font-size:22px}}
 .pr{padding:0 12px}
+.dock .go.off{opacity:.4}
+.szp{margin-top:8px;max-width:150px}.szp .g{gap:2px;margin:0}.szp .tile{border-width:1px;border-radius:3px;padding:0}.szp .tile i{font-size:55cqw!important;margin:0}.szp .tile.free{border:0}
+.slink{display:block;margin:8px 16px;font:600 13px Inter;color:var(--red);text-decoration:underline}

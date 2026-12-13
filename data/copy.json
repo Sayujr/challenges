@@ -135,7 +135,9 @@
   "done": "Done",
   "add": "Add this task",
   "remove": "Take this task out",
-  "none": "No task matches that search."
+  "none": "No task matches that search.",
+  "startOwn": "Start with these tasks",
+  "ownCount": "{done} of {total} chosen"
  },
  "card": {
   "compact": "Compact",
@@ -289,7 +291,8 @@
   "alreadyCancel": "Keep my challenge",
   "rikuOwner": "Riku",
   "ownerPrompt": "Your first name for the link",
-  "ownerPlaceholder": "First name"
+  "ownerPlaceholder": "First name",
+  "useRiku": "Use Riku's list"
  },
  "finish": {
   "bingoTitle": "Bingo",
@@ -364,7 +367,8 @@
   "bookPlaceholder": "Title of a book they read",
   "addBook": "Add this book",
   "printCert": "Print the certificate",
-  "back": "Back to the challenge"
+  "back": "Back to the challenge",
+  "start": "Start the kids list"
  },
  "levels": {
   "bingo": "Bingo",
@@ -431,7 +435,11 @@
   "dialogYes": "Confirm",
   "dialogNo": "Keep editing",
   "apply": "Use this size",
-  "libDone": "Save these tasks"
+  "libDone": "Save these tasks",
+  "convertTitle": "Make it your own list?",
+  "convertLine": "Changing the tasks makes this your own list, not the Mirage Challenge. Go ahead?",
+  "convertYes": "Go ahead",
+  "convertNo": "Keep the Mirage Challenge"
  },
  "vote": {
   "title": "Help me choose",
@@ -564,5 +572,15 @@
  },
  "frame": {
   "year": "2027"
+ },
+ "own": {
+  "title": "How many tasks?",
+  "6": "6 tasks",
+  "9": "9 tasks",
+  "12": "12 tasks",
+  "16": "16 tasks",
+  "21": "21 tasks",
+  "next": "Choose my tasks",
+  "guided": "Suggest a list for me instead"
  }
 }
