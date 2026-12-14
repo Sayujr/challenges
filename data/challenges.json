@@ -90,6 +90,474 @@
   "name": "Kids Book Bingo",
   "owner": "",
   "main": [
+   "k-nowords",
+   "k-count",
+   "k-kind",
+   "k-how",
+   "k-change",
+   "k-helpers",
+   "k-feeling",
+   "k-culture",
+   "k-library",
+   "k-nature",
+   "k-grand",
+   "k-family"
+  ],
+  "advanced": [],
+  "free": false,
+  "kidsTasks": [
+   {
+    "id": "k0",
+    "name": "An animal story",
+    "short": "An animal story",
+    "icon": "dog",
+    "color": "#f4a261",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k1",
+    "name": "A bedtime book",
+    "short": "A bedtime book",
+    "icon": "moon-stars",
+    "color": "#6c5ce7",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k2",
+    "name": "A funny book",
+    "short": "A funny book",
+    "icon": "smiley",
+    "color": "#ff6b6b",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k3",
+    "name": "A space adventure",
+    "short": "A space adventure",
+    "icon": "rocket-launch",
+    "color": "#118ab2",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k4",
+    "name": "A book read aloud",
+    "short": "A book read aloud",
+    "icon": "book-open",
+    "color": "#06d6a0",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k5",
+    "name": "A book with a film",
+    "short": "A book with a film",
+    "icon": "film-slate",
+    "color": "#ef476f",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k6",
+    "name": "A book set outdoors",
+    "short": "A book set outdoors",
+    "icon": "tree",
+    "color": "#2a9d8f",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k7",
+    "name": "Your favourite again",
+    "short": "Your favourite again",
+    "icon": "star",
+    "color": "#ffb703",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k8",
+    "name": "A map in the book",
+    "short": "A map in the book",
+    "icon": "map-trifold",
+    "color": "#8338ec",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k9",
+    "name": "A fairy tale",
+    "short": "A fairy tale",
+    "icon": "crown",
+    "color": "#e76f51",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k10",
+    "name": "A mystery",
+    "short": "A mystery",
+    "icon": "magnifying-glass",
+    "color": "#264653",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k11",
+    "name": "A rhyming book",
+    "short": "A rhyming book",
+    "icon": "music-notes",
+    "color": "#f15bb5",
+    "note": "",
+    "advanced": false,
+    "band": "legacy"
+   },
+   {
+    "id": "k-culture",
+    "name": "A story from another culture",
+    "short": "A story from another culture",
+    "icon": "globe-hemisphere-west",
+    "color": "#2a8bb5",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-feeling",
+    "name": "A book about a big feeling",
+    "short": "A book about a big feeling",
+    "icon": "heart",
+    "color": "#d6336c",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-library",
+    "name": "A library book",
+    "short": "A library book",
+    "icon": "books",
+    "color": "#7c5ce0",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-nature",
+    "name": "A book about nature",
+    "short": "A book about nature",
+    "icon": "tree",
+    "color": "#1f7a4d",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-grand",
+    "name": "A book read with a grandparent",
+    "short": "A book read with a grandparent",
+    "icon": "users",
+    "color": "#c2410c",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-family",
+    "name": "A book about a different family",
+    "short": "A book about a different family",
+    "icon": "house-line",
+    "color": "#e2574c",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-prize",
+    "name": "A book that won a prize",
+    "short": "A book that won a prize",
+    "icon": "trophy",
+    "color": "#e9b40a",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-chose",
+    "name": "A book they chose themselves",
+    "short": "A book they chose themselves",
+    "icon": "hand-pointing",
+    "color": "#2a63b5",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-food",
+    "name": "A book about food",
+    "short": "A book about food",
+    "icon": "orange-slice",
+    "color": "#e07a2e",
+    "note": "",
+    "advanced": false,
+    "band": "all"
+   },
+   {
+    "id": "k-faces",
+    "name": "A book with real baby faces",
+    "short": "A book with real baby faces",
+    "icon": "baby",
+    "color": "#e2574c",
+    "note": "",
+    "advanced": false,
+    "band": "0-2"
+   },
+   {
+    "id": "k-bath",
+    "name": "A bath book",
+    "short": "A bath book",
+    "icon": "bathtub",
+    "color": "#2a8bb5",
+    "note": "",
+    "advanced": false,
+    "band": "0-2"
+   },
+   {
+    "id": "k-sounds",
+    "name": "A book with animal sounds",
+    "short": "A book with animal sounds",
+    "icon": "cat",
+    "color": "#e07a2e",
+    "note": "",
+    "advanced": false,
+    "band": "0-2"
+   },
+   {
+    "id": "k-bedtime",
+    "name": "A bedtime book",
+    "short": "A bedtime book",
+    "icon": "moon-stars",
+    "color": "#7c5ce0",
+    "note": "",
+    "advanced": false,
+    "band": "0-2"
+   },
+   {
+    "id": "k-home",
+    "name": "A book in their home language",
+    "short": "A book in their home language",
+    "icon": "translate",
+    "color": "#14806e",
+    "note": "",
+    "advanced": false,
+    "band": "0-2"
+   },
+   {
+    "id": "k-day",
+    "name": "A book about their day",
+    "short": "A book about their day",
+    "icon": "sun-horizon",
+    "color": "#e9b40a",
+    "note": "",
+    "advanced": false,
+    "band": "0-2"
+   },
+   {
+    "id": "k-mirror",
+    "name": "A book with a mirror",
+    "short": "A book with a mirror",
+    "icon": "sparkle",
+    "color": "#c2348f",
+    "note": "",
+    "advanced": false,
+    "band": "0-2"
+   },
+   {
+    "id": "k-sing",
+    "name": "A book to sing",
+    "short": "A book to sing",
+    "icon": "music-notes",
+    "color": "#c2348f",
+    "note": "",
+    "advanced": false,
+    "band": "0-2"
+   },
+   {
+    "id": "k-nowords",
+    "name": "A book with no words",
+    "short": "A book with no words",
+    "icon": "image",
+    "color": "#7c5ce0",
+    "note": "",
+    "advanced": false,
+    "band": "3-5"
+   },
+   {
+    "id": "k-count",
+    "name": "A counting or shapes book",
+    "short": "A counting or shapes book",
+    "icon": "shapes",
+    "color": "#2a8bb5",
+    "note": "",
+    "advanced": false,
+    "band": "3-5"
+   },
+   {
+    "id": "k-kind",
+    "name": "A book about being kind",
+    "short": "A book about being kind",
+    "icon": "hand-heart",
+    "color": "#d6336c",
+    "note": "",
+    "advanced": false,
+    "band": "3-5"
+   },
+   {
+    "id": "k-how",
+    "name": "A book about how things work",
+    "short": "A book about how things work",
+    "icon": "gear",
+    "color": "#4a5578",
+    "note": "",
+    "advanced": false,
+    "band": "3-5"
+   },
+   {
+    "id": "k-change",
+    "name": "A book about a big change",
+    "short": "A book about a big change",
+    "icon": "butterfly",
+    "color": "#14806e",
+    "note": "",
+    "advanced": false,
+    "band": "3-5"
+   },
+   {
+    "id": "k-helpers",
+    "name": "A book about people who help",
+    "short": "A book about people who help",
+    "icon": "fire-truck",
+    "color": "#e2574c",
+    "note": "",
+    "advanced": false,
+    "band": "3-5"
+   },
+   {
+    "id": "k-chapter",
+    "name": "A first chapter book",
+    "short": "A first chapter book",
+    "icon": "book-bookmark",
+    "color": "#7c5ce0",
+    "note": "",
+    "advanced": false,
+    "band": "6-8"
+   },
+   {
+    "id": "k-true",
+    "name": "A true story about a real person",
+    "short": "A true story about a real person",
+    "icon": "user-circle",
+    "color": "#2a63b5",
+    "note": "",
+    "advanced": false,
+    "band": "6-8"
+   },
+   {
+    "id": "k-own",
+    "name": "A book they read on their own",
+    "short": "A book they read on their own",
+    "icon": "book-open",
+    "color": "#16a34a",
+    "note": "",
+    "advanced": false,
+    "band": "6-8"
+   },
+   {
+    "id": "k-poems",
+    "name": "A book of poems",
+    "short": "A book of poems",
+    "icon": "feather",
+    "color": "#c2348f",
+    "note": "",
+    "advanced": false,
+    "band": "6-8"
+   },
+   {
+    "id": "k-invent",
+    "name": "A book about an invention",
+    "short": "A book about an invention",
+    "icon": "lightbulb",
+    "color": "#e9b40a",
+    "note": "",
+    "advanced": false,
+    "band": "6-8"
+   },
+   {
+    "id": "k-past",
+    "name": "A story set long ago",
+    "short": "A story set long ago",
+    "icon": "castle-turret",
+    "color": "#c2410c",
+    "note": "",
+    "advanced": false,
+    "band": "6-8"
+   },
+   {
+    "id": "k-series",
+    "name": "A book in a series",
+    "short": "A book in a series",
+    "icon": "stack",
+    "color": "#2a63b5",
+    "note": "",
+    "advanced": false,
+    "band": "9-12"
+   },
+   {
+    "id": "k-grow",
+    "name": "A book about growing up",
+    "short": "A book about growing up",
+    "icon": "plant",
+    "color": "#1f7a4d",
+    "note": "",
+    "advanced": false,
+    "band": "9-12"
+   },
+   {
+    "id": "k-passion",
+    "name": "A nonfiction book on a passion",
+    "short": "A nonfiction book on a passion",
+    "icon": "compass",
+    "color": "#e07a2e",
+    "note": "",
+    "advanced": false,
+    "band": "9-12"
+   },
+   {
+    "id": "k-graphic",
+    "name": "A graphic novel",
+    "short": "A graphic novel",
+    "icon": "squares-four",
+    "color": "#d6336c",
+    "note": "",
+    "advanced": false,
+    "band": "9-12"
+   }
+  ],
+  "legacy": [
    "k0",
    "k1",
    "k2",
@@ -103,118 +571,64 @@
    "k10",
    "k11"
   ],
-  "advanced": [],
-  "free": false,
-  "kidsTasks": [
-   {
-    "id": "k0",
-    "name": "An animal story",
-    "short": "An animal story",
-    "icon": "dog",
-    "color": "#f4a261",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k1",
-    "name": "A bedtime book",
-    "short": "A bedtime book",
-    "icon": "moon-stars",
-    "color": "#6c5ce7",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k2",
-    "name": "A funny book",
-    "short": "A funny book",
-    "icon": "smiley",
-    "color": "#ff6b6b",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k3",
-    "name": "A space adventure",
-    "short": "A space adventure",
-    "icon": "rocket-launch",
-    "color": "#118ab2",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k4",
-    "name": "A book read aloud",
-    "short": "A book read aloud",
-    "icon": "book-open",
-    "color": "#06d6a0",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k5",
-    "name": "A book with a film",
-    "short": "A book with a film",
-    "icon": "film-slate",
-    "color": "#ef476f",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k6",
-    "name": "A book set outdoors",
-    "short": "A book set outdoors",
-    "icon": "tree",
-    "color": "#2a9d8f",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k7",
-    "name": "Your favourite again",
-    "short": "Your favourite again",
-    "icon": "star",
-    "color": "#ffb703",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k8",
-    "name": "A map in the book",
-    "short": "A map in the book",
-    "icon": "map-trifold",
-    "color": "#8338ec",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k9",
-    "name": "A fairy tale",
-    "short": "A fairy tale",
-    "icon": "crown",
-    "color": "#e76f51",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k10",
-    "name": "A mystery",
-    "short": "A mystery",
-    "icon": "magnifying-glass",
-    "color": "#264653",
-    "note": "",
-    "advanced": false
-   },
-   {
-    "id": "k11",
-    "name": "A rhyming book",
-    "short": "A rhyming book",
-    "icon": "music-notes",
-    "color": "#f15bb5",
-    "note": "",
-    "advanced": false
-   }
-  ]
+  "bands": {
+   "0-2": [
+    "k-faces",
+    "k-bath",
+    "k-sounds",
+    "k-bedtime",
+    "k-home",
+    "k-day",
+    "k-mirror",
+    "k-sing",
+    "k-grand",
+    "k-library",
+    "k-nature",
+    "k-culture"
+   ],
+   "3-5": [
+    "k-nowords",
+    "k-count",
+    "k-kind",
+    "k-how",
+    "k-change",
+    "k-helpers",
+    "k-feeling",
+    "k-culture",
+    "k-library",
+    "k-nature",
+    "k-grand",
+    "k-family"
+   ],
+   "6-8": [
+    "k-chapter",
+    "k-true",
+    "k-own",
+    "k-poems",
+    "k-invent",
+    "k-past",
+    "k-feeling",
+    "k-culture",
+    "k-library",
+    "k-nature",
+    "k-family",
+    "k-prize"
+   ],
+   "9-12": [
+    "k-series",
+    "k-grow",
+    "k-passion",
+    "k-graphic",
+    "k-feeling",
+    "k-culture",
+    "k-library",
+    "k-nature",
+    "k-family",
+    "k-prize",
+    "k-grand",
+    "k-chose"
+   ]
+  }
  },
  "themes": {
   "world": [

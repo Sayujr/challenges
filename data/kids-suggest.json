@@ -1,0 +1,408 @@
+{
+ "k-grand": {
+  "3 to 5": [
+   {
+    "title": "A Maleta Full of Treasures",
+    "author": "Natalia Sylvester",
+    "isbn": "9780593462423",
+    "reason": "Pura Belpre Illustrator Honor",
+    "fit": "It's been three years since Abuela's last visit",
+    "age": "3-5 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/isbn/9780593462423",
+     "https://www.readbrightly.com/books/9780593462423/a-maleta-full-of-treasures-by-natalia-sylvester-illustrated-by-juana-medina/"
+    ]
+   }
+  ]
+ },
+ "k-kind": {
+  "3 to 5": [
+   {
+    "title": "Last Stop on Market Street",
+    "author": "Matt de la Pena",
+    "isbn": "9780399257742",
+    "reason": "Newbery Medal winner",
+    "fit": "an inclusive ode to kindness, empathy, gratitude, and finding joy in unexpected places",
+    "age": "3-5 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/310757/last-stop-on-market-street-by-matt-de-la-pena-illustrated-by-christian-robinson/",
+     "http://openlibrary.org/books/OL25919351M/Last_Stop_on_Market_Street"
+    ]
+   },
+   {
+    "title": "The Rabbit Listened",
+    "author": "Cori Doerrfeld",
+    "isbn": "9780735229358",
+    "reason": "4.5 from 9,900 readers",
+    "fit": "A moving and universal picture book about the power of listening to show empathy and kindness, sure to soothe heartaches big and small.",
+    "age": "3-5 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/552119/the-rabbit-listened-by-cori-doerrfeld/",
+     "https://www.goodreads.com/en/book/show/63275524"
+    ]
+   }
+  ]
+ },
+ "k-chapter": {
+  "6 to 8": [
+   {
+    "title": "Dragon Masters #1: Rise of the Earth Dragon",
+    "author": "Tracey West",
+    "isbn": "9780545646239",
+    "reason": "4.2 from 8,000 readers",
+    "fit": "This series is part of Scholastic's early chapter book line, Branches.",
+    "age": "Ages: 6 - 8",
+    "src": [
+     "https://clubs.scholastic.com/dragon-masters%3A-rise-of-the-earth-dragon/9780545646239-rco-us.html",
+     "https://www.goodreads.com/list/show/92199.Transitional_Chapter_Books_Series_6_8_years_old_"
+    ]
+   }
+  ]
+ },
+ "k-feeling": {
+  "9 to 12": [
+   {
+    "title": "The War That Saved My Life",
+    "author": "Kimberly Brubaker Bradley",
+    "isbn": "9780147510488",
+    "reason": "Newbery Honor Book",
+    "fit": "Ada's realistic anger and fear, come to life in Bradley's affecting and austerely told story",
+    "age": "Age Range: 9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/314816/the-war-that-saved-my-life-by-kimberly-brubaker-bradley/",
+     "https://www.goodreads.com/book/show/26067890"
+    ]
+   }
+  ]
+ },
+ "k-family": {
+  "9 to 12": [
+   {
+    "title": "The Mighty Miss Malone",
+    "author": "Christopher Paul Curtis",
+    "isbn": "9780440422143",
+    "reason": "4.1 from 16,000 readers",
+    "fit": "The dramatic and unforgettable story of a girl and a family caught up in the turbulent days of the Depression",
+    "age": "9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/35775/the-mighty-miss-malone-by-christopher-paul-curtis/9780440422143",
+     "https://goodreads.com/book/show/11288619"
+    ]
+   },
+   {
+    "title": "The War That Saved My Life",
+    "author": "Kimberly Brubaker Bradley",
+    "isbn": "9780147510488",
+    "reason": "Newbery Honor, 2016",
+    "fit": "So begins a new adventure for Ada, and for Susan Smith, the woman who is forced to take the two kids in.",
+    "age": "9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/314816/the-war-that-saved-my-life-by-kimberly-brubaker-bradley/9780147510488",
+     "https://en.wikipedia.org/wiki/Newbery_Medal"
+    ]
+   }
+  ]
+ },
+ "k-prize": {
+  "6 to 8": [
+   {
+    "title": "Don't Throw It to Mo!",
+    "author": "David A. Adler",
+    "isbn": "9780698136137",
+    "reason": "Geisel Award winner, 2016",
+    "fit": "Winner of the 2016 Theodor Seuss Geisel Award",
+    "age": "6-7 years",
+    "src": [
+     "http://www.penguinrandomhouse.com/books/314933/dont-throw-it-to-mo-by-david-a-adler-illustrated-by-sam-ricks/",
+     "https://en.wikipedia.org/wiki/Theodor_Seuss_Geisel_Award"
+    ]
+   },
+   {
+    "title": "Amanda Pig and the Really Hot Day",
+    "author": "Jean Van Leeuwen",
+    "isbn": "9780142407752",
+    "reason": "Geisel Honor Book, 2006",
+    "fit": "A THEODOR SEUSS GEISEL HONOR BOOK",
+    "age": "6-8 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/291096/amanda-pig-and-the-really-hot-day-by-jean-van-leeuwen-illustrated-by-ann-schweninger/",
+     "https://en.wikipedia.org/wiki/Theodor_Seuss_Geisel_Award"
+    ]
+   }
+  ],
+  "9 to 12": [
+   {
+    "title": "The War That Saved My Life",
+    "author": "Kimberly Brubaker Bradley",
+    "isbn": "9780147510488",
+    "reason": "Newbery Honor, 2016",
+    "fit": "Newbery Honor Book",
+    "age": "9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/314816/the-war-that-saved-my-life-by-kimberly-brubaker-bradley/9780147510488",
+     "https://en.wikipedia.org/wiki/Newbery_Medal"
+    ]
+   },
+   {
+    "title": "Roller Girl",
+    "author": "Victoria Jamieson",
+    "isbn": "9780525429678",
+    "reason": "Newbery Honor, 2016",
+    "fit": "A NEWBERY HONOR AWARD WINNER",
+    "age": "9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/313687/roller-girl-by-victoria-jamieson/9780525429678",
+     "https://en.wikipedia.org/wiki/Newbery_Medal"
+    ]
+   },
+   {
+    "title": "Because of Winn-Dixie",
+    "author": "Kate DiCamillo",
+    "isbn": "9781536214345",
+    "reason": "Newbery Honor, 2001",
+    "fit": "HONOR Newbery Honor Book",
+    "age": "9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/653863/because-of-winn-dixie-by-kate-dicamillo/9781536214345",
+     "https://en.wikipedia.org/wiki/Newbery_Medal"
+    ]
+   },
+   {
+    "title": "Merci Suárez Changes Gears",
+    "author": "Meg Medina",
+    "isbn": "9781536212587",
+    "reason": "Newbery Medal, 2019",
+    "fit": "2019 Newbery Medal Winner",
+    "age": "9-12 years",
+    "src": [
+     "https://www.barnesandnoble.com/s/9781536212587",
+     "https://www.penguinrandomhouse.com/books/591724/merci-suarez-changes-gears-by-meg-medina/9781536212587"
+    ]
+   }
+  ]
+ },
+ "k-series": {
+  "9 to 12": [
+   {
+    "title": "The Highland Falcon Thief",
+    "author": "M. G. Leonard and Sam Sedgman",
+    "isbn": "9781529013061",
+    "reason": "4.2 from 3,100 readers",
+    "fit": "Climb aboard the Adventures on Trains mystery series for young readers!",
+    "age": "Ages 9 to 11",
+    "src": [
+     "https://www.panmacmillan.com/authors/m-g-leonard/the-highland-falcon-thief/9781529013061",
+     "https://www.goodreads.com/book/show/50840106"
+    ]
+   },
+   {
+    "title": "Merci Suárez Changes Gears",
+    "author": "Meg Medina",
+    "isbn": "9781536212587",
+    "reason": "Newbery Medal, 2019",
+    "fit": "Book 1 of 3: Merci Suárez",
+    "age": "Age Range: 9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/591724/merci-suarez-changes-gears-by-meg-medina/",
+     "https://www.goodreads.com/book/show/52368684"
+    ]
+   }
+  ]
+ },
+ "k-grow": {
+  "9 to 12": [
+   {
+    "title": "Merci Suárez Changes Gears",
+    "author": "Meg Medina",
+    "isbn": "9781536212587",
+    "reason": "Newbery Medal, 2019",
+    "fit": "this coming-of-age tale by New York Times best-selling author Meg Medina",
+    "age": "Age Range: 9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/591724/merci-suarez-changes-gears-by-meg-medina/",
+     "https://www.goodreads.com/book/show/52368684"
+    ]
+   },
+   {
+    "title": "Roller Girl",
+    "author": "Victoria Jamieson",
+    "isbn": "9780525429678",
+    "reason": "Newbery Honor, 2016",
+    "fit": "tells an inspiring coming-of-age story about friendship, perseverance, and girl power",
+    "age": "Age Range: 9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/313687/roller-girl-by-victoria-jamieson/",
+     "https://www.goodreads.com/book/show/53716927"
+    ]
+   },
+   {
+    "title": "When Stars Are Scattered",
+    "author": "Victoria Jamieson and Omar Mohamed",
+    "isbn": "9780525553908",
+    "reason": "4.5 from 34,000 readers",
+    "fit": "this remarkable graphic novel is about growing up in a refugee camp",
+    "age": "Age Range: 9-12 years",
+    "src": [
+     "https://penguinrandomhouse.com/books/599538/when-stars-are-scattered-by-victoria-jamieson-and-omar-mohamed-illustrated-by-victoria-jamieson-color-by-iman-geddy/9780525553908/",
+     "https://www.goodreads.com/book/show/52024838"
+    ]
+   }
+  ]
+ },
+ "k-graphic": {
+  "9 to 12": [
+   {
+    "title": "Roller Girl",
+    "author": "Victoria Jamieson",
+    "isbn": "9780525429678",
+    "reason": "Newbery Honor, 2016",
+    "fit": "A heartwarming graphic novel about coming-of-age and surviving junior high through the power of roller derby.",
+    "age": "Age Range: 9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/313687/roller-girl-by-victoria-jamieson/",
+     "https://www.goodreads.com/book/show/53716927"
+    ]
+   },
+   {
+    "title": "All's Faire in Middle School",
+    "author": "Victoria Jamieson",
+    "isbn": "9780525429982",
+    "reason": "4.0 from 19,000 readers",
+    "fit": "heartwarming graphic novel about starting middle school, surviving your embarrassing family",
+    "age": "Age Range: 9-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/319074/alls-faire-in-middle-school-by-victoria-jamieson/",
+     "https://www.goodreads.com/book/show/33517044"
+    ]
+   },
+   {
+    "title": "When Stars Are Scattered",
+    "author": "Victoria Jamieson and Omar Mohamed",
+    "isbn": "9780525553908",
+    "reason": "4.5 from 34,000 readers",
+    "fit": "this remarkable graphic novel is about growing up in a refugee camp",
+    "age": "Age Range: 9-12 years",
+    "src": [
+     "https://penguinrandomhouse.com/books/599538/when-stars-are-scattered-by-victoria-jamieson-and-omar-mohamed-illustrated-by-victoria-jamieson-color-by-iman-geddy/9780525553908/",
+     "https://www.goodreads.com/book/show/52024838"
+    ]
+   }
+  ]
+ },
+ "_riku": {
+  "k-bedtime": {
+   "0 to 2": [
+    "Goodnight Moon",
+    "Guess How Much I Love You",
+    "Llama Llama Red Pajama"
+   ]
+  },
+  "k-sounds": {
+   "0 to 2": [
+    "Moo, Baa, La La La!"
+   ]
+  },
+  "k-nature": {
+   "0 to 2": [
+    "The Very Hungry Caterpillar"
+   ]
+  },
+  "k-nowords": {
+   "3 to 5": [
+    "The Lion & the Mouse"
+   ]
+  },
+  "k-kind": {
+   "3 to 5": [
+    "Giraffes Can't Dance",
+    "How the Grinch Stole Christmas!",
+    "The Lion & the Mouse"
+   ]
+  },
+  "k-feeling": {
+   "3 to 5": [
+    "Giraffes Can't Dance",
+    "How the Grinch Stole Christmas!"
+   ],
+   "6 to 8": [
+    "The Dot",
+    "Frog and Toad Are Friends"
+   ],
+   "9 to 12": [
+    "Wonder",
+    "Out of My Mind"
+   ]
+  },
+  "k-culture": {
+   "3 to 5": [
+    "The Blue Jackal (Karadi Tales)"
+   ],
+   "6 to 8": [
+    "Animal Tales from India",
+    "Anansi the Spider"
+   ],
+   "9 to 12": [
+    "The Puffin History of India, Volume 1",
+    "The Magic Drum and Other Favourite Stories",
+    "Panchatantra (Puffin Classics)"
+   ]
+  },
+  "k-true": {
+   "6 to 8": [
+    "Rosa",
+    "Henry's Freedom Box"
+   ]
+  },
+  "k-past": {
+   "6 to 8": [
+    "Henry's Freedom Box"
+   ]
+  },
+  "k-own": {
+   "6 to 8": [
+    "Today I Will Fly!",
+    "Frog and Toad Are Friends",
+    "Nate the Great"
+   ]
+  },
+  "k-chapter": {
+   "6 to 8": [
+    "My Father's Dragon",
+    "The Boxcar Children"
+   ]
+  },
+  "k-poems": {
+   "6 to 8": [
+    "Where the Sidewalk Ends"
+   ]
+  },
+  "k-family": {
+   "6 to 8": [
+    "The Boxcar Children"
+   ],
+   "9 to 12": [
+    "Number the Stars"
+   ]
+  },
+  "k-prize": {
+   "6 to 8": [
+    "Anansi the Spider"
+   ],
+   "9 to 12": [
+    "Number the Stars"
+   ]
+  },
+  "k-grow": {
+   "9 to 12": [
+    "Brown Girl Dreaming",
+    "Wonder"
+   ]
+  },
+  "k-series": {
+   "9 to 12": [
+    "The Lightning Thief",
+    "The Lion, the Witch and the Wardrobe"
+   ]
+  }
+ }
+}

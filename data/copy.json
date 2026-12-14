@@ -32,7 +32,7 @@
    "bingo": "Bingo or checklist"
   },
   "join": "Join the Mirage Challenge",
-  "make": "Make your own",
+  "make": "Build my own",
   "resume": "Continue my challenge",
   "resumeSub": "{name}, {done} of {total} tasks done",
   "welcome": [
@@ -80,7 +80,7 @@
   "start": "Start this challenge"
  },
  "make": {
-  "title": "Make your own",
+  "title": "Build my own",
   "q1": "How many books?",
   "q2": "What do you like?",
   "q3": "How do you read?",
@@ -246,6 +246,7 @@
  "share": {
   "title": "Share my progress",
   "card": "My 2027 Reading Challenge",
+  "ownerTitle": "{owner}'s 2027 Reading Challenge",
   "tasksRead": "tasks read so far",
   "badgeBingo": "Bingo",
   "badgeBlackout": "Blackout",
@@ -282,7 +283,7 @@
   "otherTitle": "Other ways to read",
   "otherMirage": "The Mirage Challenge",
   "otherMirageLine": "The main list of 21 tasks",
-  "otherMake": "Make your own",
+  "otherMake": "Build my own",
   "otherMakeLine": "Choose from the task library",
   "bad": "This link could not be read. It may have been cut short when it was shared.",
   "alreadyTitle": "You already have a challenge on this device",
@@ -368,7 +369,33 @@
   "addBook": "Add this book",
   "printCert": "Print the certificate",
   "back": "Back to the challenge",
-  "start": "Start the kids list"
+  "start": "Build my own",
+  "band": {
+   "0-2": "0 to 2",
+   "3-5": "3 to 5",
+   "6-8": "6 to 8",
+   "9-12": "9 to 12"
+  },
+  "ageLabel": "Child's age",
+  "cardSub": "2027",
+  "posterSub": "2027 · Ages {band}",
+  "rikuPicks": "Riku's picks for ages {band}",
+  "rikuTag": "On Riku's Children's books list",
+  "loved": "Loved by young readers",
+  "findMore": "Find more",
+  "picker": "Kids book picker",
+  "rikuPage": "Riku's Children's books page",
+  "groupAll": "All",
+  "groupShared": "Any age",
+  "groupBand": "Ages {band}",
+  "sizeTitle": "Change the size",
+  "sizeTasks": "{n} tasks",
+  "sizeUse": "Use this size",
+  "print": "Print the poster",
+  "year": "2027",
+  "groupLegacy": "Your current tasks",
+  "libTitle": "Kids tasks",
+  "libSearch": "Search tasks, such as poems or food"
  },
  "levels": {
   "bingo": "Bingo",
@@ -394,7 +421,13 @@
   "other": "Choose another book"
  },
  "notes": {
-  "suggestions": "Riku's suggestions",
+  "suggestions": "From Riku's shelves",
+  "popular": "Popular with other readers",
+  "showMore": "Show {n} more",
+  "explore": "Explore more",
+  "picker": "Book picker",
+  "searchAny": "Or search for any book",
+  "searchPh": "Title or author",
   "review": "Read the review",
   "goodreads": "Goodreads lists",
   "nyt": "New York Times articles",
@@ -492,7 +525,9 @@
   "instagram": "https://www.instagram.com/wanderingmirages/",
   "group": "https://www.goodreads.com/group/show/7284245-the-mirage-reading-challenge-2027",
   "site": "https://wanderingmirages.wordpress.com/",
-  "kids": "kids/index.html"
+  "kids": "kids/index.html",
+  "kidsPicker": "https://books.wanderingmirages.com/kids/",
+  "rikuKids": "https://wanderingmirages.wordpress.com/childrens-books/"
  },
  "rk": {
   "progress": "{done} of {total} finished, {reading} being read now and {open} still being chosen.",
@@ -531,7 +566,7 @@
   "title": "Save and restore",
   "off": "Saving is not available right now. Your challenge stays on this device.",
   "codeHead": "Private code",
-  "codeLine": "A private code lets you open this challenge on another device. Write it down and keep it to yourself.",
+  "codeLine": "You do not need an account. Your private code keeps your list, and with it you can open this challenge on another device. Write it down and keep it to yourself.",
   "getCode": "Get my private code",
   "copyCode": "Copy the code",
   "copied": "The code is copied.",
@@ -539,7 +574,7 @@
   "mailSubject": "My 2027 Reading Challenge code",
   "mailBody": "My private code for the 2027 Reading Challenge is {code}.\n\nTo open my challenge on another device, go to {link} and use the code.\n",
   "saveHead": "Saved challenge",
-  "saveLine": "Save this challenge to your account so it can be restored later.",
+  "saveLine": "Save this challenge now so you can restore it later with your code.",
   "saveOn": "This challenge is saved and stays up to date.",
   "saveNow": "Save this challenge now",
   "saved": "Your challenge is saved.",
@@ -551,7 +586,7 @@
   "restoreBad": "That code was not found.",
   "restored": "Your challenge is back on this device.",
   "emailHead": "Sign in with email",
-  "emailLine": "We send a one-time link to your email. There is no password.",
+  "emailLine": "If you prefer, we can send a one-time link to your email. There is no password.",
   "emailPh": "Your email",
   "emailSend": "Send me a link",
   "emailSent": "The link is on its way to {email}.",
@@ -563,11 +598,35 @@
   "signOut": "Sign out",
   "fail": "That did not work. Please try again in a moment."
  },
+ "bk": {
+  "want": "Want to read",
+  "reading": "Reading",
+  "wantBtn": "Want to read",
+  "readingBtn": "Reading it now",
+  "finished": "I finished it",
+  "start": "Start reading",
+  "since": "since {date}",
+  "nReading": "{n} reading",
+  "nNext": "{n} up next",
+  "and": " and ",
+  "plus": "plus {parts}",
+  "undo": "Undo",
+  "removed": "Book removed.",
+  "replaced": "Book replaced.",
+  "seeGoodreads": "See it on Goodreads"
+ },
+ "drop": {
+  "title": "Choose what to remove",
+  "go": "Drop these {n}",
+  "more": "Choose {n} more",
+  "has": "has a book",
+  "cancel": "Keep my list"
+ },
  "bar": {
   "brand": "Wandering Mirages",
   "blog": "Blog",
   "kids": "Kids Book Bingo",
-  "vote": "Help me choose",
+  "vote": "Vote on Riku's picks",
   "group": "Goodreads group"
  },
  "frame": {
