@@ -697,5 +697,243 @@
    "k10",
    "k11"
   ]
+ },
+ "teen": {
+  "name": "My 2027 challenge",
+  "owner": "",
+  "main": [
+   "t-series",
+   "t-graphic",
+   "t-letters",
+   "t-retold",
+   "t-money",
+   "t-work",
+   "t-newstart",
+   "t-banned",
+   "t-school",
+   "t-country",
+   "t-event",
+   "t-science"
+  ],
+  "advanced": [],
+  "free": false,
+  "teenTasks": [
+   {
+    "id": "t-series",
+    "name": "First book in a series",
+    "short": "Series",
+    "icon": "number-circle-one",
+    "q": "first book in a series",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-graphic",
+    "name": "A graphic memoir",
+    "short": "Graphic memoir",
+    "icon": "image-square",
+    "q": "graphic memoir",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-letters",
+    "name": "A book told in letters or texts",
+    "short": "Letters",
+    "icon": "envelope-simple",
+    "q": "novels told in letters",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-retold",
+    "name": "A classic, retold",
+    "short": "Retold",
+    "icon": "arrows-clockwise",
+    "q": "classic retellings",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-money",
+    "name": "A book about a first job or money",
+    "short": "First job",
+    "icon": "wallet",
+    "q": "first job money",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-work",
+    "name": "A book about work you might do",
+    "short": "Future work",
+    "icon": "briefcase",
+    "q": "careers jobs",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-newstart",
+    "name": "A book about starting over somewhere new",
+    "short": "New start",
+    "icon": "signpost",
+    "q": "moving to a new place",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-banned",
+    "name": "A book that was challenged or banned",
+    "short": "Banned",
+    "icon": "prohibit",
+    "q": "banned challenged books",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-school",
+    "name": "A book set in a school unlike yours",
+    "short": "Other school",
+    "icon": "student",
+    "q": "school setting",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-country",
+    "name": "A book set in a country you have never visited",
+    "short": "Far away",
+    "icon": "airplane-tilt",
+    "q": "set in another country",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-event",
+    "name": "A book about a real event",
+    "short": "Real event",
+    "icon": "newspaper",
+    "q": "historical event",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-science",
+    "name": "A book about science or the future",
+    "short": "Science",
+    "icon": "rocket-launch",
+    "q": "science future",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-debut",
+    "name": "A debut novel",
+    "short": "Debut",
+    "icon": "sparkle",
+    "q": "debut novel",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-narrators",
+    "name": "A book with several narrators",
+    "short": "Narrators",
+    "icon": "chats-circle",
+    "q": "multiple narrators",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-family",
+    "name": "A book about a family unlike yours",
+    "short": "Other family",
+    "icon": "house",
+    "q": "family",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-buzz",
+    "name": "A book everyone is talking about",
+    "short": "Everyone is reading",
+    "icon": "fire",
+    "q": "popular",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-friend",
+    "name": "A book a friend recommends",
+    "short": "Friend's pick",
+    "icon": "chat-circle-text",
+    "q": "friend recommended",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-show",
+    "name": "A book adapted into a show",
+    "short": "On screen",
+    "icon": "television",
+    "q": "adapted into tv series",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-under30",
+    "name": "A book by an author under 30",
+    "short": "Under 30",
+    "icon": "lightning",
+    "q": "young authors",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-verse",
+    "name": "A book in verse",
+    "short": "Verse",
+    "icon": "feather",
+    "q": "novel in verse",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-weekend",
+    "name": "A book you can finish in a weekend",
+    "short": "Weekend read",
+    "icon": "timer",
+    "q": "short fast read",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-found",
+    "name": "A book with a found family",
+    "short": "Found family",
+    "icon": "users-three",
+    "q": "found family",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-friendship",
+    "name": "A book about a friendship that changed",
+    "short": "Friendship",
+    "icon": "handshake",
+    "q": "friendship",
+    "note": "",
+    "advanced": false
+   },
+   {
+    "id": "t-decision",
+    "name": "A book about a hard decision",
+    "short": "Hard choice",
+    "icon": "scales",
+    "q": "difficult choice",
+    "note": "",
+    "advanced": false
+   }
+  ]
  }
 }

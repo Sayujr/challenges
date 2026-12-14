@@ -97,7 +97,8 @@
    "science": "Science",
    "crime": "Crime",
    "memoir": "Memoir",
-   "india": "India"
+   "india": "India",
+   "ya": "Teen and YA"
   },
   "ways": {
    "paper": "Paper",
@@ -640,6 +641,25 @@
   "16": "16 tasks",
   "21": "21 tasks",
   "next": "Choose my tasks",
-  "guided": "Suggest a list for me instead"
+  "guided": "Suggest a list for me instead",
+  "write": "Write your own task",
+  "ph": "A book about bees",
+  "label": "Your task",
+  "icon": "Pick an icon",
+  "add": "Add this task",
+  "cancel": "Cancel",
+  "mine": "My own tasks",
+  "added": "Your task is added."
+ },
+ "teen": {
+  "switchTitle": "Switch to the Teen and YA challenge?",
+  "switchYes": "Yes, switch",
+  "switchNo": "No, stay here",
+  "cardTitle": "My 2027 card",
+  "tasks": "{n} tasks",
+  "groupMain": "Core tasks",
+  "groupMore": "More tasks",
+  "exploreYA": "Goodreads YA lists",
+  "exploreMore": "Explore more"
  }
 }
