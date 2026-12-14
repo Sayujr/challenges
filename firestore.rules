@@ -6,15 +6,119 @@ service cloud.firestore {
     function isStr(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
     function onlyKeys(keys) { return request.resource.data.keys().hasOnly(keys); }
 
-    // The saved challenge: only its owner can read or write it.
-    match /challenges/{uid} {
+    function isLib(id) { return id.matches('^c-[a-z0-9]{10}$'); }
+    function libPath(id) { return /databases/$(database)/documents/challenges/$(id); }
+    function joinPath(id, uid) { return /databases/$(database)/documents/challenges/$(id)/joins/$(uid); }
+    function libShape(d) {
+      return d.keys().hasOnly(['uid', 'owner', 'city', 'desc', 'kind', 'size', 'tasks', 'own', 'listed', 'mj', 'mc', 'joined', 'completed', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['uid', 'owner', 'city', 'desc', 'kind', 'size', 'tasks', 'own', 'listed', 'mj', 'mc', 'joined', 'completed', 'createdAt', 'updatedAt'])
+        && d.uid == request.auth.uid
+        && isStr(d.owner, 24)
+        && d.city is string && d.city.size() <= 30
+        && isStr(d.desc, 100)
+        && isStr(d.kind, 12)
+        && d.size is int && d.size >= 1 && d.size <= 30
+        && d.tasks is list && d.tasks.size() >= 1 && d.tasks.size() <= 30
+        && d.own is map && d.own.size() <= 30
+        && d.listed == true && d.mj is bool && d.mc is bool
+        && d.updatedAt == request.time;
+    }
+
+    // Two kinds of document share this collection.
+    // 1. The saved challenge, whose id is the owner's user id: only its owner can read or write it.
+    // 2. A library entry, whose id starts with c-: anyone can read it. Only the owner edits it.
+    //    Readers raise "joined" and "completed" by exactly 1, once each, together with their own join document.
+    //    Reader-written tasks appear in "own" only when the owner's app found them approved.
+    match /challenges/{id} {
+      allow get: if (signedIn() && request.auth.uid == id) || resource.data.get('listed', false) == true;
+      allow list: if resource.data.listed == true;
+      allow create: if signedIn() && (
+        (request.auth.uid == id
+          && onlyKeys(['state', 'updatedAt'])
+          && request.resource.data.state is string
+          && request.resource.data.state.size() <= 60000
+          && request.resource.data.updatedAt == request.time)
+        || (isLib(id) && libShape(request.resource.data)
+          && request.resource.data.joined == 0 && request.resource.data.completed == 0
+          && request.resource.data.createdAt == request.time));
+      allow update: if signedIn() && (
+        (request.auth.uid == id
+          && onlyKeys(['state', 'updatedAt'])
+          && request.resource.data.state is string
+          && request.resource.data.state.size() <= 60000
+          && request.resource.data.updatedAt == request.time)
+        || (isLib(id) && resource.data.uid == request.auth.uid && libShape(request.resource.data)
+          && request.resource.data.joined == resource.data.joined
+          && request.resource.data.completed == resource.data.completed
+          && request.resource.data.createdAt == resource.data.createdAt)
+        || (isLib(id)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['joined'])
+          && request.resource.data.joined == resource.data.joined + 1
+          && !exists(joinPath(id, request.auth.uid))
+          && existsAfter(joinPath(id, request.auth.uid)))
+        || (isLib(id)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['completed'])
+          && request.resource.data.completed == resource.data.completed + 1
+          && get(joinPath(id, request.auth.uid)).data.completed == false
+          && getAfter(joinPath(id, request.auth.uid)).data.completed == true));
+      allow delete: if signedIn() && (request.auth.uid == id || (isLib(id) && resource.data.uid == request.auth.uid));
+
+      // One document per reader who joined. A reader can only read their own, and nobody can list them.
+      match /joins/{uid} {
+        allow get: if signedIn() && request.auth.uid == uid;
+        allow list: if false;
+        allow create: if signedIn() && request.auth.uid == uid && isLib(id)
+          && exists(libPath(id))
+          && onlyKeys(['completed', 'createdAt'])
+          && request.resource.data.completed == false
+          && request.resource.data.createdAt == request.time;
+        allow update: if signedIn() && request.auth.uid == uid
+          && resource.data.completed == false
+          && request.resource.data.keys().hasOnly(['completed', 'createdAt', 'completedAt'])
+          && request.resource.data.completed == true
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.completedAt == request.time;
+        allow delete: if false;
+      }
+    }
+
+    // Notification settings, keyed by the reader's user id. The email address is private: only its owner can read it.
+    match /notify/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow create, update: if signedIn() && request.auth.uid == uid
-        && onlyKeys(['state', 'updatedAt'])
-        && request.resource.data.state is string
-        && request.resource.data.state.size() <= 60000
+        && onlyKeys(['email', 'prefs', 'challenge', 'updatedAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && (request.resource.data.email == '' || request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'))
+        && request.resource.data.prefs is map && request.resource.data.prefs.size() <= 12
+        && request.resource.data.challenge is string && request.resource.data.challenge.size() <= 24
         && request.resource.data.updatedAt == request.time;
       allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Email jobs, written by a reader who joined or completed a challenge. Create only, nobody reads them from the app.
+    // The job has no address: a function adds it from the owner's notify document. One job per reader and event,
+    // and only when the owner left that email on (mj or mc on the library entry).
+    match /mail/{id} {
+      allow read, update, delete: if false;
+      allow create: if signedIn()
+        && onlyKeys(['ownerUid', 'challenge', 'kind', 'message', 'createdAt'])
+        && request.resource.data.kind in ['join', 'complete']
+        && isStr(request.resource.data.challenge, 24)
+        && isLib(request.resource.data.challenge)
+        && id == request.resource.data.challenge + '_' + request.auth.uid + '_' + request.resource.data.kind
+        && request.resource.data.ownerUid == get(libPath(request.resource.data.challenge)).data.uid
+        && exists(joinPath(request.resource.data.challenge, request.auth.uid))
+        && (request.resource.data.kind == 'join'
+          ? get(libPath(request.resource.data.challenge)).data.mj == true
+          : (get(libPath(request.resource.data.challenge)).data.mc == true
+            && get(joinPath(request.resource.data.challenge, request.auth.uid)).data.completed == true))
+        && request.resource.data.message is map
+        && request.resource.data.message.keys().hasOnly(['subject', 'html', 'text'])
+        && isStr(request.resource.data.message.subject, 200)
+        && isStr(request.resource.data.message.html, 60000)
+        && isStr(request.resource.data.message.text, 4000)
+        && request.resource.data.createdAt == request.time;
     }
 
     // Private codes: created once by the owner, readable by exact id only (no listing).

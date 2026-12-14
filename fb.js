@@ -2,7 +2,7 @@
    the app works without it, and wmFB.ready resolves to false when Firebase cannot start. */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,signInAnonymously,onAuthStateChanged,isSignInWithEmailLink,sendSignInLinkToEmail,signInWithEmailLink,linkWithCredential,EmailAuthProvider,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp,getDocs,query,orderBy,limit,where,getCountFromServer,deleteDoc,updateDoc,increment} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp,getDocs,query,orderBy,limit,where,getCountFromServer,deleteDoc,updateDoc,increment,writeBatch} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import {getAnalytics,logEvent,isSupported} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js';
 
 var cfg=window.FIREBASE_CONFIG;
@@ -122,5 +122,51 @@ api.stat=async function(field){
   if(!cur.exists()){try{await setDoc(ref,{started:0,confirmed:0,finished:0})}catch(e){}}
   await updateDoc(ref,{[field]:increment(1)});
 };
+
+/* challenge library. Library documents live in 'challenges' with ids that start with c-, next to the private saved-state documents. */
+function libId(){var a=new Uint8Array(10);crypto.getRandomValues(a);var s='c-';for(var i=0;i<10;i++)s+='abcdefghjkmnpqrstuvwxyz23456789'[a[i]%31];return s}
+function libOut(id,x){return {id:id,owner:x.owner||'',city:x.city||'',desc:x.desc||'',kind:x.kind||'custom',size:x.size||0,tasks:x.tasks||[],own:x.own||{},joined:x.joined||0,completed:x.completed||0,mj:!!x.mj,mc:!!x.mc,uid:x.uid||'',createdAt:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0,mine:!!(auth.currentUser&&auth.currentUser.uid===x.uid)}}
+api.libList=async function(){
+  await api.anon();
+  var s=await getDocs(query(collection(db,'challenges'),where('listed','==',true),limit(120)));
+  return s.docs.map(function(d){return libOut(d.id,d.data())});
+};
+api.libGet=async function(id){
+  await api.anon();
+  var s=await getDoc(doc(db,'challenges',id));
+  return s.exists()&&s.data().listed?libOut(id,s.data()):null;
+};
+api.libPublish=async function(e,id){
+  var u=await api.anon();
+  var base={uid:u.uid,owner:e.owner,city:e.city||'',desc:e.desc||'',kind:e.kind,size:e.size,tasks:e.tasks,own:e.own||{},listed:true,mj:!!e.mj,mc:!!e.mc};
+  if(id){
+    try{await updateDoc(doc(db,'challenges',id),Object.assign({},base,{updatedAt:serverTimestamp()}));return id}catch(err){if(!err||err.code!=='not-found')throw err}
+  }
+  id=libId();
+  await setDoc(doc(db,'challenges',id),Object.assign({},base,{joined:0,completed:0,createdAt:serverTimestamp(),updatedAt:serverTimestamp()}));
+  return id;
+};
+api.libRemove=async function(id){await api.anon();await deleteDoc(doc(db,'challenges',id))};
+api.libSetMail=async function(id,mj,mc){await api.anon();await updateDoc(doc(db,'challenges',id),{mj:!!mj,mc:!!mc,updatedAt:serverTimestamp()})};
+/* one join document per reader, with the counter raised in the same batch */
+api.libJoin=async function(id){
+  var u=await api.anon(),b=writeBatch(db);
+  b.set(doc(db,'challenges',id,'joins',u.uid),{completed:false,createdAt:serverTimestamp()});
+  b.update(doc(db,'challenges',id),{joined:increment(1)});
+  await b.commit();
+};
+api.libComplete=async function(id){
+  var u=await api.anon(),b=writeBatch(db);
+  b.update(doc(db,'challenges',id,'joins',u.uid),{completed:true,completedAt:serverTimestamp()});
+  b.update(doc(db,'challenges',id),{completed:increment(1)});
+  await b.commit();
+};
+/* email jobs. The address is never in the job: a function adds it from the private notify document. */
+api.mailQueue=async function(id,kind,ownerUid,message){
+  var u=await api.anon();
+  await setDoc(doc(db,'mail',id+'_'+u.uid+'_'+kind),{ownerUid:ownerUid,challenge:id,kind:kind,message:message,createdAt:serverTimestamp()});
+};
+api.notifySave=async function(n){var u=await api.anon();await setDoc(doc(db,'notify',u.uid),{email:n.email||'',prefs:n.prefs,challenge:n.challenge||'',updatedAt:serverTimestamp()})};
+api.notifyGet=async function(){var u=await api.anon();var s=await getDoc(doc(db,'notify',u.uid));return s.exists()?s.data():null};
 window.wmFB=api;
 api.ready.then(function(ok){window.dispatchEvent(new CustomEvent('wm-fb',{detail:ok}))});
