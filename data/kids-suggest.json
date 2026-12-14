@@ -12,6 +12,57 @@
      "https://www.penguinrandomhouse.com/books/isbn/9780593462423",
      "https://www.readbrightly.com/books/9780593462423/a-maleta-full-of-treasures-by-natalia-sylvester-illustrated-by-juana-medina/"
     ]
+   },
+   {
+    "title": "Abuela",
+    "author": "Arthur Dorros",
+    "isbn": "9780140562255",
+    "reason": "4.1 from 2,300 readers",
+    "fit": "A young girl and her grandmother celebrate their home and relationship in this magical story.",
+    "age": "3 to 7 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780140562255",
+     "https://www.goodreads.com/book/show/862908.Abuela"
+    ]
+   },
+   {
+    "title": "Nana in the City",
+    "author": "Lauren Castillo",
+    "isbn": "9781664439405",
+    "reason": "Caldecott Honor Book",
+    "fit": "In this magical picture book, a young boy spends an overnight visit with his nana and is frightened to find that the city where she lives is filled with noise and crowds and scary things.",
+    "age": "4 to 7 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781664439405",
+     "https://en.wikipedia.org/wiki/Nana_in_the_City"
+    ]
+   }
+  ],
+  "9 to 12": [
+   {
+    "title": "A Year Down Yonder",
+    "author": "Richard Peck",
+    "isbn": "9780142300701",
+    "reason": "4.14 from 31,000 readers",
+    "fit": "faces a whole long year with Grandma",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780142300701.html",
+     "https://www.goodreads.com/book/show/39980.A_Year_Down_Yonder"
+    ]
+   },
+   {
+    "title": "A Long Way from Chicago",
+    "author": "Richard Peck",
+    "isbn": "9780141303529",
+    "reason": "Newbery Honor, 1999",
+    "fit": "the debut of the larger-than-life Grandma Dowdel",
+    "age": "10+ years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780803722903.html",
+     "https://en.wikipedia.org/wiki/A_Long_Way_from_Chicago",
+     "https://www.booktopia.com.au/x/book/9780141303529.html"
+    ]
    }
   ]
  },
@@ -40,6 +91,18 @@
      "https://www.penguinrandomhouse.com/books/552119/the-rabbit-listened-by-cori-doerrfeld/",
      "https://www.goodreads.com/en/book/show/63275524"
     ]
+   },
+   {
+    "title": "Be Kind",
+    "author": "Pat Zietlow Miller",
+    "isbn": "9781529041903",
+    "reason": "4.4 from 4,000 readers",
+    "fit": "this moving story explores what kindness is, and how any act, big or small, can make a difference--or at least help a friend.",
+    "age": "3 to 6 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781529041903",
+     "https://www.goodreads.com/book/show/34506910-be-kind"
+    ]
    }
   ]
  },
@@ -56,6 +119,42 @@
      "https://clubs.scholastic.com/dragon-masters%3A-rise-of-the-earth-dragon/9780545646239-rco-us.html",
      "https://www.goodreads.com/list/show/92199.Transitional_Chapter_Books_Series_6_8_years_old_"
     ]
+   },
+   {
+    "title": "Dory Fantasmagory",
+    "author": "Abby Hanlon",
+    "isbn": "9780147510679",
+    "reason": "4.2 from 6,000 readers",
+    "fit": "this hilarious book about an irresistible rascal is a must-read for the chapter book set.",
+    "age": "6-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780147510679",
+     "https://www.goodreads.com/book/show/20484662-dory-fantasmagory"
+    ]
+   },
+   {
+    "title": "Junie B. Jones #1: Junie B. Jones and the Stupid Smelly Bus",
+    "author": "Barbara Park",
+    "isbn": "9780679826422",
+    "reason": "4.0 from 31,000 readers",
+    "fit": "Begin a new adventure with Junie B. in the first chapter book in the hit series",
+    "age": "6-9 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780679826422",
+     "https://www.goodreads.com/book/show/958277.Junie_B_Jones_and_the_Stupid_Smelly_Bus"
+    ]
+   },
+   {
+    "title": "Dinosaurs Before Dark (Magic Tree House #1)",
+    "author": "Mary Pope Osborne",
+    "isbn": "9780679824114",
+    "reason": "4.0 from 50,000 readers",
+    "fit": "Jack and Annie are just regular kids who get transported back to the prehistoric era by a mysterious tree house in the first book of the #1 bestselling chapter book series of all time",
+    "age": "6-9 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780679824114",
+     "https://www.goodreads.com/book/show/824734.Dinosaurs_Before_Dark"
+    ]
    }
   ]
  },
@@ -71,6 +170,118 @@
     "src": [
      "https://www.penguinrandomhouse.com/books/314816/the-war-that-saved-my-life-by-kimberly-brubaker-bradley/",
      "https://www.goodreads.com/book/show/26067890"
+    ]
+   },
+   {
+    "title": "Bridge to Terabithia",
+    "author": "Katherine Paterson",
+    "isbn": "9780064401845",
+    "reason": "4.07 from 608,000 readers",
+    "fit": "Tragedy strikes, leaving Jess in a deep sadness with seemingly no relief",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.barnesandnoble.com/w/?ean=9780064401845",
+     "https://www.goodreads.com/book/show/40940121-bridge-to-terabithia"
+    ]
+   },
+   {
+    "title": "Counting by 7s",
+    "author": "Holly Goldberg Sloan",
+    "isbn": "9780803738553",
+    "reason": "4.13 from 90,000 readers",
+    "fit": "manages to push through her grief",
+    "age": "10 - 14 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780803738553.html",
+     "https://www.goodreads.com/book/show/15937108-counting-by-7s"
+    ]
+   }
+  ],
+  "3 to 5": [
+   {
+    "title": "When Sophie Gets Angry -- Really, Really Angry",
+    "author": "Molly Bang",
+    "isbn": "9780590189798",
+    "reason": "Caldecott Honor Book",
+    "fit": "Everybody gets angry sometimes. For children, anger can be very upsetting.",
+    "age": "3 - 5 years old",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780590189798",
+     "https://en.wikipedia.org/wiki/Caldecott_Medal"
+    ]
+   },
+   {
+    "title": "In My Heart: A Book of Feelings",
+    "author": "Jo Witek",
+    "isbn": "9781419713101",
+    "reason": "4.4 from 2,900 readers",
+    "fit": "this gorgeously packaged and unique feelings book is a storytime and bedtime favorite",
+    "age": "2 to 4 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781419713101",
+     "https://www.goodreads.com/book/show/20702049-in-my-heart"
+    ]
+   },
+   {
+    "title": "Ruby Finds a Worry",
+    "author": "Tom Percival",
+    "isbn": "9781547602377",
+    "reason": "4.5 from 3,100 readers",
+    "fit": "This beloved picture book from the Big Bright Feelings series is perfect for reassuring young readers in times of stress.",
+    "age": "3 to 6 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781547602377",
+     "https://www.goodreads.com/book/show/42972052-ruby-finds-a-worry"
+    ]
+   },
+   {
+    "title": "The Color Monster: A Pop-Up Book of Feelings",
+    "author": "Anna Llenas",
+    "isbn": "9781783704231",
+    "reason": "4.3 from 2,600 readers",
+    "fit": "All of the emotions and their representative colors are all jumbled up.",
+    "age": "0 - 5 years old",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781783704231",
+     "https://www.goodreads.com/book/show/24945461-the-color-monster"
+    ]
+   }
+  ],
+  "6 to 8": [
+   {
+    "title": "Grumpy Monkey",
+    "author": "Suzanne Lang",
+    "isbn": "9780553537864",
+    "reason": "4.4 from 8,100 readers",
+    "fit": "Jim the chimpanzee is in a terrible mood for no good reason.",
+    "age": "3-7 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780553537864",
+     "https://www.goodreads.com/book/show/36500380-grumpy-monkey"
+    ]
+   },
+   {
+    "title": "When Sadness Is at Your Door",
+    "author": "Eva Eland",
+    "isbn": "9780525707189",
+    "reason": "4.4 from 3,500 readers",
+    "fit": "A comforting primer in emotional literacy and mindfulness that suggests we approach the feeling of sadness as if it is our guest.",
+    "age": "3-7 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780525707189",
+     "https://www.goodreads.com/book/show/40641149-when-sadness-is-at-your-door"
+    ]
+   },
+   {
+    "title": "The Day You Begin",
+    "author": "Jacqueline Woodson",
+    "isbn": "9780399246531",
+    "reason": "4.4 from 12,000 readers",
+    "fit": "reminds us that we all feel like outsiders sometimes",
+    "age": "5-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780399246531",
+     "https://www.goodreads.com/book/show/37506301-the-day-you-begin"
     ]
    }
   ]
@@ -100,6 +311,106 @@
      "https://www.penguinrandomhouse.com/books/314816/the-war-that-saved-my-life-by-kimberly-brubaker-bradley/9780147510488",
      "https://en.wikipedia.org/wiki/Newbery_Medal"
     ]
+   },
+   {
+    "title": "Counting by 7s",
+    "author": "Holly Goldberg Sloan",
+    "isbn": "9780803738553",
+    "reason": "4.13 from 90,000 readers",
+    "fit": "discovering the true meaning of family",
+    "age": "10 - 14 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780803738553.html",
+     "https://www.goodreads.com/book/show/15937108-counting-by-7s"
+    ]
+   },
+   {
+    "title": "Front Desk",
+    "author": "Kelly Yang",
+    "isbn": "9781338157796",
+    "reason": "4.35 from 48,000 readers",
+    "fit": "while her immigrant parents clean the rooms, ten-year-old Mia manages the front desk of the Calivista Motel",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9781338157796.html",
+     "https://www.goodreads.com/book/show/36127488-front-desk"
+    ]
+   }
+  ],
+  "3 to 5": [
+   {
+    "title": "The Family Book",
+    "author": "Todd Parr",
+    "isbn": "9780316738965",
+    "reason": "4.3 from 2,700 readers",
+    "fit": "Some families have two moms or two dads. Some families have one parent instead of two.",
+    "age": "3 - 6 years old",
+    "src": [
+     "https://www.booktopia.com.au/book/9780316738965.html",
+     "https://www.goodreads.com/book/show/120654.The_Family_Book"
+    ]
+   },
+   {
+    "title": "A Family Is a Family Is a Family",
+    "author": "Sara O'Leary",
+    "isbn": "9781773068831",
+    "reason": "4.4 from 1,500 readers",
+    "fit": "When a teacher asks her class to think about what makes their families special, the answers are all different, but the same in one important way",
+    "age": "4 to 7 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781773068831",
+     "https://www.goodreads.com/book/show/28256239-a-family-is-a-family-is-a-family"
+    ]
+   },
+   {
+    "title": "And Tango Makes Three",
+    "author": "Justin Richardson and Peter Parnell",
+    "isbn": "9781481449946",
+    "reason": "4.3 from 14,000 readers",
+    "fit": "And Tango Makes Three is the bestselling, heartwarming true story of two penguins who create a nontraditional family.",
+    "age": "2 to 5 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781481449946",
+     "https://www.goodreads.com/book/show/117997.And_Tango_Makes_Three"
+    ]
+   }
+  ],
+  "6 to 8": [
+   {
+    "title": "Families, Families, Families!",
+    "author": "Suzanne Lang",
+    "isbn": "9780553499384",
+    "reason": "4.2 from 1,300 readers",
+    "fit": "if you love each other, you are a family!",
+    "age": "3-7 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780553499384",
+     "https://www.goodreads.com/book/show/139527473-families-families-families-by-suzanne-lang-26-mar-2015-paperback"
+    ]
+   },
+   {
+    "title": "Hair Love",
+    "author": "Matthew A. Cherry",
+    "isbn": "9780525553366",
+    "reason": "4.6 from 10,000 readers",
+    "fit": "the love between fathers and daughters",
+    "age": "4-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780525553366",
+     "https://www.goodreads.com/book/show/40944115-hair-love"
+    ]
+   },
+   {
+    "title": "Nana Upstairs and Nana Downstairs",
+    "author": "Tomie dePaola",
+    "isbn": "9780698118362",
+    "reason": "4.3 from 3,300 readers",
+    "fit": "A quietly touching story that depicts loving family relationships.",
+    "age": "4-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780698118362",
+     "https://www.goodreads.com/book/show/98407.Nana_Upstairs_and_Nana_Downstairs"
+    ]
    }
   ]
  },
@@ -127,6 +438,30 @@
     "src": [
      "https://www.penguinrandomhouse.com/books/291096/amanda-pig-and-the-really-hot-day-by-jean-van-leeuwen-illustrated-by-ann-schweninger/",
      "https://en.wikipedia.org/wiki/Theodor_Seuss_Geisel_Award"
+    ]
+   },
+   {
+    "title": "Lon Po Po: A Red-Riding Hood Story from China",
+    "author": "Ed Young",
+    "isbn": "9780399216190",
+    "reason": "Caldecott Medal winner",
+    "fit": "This Caldecott Medal-winning, classic retelling of Little Red Riding Hood",
+    "age": "4-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780399216190",
+     "https://en.wikipedia.org/wiki/List_of_Caldecott_Medal_and_Honor_Books"
+    ]
+   },
+   {
+    "title": "Saint George and the Dragon",
+    "author": "Margaret Hodges",
+    "isbn": "9780316367899",
+    "reason": "Caldecott Medal winner",
+    "fit": "Winner of the Caldecott Medal",
+    "age": "Age Range 4–8",
+    "src": [
+     "https://www.hachettebookgroup.com/titles/x/y/9780316367899/",
+     "https://en.wikipedia.org/wiki/List_of_Caldecott_Medal_and_Honor_Books"
     ]
    }
   ],
@@ -205,6 +540,30 @@
     "src": [
      "https://www.penguinrandomhouse.com/books/591724/merci-suarez-changes-gears-by-meg-medina/",
      "https://www.goodreads.com/book/show/52368684"
+    ]
+   },
+   {
+    "title": "The Lightning Thief",
+    "author": "Rick Riordan",
+    "isbn": "9780786838653",
+    "reason": "4.31 from 3,600,000 readers",
+    "fit": "Percy Jackson and the Olympians Series : Book 1",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780786838653.html",
+     "https://www.goodreads.com/book/show/123675190-the-lightning-thief"
+    ]
+   },
+   {
+    "title": "The Dragonet Prophecy (Wings of Fire Graphic Novel 1)",
+    "author": "Tui T. Sutherland",
+    "isbn": "9780545942157",
+    "reason": "4.25 from 23,000 readers",
+    "fit": "The best-selling Wings of Fire series takes flight in this first graphic novel edition",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780545942157.html",
+     "https://www.goodreads.com/book/show/35238083-the-dragonet-prophecy"
     ]
    }
   ]
@@ -404,5 +763,917 @@
     "The Lion, the Witch and the Wardrobe"
    ]
   }
+ },
+ "k-sounds": {
+  "0 to 2": [
+   {
+    "title": "Moo, Baa, La La La!",
+    "author": "Sandra Boynton",
+    "isbn": "9780689870279",
+    "reason": "4.2 from 38,000 readers",
+    "fit": "This raucous story about the sounds animals make -- including three pigs who say la la la - is just right for reading aloud.",
+    "age": "0 - 5 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780689870279",
+     "https://www.goodreads.com/book/show/4600.Moo_Baa_La_La_La_"
+    ]
+   }
+  ]
+ },
+ "k-bedtime": {
+  "0 to 2": [
+   {
+    "title": "Good Night, Gorilla",
+    "author": "Peggy Rathmann",
+    "isbn": "9780399230035",
+    "reason": "4.2 from 52,000 readers",
+    "fit": "It’s bedtime at the zoo, and all the animals are going to sleep.",
+    "age": "1 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780399230035",
+     "https://www.goodreads.com/book/show/203217.Buenas_Noches_Gorila_Goodnight_Gorilla"
+    ]
+   },
+   {
+    "title": "Time for Bed",
+    "author": "Mem Fox",
+    "isbn": "9780152010669",
+    "reason": "4.2 from 16,000 readers",
+    "fit": "An essential bedtime book for babies and toddlers.",
+    "age": "0 - 4 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780152010669",
+     "https://www.goodreads.com/book/show/835495.Time_for_Bed"
+    ]
+   },
+   {
+    "title": "Pajama Time!",
+    "author": "Sandra Boynton",
+    "isbn": "9781665924979",
+    "reason": "4.2 from 12,000 readers",
+    "fit": "In this irrepressible good night board book from the bestselling and beloved Sandra Boynton, it's time to head to bed to the beat!",
+    "age": "0 - 5 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9781665924979",
+     "https://www.goodreads.com/book/show/428080.Pajama_Time_"
+    ]
+   }
+  ]
+ },
+ "k-sing": {
+  "0 to 2": [
+   {
+    "title": "Baby Beluga",
+    "author": "Raffi",
+    "isbn": "9780517583623",
+    "reason": "4.35 from 4,000 readers",
+    "fit": "Raffi's most popular and beloved song about the \"little white whale on the go\" is available in a sturdy board book edition--just the right size for babies and toddlers!",
+    "age": "0 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780517583623",
+     "https://www.goodreads.com/book/show/1002873.Baby_Beluga"
+    ]
+   },
+   {
+    "title": "Wheels on the Bus",
+    "author": "Raffi",
+    "isbn": "9780517709986",
+    "reason": "4.2 from 2,600 readers",
+    "fit": "Raffi's delightful rendition of the classic song about the bus that goes \"all around town!\"",
+    "age": "0 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780517709986",
+     "https://www.goodreads.com/book/show/859745.Wheels_on_the_Bus"
+    ]
+   },
+   {
+    "title": "Down by the Bay",
+    "author": "Raffi",
+    "isbn": "9780517566459",
+    "reason": "4.3 from 1,400 readers",
+    "fit": "Raffi's hilarious version of the classic song about strange events that happen down by the bay, where the watermelons grow...",
+    "age": "0 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780517566459",
+     "https://www.goodreads.com/book/show/1070129.Down_by_the_Bay"
+    ]
+   }
+  ]
+ },
+ "k-day": {
+  "0 to 2": [
+   {
+    "title": "Baby Beluga",
+    "author": "Raffi",
+    "isbn": "9780517583623",
+    "reason": "4.35 from 4,000 readers",
+    "fit": "Join this adorable baby whale in a busy day at sea, culminating in a warm mother-child bedtime ending.",
+    "age": "0 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780517583623",
+     "https://www.goodreads.com/book/show/1002873.Baby_Beluga"
+    ]
+   },
+   {
+    "title": "Everywhere Babies",
+    "author": "Susan Meyers",
+    "isbn": "9780152022266",
+    "reason": "4.4 from 2,400 readers",
+    "fit": "Every day, everywhere, babies are born. They're kissed and dressed and rocked and fed--and completely adored by the families who love them.",
+    "age": "0 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780152022266",
+     "https://www.goodreads.com/book/show/931906.Everywhere_Babies"
+    ]
+   }
+  ]
+ },
+ "k-nature": {
+  "0 to 2": [
+   {
+    "title": "Planting a Rainbow",
+    "author": "Lois Ehlert",
+    "isbn": "9780152626112",
+    "reason": "4.1 from 6,400 readers",
+    "fit": "Bold, spare text and dazzling illustrations will inspire readers to take a closer look at the natural world and maybe even start a garden of their own.",
+    "age": "0 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780152626112",
+     "https://www.goodreads.com/book/show/161493811-planting-a-rainbow"
+    ]
+   },
+   {
+    "title": "Tree: Seasons Come, Seasons Go",
+    "author": "Patricia Hegarty",
+    "isbn": "9781848691285",
+    "reason": "4.2 from 1,600 readers",
+    "fit": "Explore the beauty of the changing seasons in this timeless peek-through book with beautiful artwork from Britta Teckentrup and accompanying rhyming text.",
+    "age": "0 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9781848691285",
+     "https://www.goodreads.com/book/show/40492317-tree"
+    ]
+   }
+  ],
+  "3 to 5": [
+   {
+    "title": "Over and Under the Snow",
+    "author": "Kate Messner",
+    "isbn": "9780545514422",
+    "reason": "4.1 from 5,000 readers",
+    "fit": "this volume takes readers on a cross country ski trip through the winter woods to discover the secret world of animals living under the snow.",
+    "age": "1 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780545514422",
+     "https://www.goodreads.com/book/show/10950055-over-and-under-the-snow"
+    ]
+   },
+   {
+    "title": "Mama Built a Little Nest",
+    "author": "Jennifer Ward",
+    "isbn": "9781442421165",
+    "reason": "4.2 from 1,100 readers",
+    "fit": "A delightful exploration of the incredibly variety of nests birds build for their babies, illustrated by a Caldecott Honoree.",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.barnesandnoble.com/s/9781442421165",
+     "https://www.goodreads.com/book/show/18048988-mama-built-a-little-nest"
+    ]
+   },
+   {
+    "title": "A Seed Is Sleepy",
+    "author": "Dianna Hutts Aston",
+    "isbn": "9781452134604",
+    "reason": "4.3 from 2,000 readers",
+    "fit": "gorgeous and informative look at the intricate, complex, and often surprising world of seeds.",
+    "age": "3 - 5 years old",
+    "src": [
+     "https://www.booktopia.com.au/book/9781452134604.html",
+     "https://www.goodreads.com/book/show/863910.A_Seed_Is_Sleepy"
+    ]
+   }
+  ],
+  "6 to 8": [
+   {
+    "title": "The Lorax",
+    "author": "Dr. Seuss",
+    "isbn": "9780394823379",
+    "reason": "4.3 from 378,000 readers",
+    "fit": "Celebrate nature with Dr. Seuss and the Lorax in this classic picture book about sustainability and protecting the environment!",
+    "age": "5-9 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780394823379",
+     "https://www.goodreads.com/book/show/7784.The_Lorax"
+    ]
+   },
+   {
+    "title": "Owl Moon",
+    "author": "Jane Yolen",
+    "isbn": "9780399214578",
+    "reason": "Caldecott Medal winner",
+    "fit": "depicts the relationship of a young child and her father alongside humankind’s relationship to the natural world.",
+    "age": "3-7 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780399214578",
+     "https://en.wikipedia.org/wiki/List_of_Caldecott_Medal_and_Honor_Books"
+    ]
+   }
+  ],
+  "9 to 12": [
+   {
+    "title": "The Wild Robot",
+    "author": "Peter Brown",
+    "isbn": "9780316381994",
+    "reason": "4.23 from 135,000 readers",
+    "fit": "what happens when nature and technology collide",
+    "age": "Age Range 8–12",
+    "src": [
+     "https://www.hachettebookgroup.com/titles/peter-brown/the-wild-robot/9780316381994/",
+     "https://www.goodreads.com/book/show/26030734-the-wild-robot"
+    ]
+   },
+   {
+    "title": "My Side of the Mountain",
+    "author": "Jean Craighead George",
+    "isbn": "9780142401118",
+    "reason": "4.11 from 88,000 readers",
+    "fit": "runs away to the solitude-and danger-of the mountains",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780142401118.html",
+     "https://www.goodreads.com/book/show/41667.My_Side_of_the_Mountain"
+    ]
+   },
+   {
+    "title": "A Wolf Called Wander",
+    "author": "Rosanne Parry",
+    "isbn": "9780062895943",
+    "reason": "4.22 from 12,000 readers",
+    "fit": "based on the real story of one wolf's incredible journey",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780062895943.html",
+     "https://www.goodreads.com/book/show/41180667-a-wolf-called-wander"
+    ]
+   }
+  ]
+ },
+ "k-home": {
+  "0 to 2": [
+   {
+    "title": "Muu. Beee. Asi Fue! (Moo, Baa, La La La, Spanish edition)",
+    "author": "Sandra Boynton",
+    "isbn": "9780689863028",
+    "reason": "4.2 from 38,000 readers",
+    "fit": "Este bullicioso cuento acerca de los sonidos que hacen los animales, que incluye a tres cerdos que dicen \" as fue \", es un libro ideal para leer en voz alta.",
+    "age": "1 - 3 years old",
+    "src": [
+     "https://www.booktopia.com.au/search.ep?keywords=9780689863028",
+     "https://www.goodreads.com/book/show/488870.Muu_Beee_Asi_Fue_Moo_Baa_La_La_Serious_Silliness_in_Spanish_"
+    ]
+   }
+  ]
+ },
+ "k-culture": {
+  "0 to 2": [
+   {
+    "title": "Global Babies",
+    "author": "The Global Fund for Children",
+    "isbn": "9781580891745",
+    "reason": "4.2 from 1,200 readers",
+    "fit": "From Guatemala to Bhutan, vibrant color photographs embrace our global diversity and give glimpses into the daily life, traditions, and clothing of babies from around the world.",
+    "age": "0 - 3 years old",
+    "src": [
+     "https://www.barnesandnoble.com/w/?ean=9781580891745",
+     "https://www.goodreads.com/book/show/1763529.Global_Babies"
+    ]
+   }
+  ],
+  "3 to 5": [
+   {
+    "title": "The Name Jar",
+    "author": "Yangsook Choi",
+    "isbn": "9780440417996",
+    "reason": "4.3 from 7,000 readers",
+    "fit": "A heartwarming story about the new girl in school, and how she learns to appreciate her Korean name.",
+    "age": "3 to 7 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780440417996",
+     "https://www.goodreads.com/book/show/814357.The_Name_Jar"
+    ]
+   },
+   {
+    "title": "Festival of Colors",
+    "author": "Surishtha Sehgal and Kabir Sehgal",
+    "isbn": "9781338542721",
+    "reason": "4.2 from 1,400 readers",
+    "fit": "Spring is here, and it's almost time for Holi, the Indian Festival of Colors.",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781338542721",
+     "https://www.goodreads.com/book/show/35297602-festival-of-colors"
+    ]
+   },
+   {
+    "title": "Drum Dream Girl",
+    "author": "Margarita Engle",
+    "isbn": "9780544102293",
+    "reason": "4.2 from 4,000 readers",
+    "fit": "Inspired by the childhood of Millo Castro Zaldarriaga, a Chinese-African-Cuban girl",
+    "age": "4 to 7 years",
+    "src": [
+     "https://www.barnesandnoble.com/s/9780544102293",
+     "https://www.goodreads.com/book/show/22749711-drum-dream-girl"
+    ]
+   }
+  ],
+  "6 to 8": [
+   {
+    "title": "Lon Po Po: A Red-Riding Hood Story from China",
+    "author": "Ed Young",
+    "isbn": "9780399216190",
+    "reason": "Caldecott Medal winner",
+    "fit": "illustrates the ancient Chinese version of the favorite fairy tale Little Red Riding Hood",
+    "age": "4-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780399216190",
+     "https://www.goodreads.com/book/show/1918702.Lon_Po_Po"
+    ]
+   },
+   {
+    "title": "The Name Jar",
+    "author": "Yangsook Choi",
+    "isbn": "9780440417996",
+    "reason": "4.4 from 7,000 readers",
+    "fit": "A heartwarming story about the new girl in school, and how she learns to appreciate her Korean name.",
+    "age": "3-7 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780440417996",
+     "https://www.goodreads.com/book/show/814357.The_Name_Jar"
+    ]
+   },
+   {
+    "title": "The Boy Who Harnessed the Wind (picture book)",
+    "author": "William Kamkwamba",
+    "isbn": "9780803735118",
+    "reason": "4.2 from 13,000 readers",
+    "fit": "William Kamkwamba grew up in a small village in Malawi.",
+    "age": "6-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780803735118",
+     "https://www.goodreads.com/book/show/235790617-the-boy-who-harnessed-the-wind"
+    ]
+   }
+  ],
+  "9 to 12": [
+   {
+    "title": "The Night Diary",
+    "author": "Veera Hiranandani",
+    "isbn": "9780735228528",
+    "reason": "Newbery Honor, 2019",
+    "fit": "It’s 1947, and India, newly independent of British rule, has been separated into two countries: Pakistan and India.",
+    "age": "Age Range: 8-12 years",
+    "src": [
+     "https://www.penguinrandomhouse.com/books/549250/the-night-diary-by-veera-hiranandani/",
+     "https://www.goodreads.com/book/show/35464020-the-night-diary"
+    ]
+   },
+   {
+    "title": "Where the Mountain Meets the Moon",
+    "author": "Grace Lin",
+    "isbn": "9780316114271",
+    "reason": "4.32 from 56,000 readers",
+    "fit": "A fantasy crossed with Chinese folklore",
+    "age": "9+ years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780316114271.html",
+     "https://www.goodreads.com/book/show/5983694-where-the-mountain-meets-the-moon"
+    ]
+   },
+   {
+    "title": "Esperanza Rising",
+    "author": "Pam Munoz Ryan",
+    "isbn": "9780439120425",
+    "reason": "4.05 from 119,000 readers",
+    "fit": "a sudden tragedy forces Esperanza and Mama to flee to California and settle in a Mexican farm labor camp",
+    "age": "9 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780439120425.html",
+     "https://www.goodreads.com/book/show/89763.Esperanza_Rising"
+    ]
+   },
+   {
+    "title": "Inside Out and Back Again",
+    "author": "Thanhha Lai",
+    "isbn": "9780061962783",
+    "reason": "4.12 from 69,000 readers",
+    "fit": "fleeing Vietnam after the Fall of Saigon and immigrating to Alabama",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780061962783.html",
+     "https://www.goodreads.com/book/show/8537327-inside-out-back-again"
+    ]
+   }
+  ]
+ },
+ "k-nowords": {
+  "3 to 5": [
+   {
+    "title": "Flotsam",
+    "author": "David Wiesner",
+    "isbn": "9780618194575",
+    "reason": "Caldecott Medal, 2007",
+    "fit": "Flotsam is a wordless picture book, with detailed illustrations that reward close examination.",
+    "age": "4 to 7 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780618194575",
+     "https://en.wikipedia.org/wiki/Flotsam_(Wiesner_book)"
+    ]
+   },
+   {
+    "title": "Journey",
+    "author": "Aaron Becker",
+    "isbn": "9780763660536",
+    "reason": "4.3 from 13,000 readers",
+    "fit": "Follow a girl on an elaborate flight of fancy in a wondrously illustrated, wordless picture book about self-determination -- and unexpected friendship.",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780763660536",
+     "https://www.goodreads.com/book/show/17262290-journey"
+    ]
+   },
+   {
+    "title": "Pancakes for Breakfast",
+    "author": "Tomie dePaola",
+    "isbn": "9780812432121",
+    "reason": "4.0 from 2,500 readers",
+    "fit": "Tomie dePaola's classic wordless picture book is just as fun as a serving of pancakes for breakfast!",
+    "age": "4 to 7 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780812432121",
+     "https://www.goodreads.com/book/show/246233674-pancakes-for-breakfast"
+    ]
+   }
+  ]
+ },
+ "k-count": {
+  "3 to 5": [
+   {
+    "title": "One Fox: A Counting Book Thriller",
+    "author": "Kate Read",
+    "isbn": "9781529010886",
+    "reason": "4.1 from 1,000 readers",
+    "fit": "Counting from one to ten has never been so thrilling in this Ezra Jack Keats New Illustrator Honor Book and recipient of the Mathical Book Prize from Kate Read",
+    "age": "2 to 5 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781529010886",
+     "https://www.goodreads.com/book/show/43866851-one-fox"
+    ]
+   },
+   {
+    "title": "Chicka Chicka 1, 2, 3",
+    "author": "Bill Martin Jr. and Michael Sampson",
+    "isbn": "9781442416598",
+    "reason": "4.1 from 10,000 readers",
+    "fit": "The ideal counting book for toddlers, babies, and preschool classrooms,",
+    "age": "4 - 6 years old",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781442416598",
+     "https://www.goodreads.com/book/show/228101.Chicka_Chicka_1_2_3"
+    ]
+   },
+   {
+    "title": "Ten, Nine, Eight",
+    "author": "Molly Bang",
+    "isbn": "9780153330223",
+    "reason": "Caldecott Honor, 1984",
+    "fit": "A bedtime book and a counting book",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780153330223",
+     "https://en.wikipedia.org/wiki/Ten,_Nine,_Eight"
+    ]
+   }
+  ]
+ },
+ "k-how": {
+  "3 to 5": [
+   {
+    "title": "Roadwork",
+    "author": "Sally Sutton",
+    "isbn": "9780763639129",
+    "reason": "4.1 from 1,300 readers",
+    "fit": "Every preschooler who is mad for machines will revel in this bright, boisterous picture book about the exciting process of building a road.",
+    "age": "4 - 6 years old",
+    "src": [
+     "https://www.booktopia.com.au/book/9780763639129.html",
+     "https://www.goodreads.com/book/show/2203031.Roadwork"
+    ]
+   }
+  ]
+ },
+ "k-change": {
+  "3 to 5": [
+   {
+    "title": "The Kissing Hand",
+    "author": "Audrey Penn",
+    "isbn": "9780439437493",
+    "reason": "4.4 from 74,000 readers",
+    "fit": "School is starting in the forest, but Chester Raccoon does not want to go.",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780439437493",
+     "https://www.goodreads.com/book/show/18419.The_Kissing_Hand"
+    ]
+   },
+   {
+    "title": "Wemberly Worried",
+    "author": "Kevin Henkes",
+    "isbn": "9781591123606",
+    "reason": "4.2 from 18,000 readers",
+    "fit": "Wemberly worries about one thing most of all: her first day of school.",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9781591123606",
+     "https://www.goodreads.com/book/show/858514.Wemberly_Worried"
+    ]
+   },
+   {
+    "title": "Julius, the Baby of the World",
+    "author": "Kevin Henkes",
+    "isbn": "9780688143886",
+    "reason": "4.2 from 7,000 readers",
+    "fit": "When baby Julius is born, his parents think he is just perfect.",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780688143886",
+     "https://www.goodreads.com/book/show/20694.Julius_the_Baby_of_the_World"
+    ]
+   }
+  ]
+ },
+ "k-helpers": {
+  "3 to 5": [
+   {
+    "title": "Officer Buckle and Gloria",
+    "author": "Peggy Rathmann",
+    "isbn": "9780590925693",
+    "reason": "Caldecott Medal, 1996",
+    "fit": "Officer Buckle knows more about safety than anyone in the town of Napville.",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780590925693",
+     "https://en.wikipedia.org/wiki/Caldecott_Medal"
+    ]
+   },
+   {
+    "title": "Doctor De Soto",
+    "author": "William Steig",
+    "isbn": "9780808531470",
+    "reason": "4.1 from 15,000 readers",
+    "fit": "\"Doctor De Soto, the dentist, did very good work.\"",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780808531470",
+     "https://www.goodreads.com/book/show/35323580-dr-de-soto"
+    ]
+   },
+   {
+    "title": "The Berenstain Bears Visit the Dentist",
+    "author": "Stan and Jan Berenstain",
+    "isbn": "9780394948362",
+    "reason": "4.0 from 7,000 readers",
+    "fit": "this classic Berenstain Bears story is the perfect way to calm children's nerves about going to the dentist!",
+    "age": "3 to 7 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780394948362",
+     "https://www.goodreads.com/book/show/817315.The_Berenstain_Bears_Visit_the_Dentist"
+    ]
+   }
+  ]
+ },
+ "k-library": {
+  "3 to 5": [
+   {
+    "title": "Library Lion",
+    "author": "Michelle Knudsen",
+    "isbn": "9780763622626",
+    "reason": "4.4 from 11,000 readers",
+    "fit": "An affectionate storybook tribute to that truly wonderful place: the library.",
+    "age": "4 to 8 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780763622626",
+     "https://www.goodreads.com/book/show/127179.Library_Lion"
+    ]
+   },
+   {
+    "title": "Bats at the Library",
+    "author": "Brian Lies",
+    "isbn": "9780618999231",
+    "reason": "4.1 from 5,000 readers",
+    "fit": "Roam the book-filled halls on this inky evening as the bats wander around the library and cause all sorts of mischief.",
+    "age": "4 to 7 years",
+    "src": [
+     "https://www.thriftbooks.com/browse/?b.search=9780618999231",
+     "https://www.goodreads.com/book/show/3308834-bats-at-the-library"
+    ]
+   },
+   {
+    "title": "Tomas and the Library Lady",
+    "author": "Pat Mora",
+    "isbn": "9780375803499",
+    "reason": "4.1 from 1,800 readers",
+    "fit": "The very next day, Tomás meets the library lady and a whole new world opens up",
+    "age": "3 to 7 years",
+    "src": [
+     "https://www.barnesandnoble.com/s/9780375803499",
+     "https://www.goodreads.com/book/show/850863.Tomas_and_the_Library_Lady"
+    ]
+   }
+  ],
+  "6 to 8": [
+   {
+    "title": "Waiting for the Biblioburro",
+    "author": "Monica Brown",
+    "isbn": "9781582463537",
+    "reason": "4.3 from 1,400 readers",
+    "fit": "introduce readers to the mobile library that journeys over mountains and through valleys to bring literacy and culture to rural Colombia",
+    "age": "5-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9781582463537",
+     "https://www.goodreads.com/book/show/9697245-waiting-for-the-biblioburro"
+    ]
+   },
+   {
+    "title": "Library Mouse",
+    "author": "Daniel Kirk",
+    "isbn": "9780810993464",
+    "reason": "4.2 from 4,400 readers",
+    "fit": "Meet Sam, a tiny mouse with a massive love for books, who lives inside a busy public library.",
+    "age": "Age Range: 6 - 9",
+    "src": [
+     "https://www.abramsbooks.com/product/library-mouse_9780810993464/",
+     "https://www.goodreads.com/book/show/1624581.Library_Mouse"
+    ]
+   }
+  ],
+  "9 to 12": [
+   {
+    "title": "Escape from Mr. Lemoncello's Library",
+    "author": "Chris Grabenstein",
+    "isbn": "9780307931474",
+    "reason": "4.11 from 64,000 readers",
+    "fit": "the coolest library in the world",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780307931474.html",
+     "https://www.goodreads.com/book/show/16054808-escape-from-mr-lemoncello-s-library"
+    ]
+   },
+   {
+    "title": "Ban This Book",
+    "author": "Alan Gratz",
+    "isbn": "9780765385581",
+    "reason": "4.40 from 17,000 readers",
+    "fit": "taken off the shelves of her school library",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780765385581.html",
+     "https://www.goodreads.com/book/show/31702735-ban-this-book"
+    ]
+   },
+   {
+    "title": "The Lost Library",
+    "author": "Rebecca Stead",
+    "isbn": "9781250838810",
+    "reason": "4.08 from 16,000 readers",
+    "fit": "a little free library guarded by a cat",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9781250838810.html",
+     "https://www.goodreads.com/book/show/63005200-the-lost-library"
+    ]
+   }
+  ]
+ },
+ "k-past": {
+  "6 to 8": [
+   {
+    "title": "Dinosaurs Before Dark (Magic Tree House #1)",
+    "author": "Mary Pope Osborne",
+    "isbn": "9780679824114",
+    "reason": "4.0 from 50,000 readers",
+    "fit": "Jack and Annie are just regular kids who get transported back to the prehistoric era by a mysterious tree house",
+    "age": "6-9 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780679824114",
+     "https://www.goodreads.com/book/show/824734.Dinosaurs_Before_Dark"
+    ]
+   },
+   {
+    "title": "Saint George and the Dragon",
+    "author": "Margaret Hodges",
+    "isbn": "9780316367899",
+    "reason": "Caldecott Medal winner",
+    "fit": "in which George, the Red Cross Knight, slays the dreadful dragon that has been terrorizing the countryside for years and brings joy to the land.",
+    "age": "4-8 (Age Range 4–8)",
+    "src": [
+     "https://www.hachettebookgroup.com/titles/x/y/9780316367899/",
+     "https://en.wikipedia.org/wiki/List_of_Caldecott_Medal_and_Honor_Books"
+    ]
+   }
+  ]
+ },
+ "k-true": {
+  "6 to 8": [
+   {
+    "title": "Me...Jane",
+    "author": "Patrick McDonnell",
+    "isbn": "9780316045469",
+    "reason": "4.0 from 13,000 readers",
+    "fit": "McDonnell makes this true story accessible for the very young",
+    "age": "Age Range 4–8",
+    "src": [
+     "https://www.hachettebookgroup.com/titles/x/y/9780316045469/",
+     "https://www.goodreads.com/book/show/9642662-me-jane"
+    ]
+   },
+   {
+    "title": "I Am Amelia Earhart",
+    "author": "Brad Meltzer",
+    "isbn": "9780803740822",
+    "reason": "4.4 from 1,600 readers",
+    "fit": "This biography follows her from childhood to her first flying lessons and onward to her multi-record-breaking career",
+    "age": "5-9 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780803740822",
+     "https://www.goodreads.com/book/show/17987502-i-am-amelia-earhart"
+    ]
+   },
+   {
+    "title": "I Am Jackie Robinson",
+    "author": "Brad Meltzer",
+    "isbn": "9780803740860",
+    "reason": "4.5 from 1,000 readers",
+    "fit": "Jackie Robinson always loved sports, especially baseball.",
+    "age": "5-9 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780803740860",
+     "https://www.goodreads.com/book/show/22504704-i-am-jackie-robinson"
+    ]
+   },
+   {
+    "title": "Malala's Magic Pencil",
+    "author": "Malala Yousafzai",
+    "isbn": "9780316319577",
+    "reason": "4.5 from 5,500 readers",
+    "fit": "inspired by her own childhood. As a child in Pakistan, Malala made a wish for a magic pencil.",
+    "age": "Age Range 4–8",
+    "src": [
+     "https://www.hachettebookgroup.com/titles/x/y/9780316319577/",
+     "https://www.goodreads.com/book/show/34219824-malala-s-magic-pencil"
+    ]
+   }
+  ]
+ },
+ "k-own": {
+  "6 to 8": [
+   {
+    "title": "The Bravest Dog Ever: The True Story of Balto (Step into Reading, Step 3)",
+    "author": "Natalie Standiford",
+    "isbn": "9780394896953",
+    "reason": "4.3 from 4,100 readers",
+    "fit": "Step 3 Readers feature engaging narratives about popular topics. For children who are ready to read on their own.",
+    "age": "5-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780394896953",
+     "https://www.goodreads.com/book/show/23353594-the-bravest-dog-ever"
+    ]
+   }
+  ]
+ },
+ "k-poems": {
+  "6 to 8": [
+   {
+    "title": "I'm Just No Good At Rhyming",
+    "author": "Chris Harris",
+    "isbn": "9781509881055",
+    "reason": "4.3 from 1,700 readers",
+    "fit": "Forget what you think you know about poetry",
+    "age": "Ages 7 to 11",
+    "src": [
+     "https://www.panmacmillan.com/authors/chris-harris/im-just-no-good-at-rhyming/9781509881055",
+     "https://www.goodreads.com/book/show/33245396-i-m-just-no-good-at-rhyming"
+    ]
+   }
+  ]
+ },
+ "k-invent": {
+  "6 to 8": [
+   {
+    "title": "Rosie Revere, Engineer",
+    "author": "Andrea Beaty",
+    "isbn": "9781419708459",
+    "reason": "4.4 from 13,000 readers",
+    "fit": "Rosie Revere may seem quiet during the day, but at night she's a brilliant inventor.",
+    "age": "Age Range: 5 - 7",
+    "src": [
+     "https://www.abramsbooks.com/product/rosie-revere-engineer_9781419708459/",
+     "https://www.goodreads.com/book/show/17290220-rosie-revere-engineer-the-questioneers"
+    ]
+   },
+   {
+    "title": "The Boy Who Harnessed the Wind (picture book)",
+    "author": "William Kamkwamba",
+    "isbn": "9780803735118",
+    "reason": "4.2 from 13,000 readers",
+    "fit": "At the age of 14, he devised a windmill that brought electricity to his home during a catastrophic drought.",
+    "age": "6-8 years",
+    "src": [
+     "https://www.readbrightly.com/books/9780803735118",
+     "https://www.goodreads.com/book/show/235790617-the-boy-who-harnessed-the-wind"
+    ]
+   }
+  ]
+ },
+ "k-chose": {
+  "9 to 12": [
+   {
+    "title": "Front Desk",
+    "author": "Kelly Yang",
+    "isbn": "9781338157796",
+    "reason": "Rebecca Caudill 2021, kids vote",
+    "fit": "voted most outstanding by students in grades four through eight",
+    "age": "8 - 12 years old",
+    "src": [
+     "https://en.wikipedia.org/wiki/Rebecca_Caudill_Young_Readers%27_Book_Award",
+     "https://www.booktopia.com.au/x/book/9781338157796.html"
+    ]
+   },
+   {
+    "title": "Wonder",
+    "author": "R. J. Palacio",
+    "isbn": "9780375869020",
+    "reason": "Rebecca Caudill 2014, kids vote",
+    "fit": "voted most outstanding by students in grades four through eight",
+    "age": "Age: 8-12 years",
+    "src": [
+     "https://en.wikipedia.org/wiki/Rebecca_Caudill_Young_Readers%27_Book_Award",
+     "https://www.readbrightly.com/books/9780375869020"
+    ]
+   },
+   {
+    "title": "Ghost",
+    "author": "Jason Reynolds",
+    "isbn": "9781481450164",
+    "reason": "Rebecca Caudill 2019, kids vote",
+    "fit": "voted most outstanding by students in grades four through eight",
+    "age": "10 - 13 years old",
+    "src": [
+     "https://en.wikipedia.org/wiki/Rebecca_Caudill_Young_Readers%27_Book_Award",
+     "https://www.booktopia.com.au/x/book/9781481450164.html"
+    ]
+   }
+  ]
+ },
+ "k-passion": {
+  "9 to 12": [
+   {
+    "title": "Astrophysics for Young People in a Hurry",
+    "author": "Neil deGrasse Tyson",
+    "isbn": "9781324003281",
+    "reason": "4.29 from 3,800 readers",
+    "fit": "invites young readers to explore the mysteries of the universe",
+    "age": "10 - 14 years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9781324003281.html",
+     "https://www.goodreads.com/book/show/40614255-astrophysics-for-young-people-in-a-hurry"
+    ]
+   },
+   {
+    "title": "The Boys in the Boat (Young Readers Adaptation)",
+    "author": "Daniel James Brown",
+    "isbn": "9780451475923",
+    "reason": "4.45 from 16,000 readers",
+    "fit": "Epic Journey to Win Gold at the 1936 Olympics",
+    "age": "10+ years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780451475923.html",
+     "https://www.goodreads.com/book/show/25634727-the-boys-in-the-boat-young-readers-edition"
+    ]
+   },
+   {
+    "title": "The Boy Who Harnessed the Wind (Young Readers Edition)",
+    "author": "William Kamkwamba",
+    "isbn": "9780803740808",
+    "reason": "4.23 from 13,000 readers",
+    "fit": "William began to explore science books in his village library",
+    "age": "10+ years old",
+    "src": [
+     "https://www.booktopia.com.au/x/book/9780803740808.html",
+     "https://www.goodreads.com/book/show/144607956-the-boy-who-harnessed-the-wind-young-reader-s-edition---paperback-by-wi"
+    ]
+   }
+  ]
  }
 }
