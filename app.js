@@ -624,7 +624,7 @@ function catBody(){
  if(!g.length)h+='<p class="msg">'+esc(t('library.none'))+'</p>';
  g.forEach(function(p){
   var k=p[0],items=p[1],open=libFull||!!q||!!libOpen[k],shown=open?items:items.slice(0,5);
-  h+='<section class="cat" id="cat-'+k+'"><div class="grp ch">'+esc(themeLabel(k))+'<em>'+esc(t('library.tasksN',{n:items.length}))+'</em></div>'+shown.map(function(x){return libRow(x,draft.list.indexOf(x.id)>=0,false)}).join('')+nudgeHtml('cat',k);
+  h+='<section class="cat" id="cat-'+k+'"><div class="grp ch">'+esc(themeLabel(k))+'<em>'+esc(t('library.tasksN',{n:items.length}))+'</em></div>'+nudgeHtml('cat',k)+shown.map(function(x){return libRow(x,draft.list.indexOf(x.id)>=0,false)}).join('');
   if(items.length>5&&!libFull&&!q)h+='<button class="slink sa" data-act="showall" data-k="'+k+'" aria-expanded="'+open+'">'+esc(open?t('library.showFewer'):t('library.showAll',{n:items.length}))+icb(open?'caret-up':'caret-down')+'</button>';
   h+='</section>';
  });
@@ -648,11 +648,11 @@ function sheetOpen(html){
  closeSheet();var e=document.createElement('div');e.innerHTML='<div class="scrim" data-x="1"></div><div class="sheet bsh csh" role="dialog" aria-modal="true">'+html+'</div>';
  sheetEl=e;document.body.appendChild(e);e.querySelector('.scrim').onclick=closeSheet;return e;
 }
-function fullSheet(){
+function fullSheet(id){
  var n=draft.n,m=SIZES.filter(function(v){return v>n})[0];
  if(!m){var e0=sheetOpen('<h3>'+esc(t('library.fullMax',{n:n}))+'</h3><button class="cta dark" data-s="ok">'+esc(t('library.gotIt'))+'</button>');e0.querySelector('[data-s=ok]').onclick=closeSheet;return}
  var e=sheetOpen('<h3>'+esc(t('library.fullAt',{n:n,m:m}))+'</h3><button class="cta" data-s="up">'+esc(t('library.makeIt',{m:m}))+'</button><button class="cta ghost" data-s="keep">'+esc(t('library.keepIt',{n:n}))+'</button>');
- e.querySelector('[data-s=up]').onclick=function(){closeSheet();draft.n=m;libRefresh();persistDraft();toast(t('library.yourList',{n:draft.list.length,size:m}))};
+ e.querySelector('[data-s=up]').onclick=function(){closeSheet();draft.n=m;if(id&&draft.list.indexOf(id)<0){draft.list.push(id);libNudgeCheck(id)}libRefresh();persistDraft();toast(t('library.yourList',{n:draft.list.length,size:m}));var xc=tk(id);if(xc&&xc.commit)commitSheet(id)};
  e.querySelector('[data-s=keep]').onclick=function(){closeSheet();libFlash=true;libRefresh();window.scrollTo({top:0,behavior:'smooth'});toast(t('library.keepTip'));setTimeout(function(){libFlash=false;libRefresh()},2600)};
 }
 function commitAsked(){try{return JSON.parse(localStorage.getItem('wm-commit-asked'))||{}}catch(e){return {}}}
@@ -675,7 +675,7 @@ function libToggle(id){
  if(adultLib()&&xt&&xt.advanced){draft.adv=draft.adv||[];var ja=draft.adv.indexOf(id);if(ja>=0)draft.adv.splice(ja,1);else if(draft.adv.length>=3){toast(t('library.advFull'));return}else draft.adv.push(id);draft.hand=true;libRefresh();persistDraft();return}
  draft.hand=true;var j=draft.list.indexOf(id),added=false;
  if(j>=0)draft.list.splice(j,1);
- else if((ownLib||editLib)&&draft.list.length>=(draft.n||21)){if(pinMode())fullSheet();return}
+ else if((ownLib||editLib)&&draft.list.length>=(draft.n||21)){if(pinMode())fullSheet(id);return}
  else{draft.list.push(id);added=true;libNudgeCheck(id)}
  if(libNudge&&libNudge.kind==='nf'&&xt&&isNf(xt)&&added)libNudge=null;
  libRefresh();persistDraft();
@@ -722,7 +722,7 @@ function sLibrary(){
  libFull=adultLib()&&location.hash==='#/library/full';
  var ad=adultLib(),back=libFull?'#/library':editLib?'#/card':ownLib?'#/make/size':'#/make/guided';
  var ttl=libFull?t('library.fullTitle'):t(kidsLib()?'kids.libTitle':ownLib?'make.title':'library.title');
- var h='<div class="lw'+(libFull?' lfull':'')+'">'+top(ttl,back)+(pinMode()?'<div class="stk" id="libPin">'+libPin()+'</div>':'')+(libFull?'':ownForm())+(ownLib&&!libFull&&!draft.list.length?'<a class="slink" href="#/make/guided">'+esc(t('own.guided'))+'</a>':'');
+ var h='<div class="lw'+(libFull?' lfull':'')+'">'+top(ttl,back)+(pinMode()?'<div class="stk" id="libPin">'+libPin()+'</div>':'')+(libFull?'':ownForm())+(ownLib&&!libFull?'<a class="slink" href="#/make/guided">'+esc(t('own.guided'))+'</a>':'');
  h+='<div class="search">'+icb('magnifying-glass')+'<input id="libq" type="search" value="'+esc(libQ)+'" placeholder="'+esc(t(kidsLib()?'kids.libSearch':'library.search'))+'" aria-label="'+esc(t(kidsLib()?'kids.libSearch':'library.search'))+'"></div>';
  if(ad&&!libFull)h+=libTabs();
  h+='<div class="themes'+(libFull?' tnav':'')+'" id="libth"'+(ad&&libTab==='adv'&&!libFull?' hidden':'')+'>'+themeChips()+'</div>';

@@ -908,12 +908,12 @@ body:not(.kidsmode):not(.teenmode) .tile.hasc .spn>span{margin-right:3cqw}
 .csh h3{margin:0 0 8px;font:600 21px/1.2 Newsreader,serif}.csh .cl{margin:0 0 12px;font:500 14px/1.4 Inter;color:#4a463f}.csh .in{width:100%;margin-bottom:8px}.csh .cerr{color:var(--red);font:600 12px Inter;margin:0 0 8px}.csh .cta{margin-top:6px}
 .csh .two{display:flex;gap:10px;align-items:center}.csh .two .cta.ghost{background:none;color:#6b665f;flex:none;width:auto;padding:0 14px}
 /* full library page */
-.lfull .tnav{position:sticky;top:0;z-index:29;background:#fff;padding:8px 16px;border-bottom:1px solid #eee5d6;flex-wrap:nowrap}
+.lfull .tnav{overflow-x:auto;position:sticky;top:0;z-index:29;background:#fff;padding:8px 16px;border-bottom:1px solid #eee5d6;flex-wrap:nowrap}
 .lfull .stk{top:44px}
 @media(min-width:760px){.app:has(.lfull){max-width:1040px}.lfull .cats2{columns:2;column-gap:28px}.lfull .cats2 .cat{break-inside:avoid-column}.lfull .cats2 .advcard,.lfull .cats2 .kidsline{column-span:all}.lfull .dock{width:min(520px,calc(100% - 24px))}.lfull .stk{top:0}.lfull .tnav{top:0}.lfull .tnav{position:static}}
 /* commit tasks on the card */
 .tile .cm{position:absolute;top:5%;left:6%;font-size:13cqw;color:#a89f8d;opacity:.8;z-index:2;display:flex}.tile .cm i{font-size:13cqw!important;margin:0}
-.tile .cm.rdy{opacity:1;color:var(--red);left:auto;right:6%}.tile .cm.rdy u{position:absolute;top:-1cqw;right:-1cqw;width:6cqw;height:6cqw;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
+.tile .cm.rdy{opacity:1;color:var(--red);left:auto;right:6%;font-size:17cqw}.tile .cm.rdy i{font-size:17cqw!important}.tile .cm.rdy u{position:absolute;top:-1cqw;right:-1cqw;width:6cqw;height:6cqw;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
 .cban{display:flex;gap:10px;align-items:flex-start;margin:10px 14px;padding:12px 14px;border-radius:14px;background:#fdf1ee;border:1.5px solid var(--red);font:600 14px/1.35 Inter}.cban>i{font-size:22px;color:var(--red);margin-top:1px}.cban .cta{margin-top:8px;width:auto;padding:9px 20px}
 /* title tap to rename */
 .rnt{display:inline-flex;align-items:center;gap:8px;text-align:left;font:inherit;color:inherit}.rnt i{font-size:.6em;color:#8a8478}
