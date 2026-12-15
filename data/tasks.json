@@ -31,7 +31,8 @@
     }
    ],
    "kind": "specific",
-   "seed": 9
+   "seed": 9,
+   "category": "world"
   },
   {
    "id": "2",
@@ -60,7 +61,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 5
+   "seed": 5,
+   "category": "reading"
   },
   {
    "id": "3",
@@ -108,7 +110,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 7
+   "seed": 7,
+   "category": "prizes"
   },
   {
    "id": "5",
@@ -138,7 +141,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 7
+   "seed": 7,
+   "category": "classics"
   },
   {
    "id": "6",
@@ -156,7 +160,8 @@
    "suggest": [],
    "blog": false,
    "kind": "custom",
-   "seed": 3
+   "seed": 3,
+   "category": "reading"
   },
   {
    "id": "7",
@@ -183,7 +188,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 3
+   "seed": 3,
+   "category": "world"
   },
   {
    "id": "8",
@@ -210,7 +216,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 9
+   "seed": 9,
+   "category": "history"
   },
   {
    "id": "10",
@@ -235,7 +242,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 6
+   "seed": 6,
+   "category": "reading"
   },
   {
    "id": "11",
@@ -263,7 +271,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 8
+   "seed": 8,
+   "category": "genres"
   },
   {
    "id": "13",
@@ -292,7 +301,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 7
+   "seed": 7,
+   "category": "genres"
   },
   {
    "id": "15",
@@ -312,7 +322,8 @@
    "suggest": [],
    "blog": false,
    "kind": "specific",
-   "seed": 8
+   "seed": 8,
+   "category": "people"
   },
   {
    "id": "16",
@@ -341,7 +352,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 8
+   "seed": 8,
+   "category": "history"
   },
   {
    "id": "17",
@@ -368,7 +380,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 7
+   "seed": 7,
+   "category": "science"
   },
   {
    "id": "18",
@@ -392,7 +405,8 @@
    ],
    "blog": true,
    "kind": "custom",
-   "seed": 6
+   "seed": 6,
+   "category": "reading"
   },
   {
    "id": "19",
@@ -417,7 +431,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 8
+   "seed": 8,
+   "category": "genres"
   },
   {
    "id": "22",
@@ -437,7 +452,8 @@
    "suggest": [],
    "blog": false,
    "kind": "specific",
-   "seed": 8
+   "seed": 8,
+   "category": "reading"
   },
   {
    "id": "23",
@@ -455,7 +471,8 @@
    "suggest": [],
    "blog": false,
    "kind": "specific",
-   "seed": 2
+   "seed": 2,
+   "category": "reading"
   },
   {
    "id": "24",
@@ -478,7 +495,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 6
+   "seed": 6,
+   "category": "reading"
   },
   {
    "id": "63",
@@ -501,7 +519,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 6
+   "seed": 6,
+   "category": "world"
   },
   {
    "id": "64",
@@ -526,7 +545,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 5
+   "seed": 5,
+   "category": "world"
   },
   {
    "id": "27",
@@ -544,7 +564,8 @@
    "suggest": [],
    "blog": false,
    "kind": "custom",
-   "seed": 4
+   "seed": 4,
+   "category": "reading"
   },
   {
    "id": "28",
@@ -562,7 +583,8 @@
    "suggest": [],
    "blog": false,
    "kind": "custom",
-   "seed": 4
+   "seed": 4,
+   "category": "world"
   },
   {
    "id": "31",
@@ -592,7 +614,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 6
+   "seed": 6,
+   "category": "genres"
   },
   {
    "id": "34",
@@ -620,7 +643,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 8
+   "seed": 8,
+   "category": "genres"
   },
   {
    "id": "37",
@@ -647,7 +671,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 4
+   "seed": 4,
+   "category": "world"
   },
   {
    "id": "39",
@@ -677,7 +702,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 5
+   "seed": 5,
+   "category": "classics"
   },
   {
    "id": "40",
@@ -705,7 +731,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 8
+   "seed": 8,
+   "category": "history"
   },
   {
    "id": "41",
@@ -732,7 +759,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 4
+   "seed": 4,
+   "category": "science"
   },
   {
    "id": "42",
@@ -755,7 +783,8 @@
    ],
    "blog": true,
    "kind": "custom",
-   "seed": 4
+   "seed": 4,
+   "category": "world"
   },
   {
    "id": "43",
@@ -775,7 +804,8 @@
    "suggest": [],
    "blog": false,
    "kind": "custom",
-   "seed": 8
+   "seed": 8,
+   "category": "reading"
   },
   {
    "id": "45",
@@ -797,7 +827,8 @@
    ],
    "blog": true,
    "kind": "custom",
-   "seed": 8
+   "seed": 8,
+   "category": "world"
   },
   {
    "id": "67",
@@ -817,7 +848,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 3
+   "seed": 3,
+   "category": "moods"
   },
   {
    "id": "68",
@@ -839,7 +871,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 3
+   "seed": 3,
+   "category": "moods"
   },
   {
    "id": "69",
@@ -859,7 +892,8 @@
    ],
    "blog": true,
    "kind": "custom",
-   "seed": 3
+   "seed": 3,
+   "category": "world"
   },
   {
    "id": "71",
@@ -887,7 +921,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 4
+   "seed": 4,
+   "category": "people"
   },
   {
    "id": "74",
@@ -914,7 +949,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 6
+   "seed": 6,
+   "category": "genres"
   },
   {
    "id": "75",
@@ -941,7 +977,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 5
+   "seed": 5,
+   "category": "genres"
   },
   {
    "id": "85",
@@ -968,7 +1005,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 6
+   "seed": 6,
+   "category": "moods"
   },
   {
    "id": "A3",
@@ -1133,7 +1171,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 6
+   "seed": 6,
+   "category": "classics"
   },
   {
    "id": "91",
@@ -1151,7 +1190,8 @@
    "suggest": [],
    "blog": false,
    "kind": "specific",
-   "seed": 3
+   "seed": 3,
+   "category": "science"
   },
   {
    "id": "92",
@@ -1176,7 +1216,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 3
+   "seed": 3,
+   "category": "history"
   },
   {
    "id": "93",
@@ -1203,7 +1244,8 @@
    ],
    "blog": true,
    "kind": "specific",
-   "seed": 4
+   "seed": 4,
+   "category": "people"
   },
   {
    "id": "A19",
@@ -1237,7 +1279,8 @@
    "suggest": [],
    "blog": false,
    "kind": "specific",
-   "seed": 5
+   "seed": 5,
+   "category": "world"
   },
   {
    "id": "95",
@@ -1255,7 +1298,1095 @@
    "suggest": [],
    "blog": false,
    "kind": "specific",
-   "seed": 5
+   "seed": 5,
+   "category": "world"
+  },
+  {
+   "id": "96",
+   "name": "A horror novel",
+   "short": "Horror",
+   "icon": "skull",
+   "note": "Any novel meant to unsettle you, from a quiet ghost story to full gore.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "horror novels",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "genres"
+  },
+  {
+   "id": "97",
+   "name": "A manga or manhwa",
+   "short": "Manga or manhwa",
+   "icon": "book-open",
+   "note": "Japanese manga or Korean manhwa, in print or on screen. A single volume counts.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "manga manhwa",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "genres"
+  },
+  {
+   "id": "98",
+   "name": "A nonfiction comic",
+   "short": "Nonfiction comic",
+   "icon": "chat-circle-text",
+   "note": "A true story, history or science told as a comic or graphic book.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "nonfiction graphic novels",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "genres",
+   "nonfiction": true
+  },
+  {
+   "id": "99",
+   "name": "A banned or challenged book",
+   "short": "Banned book",
+   "icon": "prohibit",
+   "note": "A book that has been removed from a school, library or country, or that people have tried to remove.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "banned and challenged books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "classics"
+  },
+  {
+   "id": "100",
+   "name": "A book from a prize shortlist or winners list",
+   "short": "Prize shortlist",
+   "icon": "medal",
+   "note": "Pick any shortlist or winners list you like, then read one book from it.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "prize shortlist books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "prizes"
+  },
+  {
+   "id": "101",
+   "name": "A book by a trans or nonbinary writer",
+   "short": "Trans or nonbinary writer",
+   "icon": "user-circle",
+   "note": "Fiction or nonfiction, as long as the writer is trans or nonbinary.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "trans nonbinary authors",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "people"
+  },
+  {
+   "id": "102",
+   "name": "A book about immigration or refugees",
+   "short": "Immigration",
+   "icon": "airplane-takeoff",
+   "note": "A story or true account of leaving one country for another.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "immigration refugee books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "history"
+  },
+  {
+   "id": "103",
+   "name": "A true crime book",
+   "short": "True crime",
+   "icon": "fingerprint",
+   "note": "A real case, told with care. Pick a case you want to understand.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "true crime books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "history",
+   "nonfiction": true
+  },
+  {
+   "id": "104",
+   "name": "A book about nature or the climate",
+   "short": "Nature and climate",
+   "icon": "leaf",
+   "note": "Nature writing, ecology or the climate crisis, fiction or nonfiction.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "nature climate books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "science"
+  },
+  {
+   "id": "105",
+   "name": "A book about technology, AI or social media",
+   "short": "Tech and AI",
+   "icon": "robot",
+   "note": "How machines, software or the internet are changing our lives.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "technology AI books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "science",
+   "nonfiction": true
+  },
+  {
+   "id": "106",
+   "name": "A book about grief or healing",
+   "short": "Grief or healing",
+   "icon": "heart",
+   "note": "A book about loss, or about slowly getting better.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "grief healing books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "moods"
+  },
+  {
+   "id": "107",
+   "name": "A book from a small independent press",
+   "short": "Small press",
+   "icon": "storefront",
+   "note": "A book from a press with a small list. Check the spine or the first page.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "small press books",
+   "suggest": [],
+   "blog": false,
+   "kind": "custom",
+   "seed": 2,
+   "category": "reading"
+  },
+  {
+   "id": "108",
+   "name": "The book that has waited longest on your shelf",
+   "short": "Longest on shelf",
+   "icon": "stack",
+   "note": "The one you keep walking past. This is the year.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "books waiting on the shelf",
+   "suggest": [],
+   "blog": false,
+   "kind": "custom",
+   "seed": 2,
+   "category": "reading"
+  },
+  {
+   "id": "109",
+   "name": "A novel that imagines the life of a real person",
+   "short": "Life of a real person",
+   "icon": "user-circle",
+   "note": "A novel built around someone who really lived, such as Hamnet.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "novels about real people",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "genres"
+  },
+  {
+   "id": "110",
+   "name": "A historical novel",
+   "short": "Historical novel",
+   "icon": "scroll",
+   "note": "A novel set in a past you did not live through.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "historical novels",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 6,
+   "category": "genres"
+  },
+  {
+   "id": "111",
+   "name": "A book that breaks the rules of its genre",
+   "short": "Breaks its genre",
+   "icon": "shuffle",
+   "note": "A crime novel with no solution, a memoir told as fiction, a fantasy set in an office.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "genre bending books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "genres"
+  },
+  {
+   "id": "112",
+   "name": "Read a nonfiction book",
+   "short": "Nonfiction",
+   "icon": "books",
+   "note": "Any nonfiction book at all. A good first pick if you read mostly fiction.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "nonfiction books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 6,
+   "category": "history",
+   "nonfiction": true
+  },
+  {
+   "id": "113",
+   "name": "A history of a time you know little about",
+   "short": "Unknown era",
+   "icon": "hourglass-medium",
+   "note": "Choose a period you never studied and read one book about it.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "history books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "history",
+   "nonfiction": true
+  },
+  {
+   "id": "114",
+   "name": "A book about activism or resistance",
+   "short": "Activism",
+   "icon": "megaphone",
+   "note": "People organising, protesting or holding out against power.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "activism resistance books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "history",
+   "nonfiction": true
+  },
+  {
+   "id": "115",
+   "name": "A history book by a writer of colour",
+   "short": "History by writer of colour",
+   "icon": "bank",
+   "note": "History told by a writer of colour, on any subject.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "history books by writers of colour",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 1,
+   "category": "history",
+   "nonfiction": true
+  },
+  {
+   "id": "116",
+   "name": "A travel memoir",
+   "short": "Travel memoir",
+   "icon": "airplane-tilt",
+   "note": "A writer on the road, whether on foot, by train or by boat.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "travel memoirs",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 1,
+   "category": "history",
+   "nonfiction": true
+  },
+  {
+   "id": "117",
+   "name": "A science book by a woman scientist",
+   "short": "Woman scientist",
+   "icon": "flask",
+   "note": "A book about science by a scientist who is a woman.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "science books by women",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 1,
+   "category": "science",
+   "nonfiction": true
+  },
+  {
+   "id": "118",
+   "name": "A book about money or economics",
+   "short": "Money",
+   "icon": "coins",
+   "note": "How money works, or how it fails to.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "money economics books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 1,
+   "category": "science",
+   "nonfiction": true
+  },
+  {
+   "id": "119",
+   "name": "A book about the body or health",
+   "short": "Body and health",
+   "icon": "heartbeat",
+   "note": "Medicine, the body or how to stay well.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "body health books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 1,
+   "category": "science",
+   "nonfiction": true
+  },
+  {
+   "id": "120",
+   "name": "A cookbook, or a book about food",
+   "short": "Food",
+   "icon": "chef-hat",
+   "note": "A cookbook to read and cook from, or a book about where food comes from.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "cookbooks food books",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "science",
+   "nonfiction": true
+  },
+  {
+   "id": "121",
+   "name": "An essay collection",
+   "short": "Essays",
+   "icon": "pencil-line",
+   "note": "A set of essays from one writer, to dip into.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "essay collections",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 1,
+   "category": "science",
+   "nonfiction": true
+  },
+  {
+   "id": "122",
+   "name": "A Goodreads Choice 2026 winner",
+   "short": "Goodreads Choice 2026",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "goodreads choice 2026 winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 5,
+   "category": "prizes"
+  },
+  {
+   "id": "123",
+   "name": "A Booker Prize winner",
+   "short": "Booker winner",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "booker prize winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 5,
+   "category": "prizes"
+  },
+  {
+   "id": "124",
+   "name": "A Pulitzer Prize winner",
+   "short": "Pulitzer winner",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "pulitzer prize winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 5,
+   "category": "prizes"
+  },
+  {
+   "id": "125",
+   "name": "An International Booker winner",
+   "short": "Intl Booker winner",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "an international booker winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "prizes"
+  },
+  {
+   "id": "126",
+   "name": "A Women's Prize winner",
+   "short": "Women's Prize winner",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "women's prize winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "prizes"
+  },
+  {
+   "id": "127",
+   "name": "A JCB Prize winner",
+   "short": "JCB winner",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "jcb prize winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "prizes"
+  },
+  {
+   "id": "128",
+   "name": "A Mirage Awards winner",
+   "short": "Mirage winner",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "mirage awards winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "prizes"
+  },
+  {
+   "id": "129",
+   "name": "A Pulitzer Prize winner in nonfiction",
+   "short": "Pulitzer nonfiction",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "pulitzer prize winner in nonfiction",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "prizes",
+   "nonfiction": true
+  },
+  {
+   "id": "130",
+   "name": "A Royal Society science book prize winner",
+   "short": "Royal Society winner",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "royal society science book prize winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "prizes",
+   "nonfiction": true
+  },
+  {
+   "id": "131",
+   "name": "A nonfiction prize winner",
+   "short": "Nonfiction prize winner",
+   "icon": "trophy",
+   "note": "A past winner. Choose any year you like.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "nonfiction prize winner",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "prizes",
+   "nonfiction": true
+  },
+  {
+   "id": "132",
+   "name": "Commit to reading the 2027 International Booker winner when it comes out",
+   "short": "2027 Intl Booker",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 intl booker",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "coming",
+   "commit": {
+    "month": "2027-05",
+    "approx": false,
+    "label": "2027 International Booker"
+   }
+  },
+  {
+   "id": "133",
+   "name": "Commit to reading the 2027 Pulitzer fiction winner when it comes out",
+   "short": "2027 Pulitzer",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 pulitzer",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "coming",
+   "commit": {
+    "month": "2027-05",
+    "approx": false,
+    "label": "2027 Pulitzer fiction"
+   }
+  },
+  {
+   "id": "134",
+   "name": "Commit to reading the 2027 Pulitzer nonfiction winner when it comes out",
+   "short": "2027 Pulitzer nonfiction",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 pulitzer nonfiction",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "coming",
+   "commit": {
+    "month": "2027-05",
+    "approx": false,
+    "label": "2027 Pulitzer nonfiction"
+   },
+   "nonfiction": true
+  },
+  {
+   "id": "135",
+   "name": "Commit to reading the 2027 Women's Prize winner when it comes out",
+   "short": "2027 Women's Prize",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 women's prize",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "coming",
+   "commit": {
+    "month": "2027-06",
+    "approx": false,
+    "label": "2027 Women's Prize"
+   }
+  },
+  {
+   "id": "136",
+   "name": "Commit to reading the 2027 Women's Prize for Non-Fiction winner when it comes out",
+   "short": "2027 Women's Nonfiction",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 women's nonfiction",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "coming",
+   "commit": {
+    "month": "2027-06",
+    "approx": false,
+    "label": "2027 Women's Prize for Non-Fiction"
+   },
+   "nonfiction": true
+  },
+  {
+   "id": "137",
+   "name": "Commit to reading the 2027 Hugo novel winner when it comes out",
+   "short": "2027 Hugo",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 hugo",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "coming",
+   "commit": {
+    "month": "2027-08",
+    "approx": true,
+    "label": "2027 Hugo novel"
+   }
+  },
+  {
+   "id": "138",
+   "name": "Commit to reading a book by the 2027 Nobel Literature winner when it is announced",
+   "short": "2027 Nobel",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 nobel",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 4,
+   "category": "coming",
+   "commit": {
+    "month": "2027-10",
+    "approx": true,
+    "label": "2027 Nobel Literature"
+   }
+  },
+  {
+   "id": "139",
+   "name": "Commit to reading the 2027 Booker winner when it comes out",
+   "short": "2027 Booker",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 booker",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 5,
+   "category": "coming",
+   "commit": {
+    "month": "2027-11",
+    "approx": false,
+    "label": "2027 Booker"
+   }
+  },
+  {
+   "id": "140",
+   "name": "Commit to reading the 2027 National Book Award fiction winner when it comes out",
+   "short": "2027 Natl Book Award",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 natl book award",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "coming",
+   "commit": {
+    "month": "2027-11",
+    "approx": false,
+    "label": "2027 National Book Award"
+   }
+  },
+  {
+   "id": "141",
+   "name": "Commit to reading the 2027 JCB Prize winner when it comes out",
+   "short": "2027 JCB",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "2027 jcb",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "coming",
+   "commit": {
+    "month": "2027-11",
+    "approx": true,
+    "label": "2027 JCB Prize"
+   }
+  },
+  {
+   "id": "142",
+   "name": "Commit to reading the Goodreads Choice 2027 winner when it comes out",
+   "short": "Goodreads Choice 2027",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "goodreads choice 2027",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 5,
+   "category": "coming",
+   "commit": {
+    "month": "2027-12",
+    "approx": false,
+    "label": "Goodreads Choice 2027"
+   }
+  },
+  {
+   "id": "143",
+   "name": "Commit to reading the Goodreads Choice 2027 nonfiction winner when it comes out",
+   "short": "Goodreads 2027 nonfiction",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "goodreads 2027 nonfiction",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "coming",
+   "commit": {
+    "month": "2027-12",
+    "approx": false,
+    "label": "Goodreads Choice 2027 nonfiction"
+   },
+   "nonfiction": true
+  },
+  {
+   "id": "144",
+   "name": "Commit to reading a Mirage Awards 2027 winner when it comes out",
+   "short": "Mirage Awards 2027",
+   "icon": "hourglass",
+   "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "mirage awards 2027",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 3,
+   "category": "coming",
+   "commit": {
+    "month": "2027-12",
+    "approx": false,
+    "label": "Mirage Awards 2027"
+   }
+  },
+  {
+   "id": "145",
+   "name": "Commit to reading a favourite author's new book the month it comes out",
+   "short": "New from a favourite",
+   "icon": "hourglass",
+   "note": "A commit task. You pick the month and the book when it is time.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "new from a favourite",
+   "suggest": [],
+   "blog": false,
+   "kind": "custom",
+   "seed": 5,
+   "category": "coming",
+   "commit": {
+    "month": null,
+    "approx": false,
+    "label": "New from a favourite"
+   }
+  },
+  {
+   "id": "146",
+   "name": "Commit to reading a book before its 2027 film or series comes out",
+   "short": "Before the screen",
+   "icon": "hourglass",
+   "note": "A commit task. You pick the month and the book when it is time.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "before the screen",
+   "suggest": [],
+   "blog": false,
+   "kind": "custom",
+   "seed": 5,
+   "category": "coming",
+   "commit": {
+    "month": null,
+    "approx": false,
+    "label": "Before the screen"
+   }
+  },
+  {
+   "id": "147",
+   "name": "Commit to reading a Highfliers pick the month it appears",
+   "short": "Highfliers pick",
+   "icon": "hourglass",
+   "note": "A commit task. You pick the month and the book when it is time.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "highfliers pick",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific",
+   "seed": 2,
+   "category": "coming",
+   "commit": {
+    "month": null,
+    "approx": false,
+    "label": "Highfliers pick"
+   }
   }
  ]
 }
