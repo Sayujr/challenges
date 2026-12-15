@@ -142,7 +142,7 @@
   "startOwn": "Start with these tasks",
   "ownCount": "{done} of {total} chosen",
   "needSize": "Choose {n} tasks",
-  "tabAdult": "Adult tasks",
+  "tabAdult": "Tasks",
   "tabAdv": "Advanced add-ons",
   "advTitle": "Advanced add-ons",
   "advLine": "Harder reads for readers who want a stretch. They go in their own block, beside your main list.",
@@ -152,7 +152,42 @@
   "ownCountAdv": "{done} of {total} chosen + {m} advanced",
   "advFull": "You can add up to 3 advanced tasks.",
   "kidsLine": "Reading with a child?",
-  "kidsLink": "Make a Kids Book Bingo card"
+  "kidsLink": "Make a Kids Book Bingo card",
+  "cats": {
+   "world": "Around the world",
+   "classics": "Classics",
+   "prizes": "Prizes and awards",
+   "coming": "Coming in 2027",
+   "genres": "Genres and forms",
+   "science": "Science and ideas",
+   "history": "History and lives",
+   "people": "People and voices",
+   "moods": "Moods and moments",
+   "reading": "Reading life"
+  },
+  "tasksN": "{n} tasks",
+  "showAll": "Show all {n}",
+  "showFewer": "Show fewer",
+  "openFull": "Open full library",
+  "fullTitle": "Full library",
+  "fullBack": "Back to the library",
+  "yourList": "Your list: {n} of {size}",
+  "toGo": "{n} to go",
+  "advMore": "+ {m} advanced",
+  "full": "List is full",
+  "takeOut": "Take out {name}",
+  "fullAt": "Your list is full at {n}. Make it {m}?",
+  "makeIt": "Make it {m}",
+  "keepIt": "Keep {n}",
+  "keepTip": "Tap the x on a task at the top to take it out.",
+  "fullMax": "Your list is full at {n}. Take a task out to add another.",
+  "gotIt": "Got it",
+  "nudgeCat": "You have two from {cat}. Try {other}?",
+  "nudgeGo": "Go there",
+  "nudgeNf": "Add a nonfiction task?",
+  "dismiss": "Dismiss",
+  "commitPick": "You pick the month",
+  "searchNone": "No task matches that search."
  },
  "card": {
   "compact": "Compact",
@@ -676,7 +711,12 @@
   "cancel": "Cancel",
   "mine": "My own tasks",
   "added": "Your task is added.",
-  "15": "15 tasks"
+  "15": "15 tasks",
+  "line6": "A gentle start",
+  "line9": "A little more each season",
+  "line12": "One a month",
+  "line15": "A fuller year",
+  "line21": "For keen readers"
  },
  "teen": {
   "switchTitle": "Switch to the Teen and YA challenge?",
@@ -889,5 +929,20 @@
   "started": "Your challenge has started.",
   "taskAdded": "{task} is now in your challenge.",
   "allFixed": "All books have an ISBN now."
+ },
+ "commit": {
+  "askTitle": "Get an email when the winner is announced?",
+  "askLine": "{task}. We can tell you in {month}.",
+  "askLinePick": "{task}. We can tell you when it is ready.",
+  "email": "Your email",
+  "notify": "Notify me",
+  "later": "Not now",
+  "saved": "Done. We will email you.",
+  "badEmail": "Check the email address.",
+  "ready": "Your commit task is ready: the {label} winner is {title}.",
+  "readyPick": "Your commit task is ready: {label} is {title}.",
+  "add": "Add it",
+  "waiting": "Waiting for the winner",
+  "bell": "Winner announced"
  }
 }

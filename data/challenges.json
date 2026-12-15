@@ -595,6 +595,21 @@
     "note": "",
     "advanced": false,
     "band": "9-12"
+   },
+   {
+    "id": "k-picture",
+    "name": "Commit to reading Riku's first picture book when it comes out",
+    "short": "Riku's picture book",
+    "icon": "hourglass",
+    "color": "#e76f51",
+    "note": "",
+    "advanced": false,
+    "band": "all",
+    "commit": {
+     "month": null,
+     "approx": false,
+     "label": "Riku's first picture book"
+    }
    }
   ],
   "legacy": [
