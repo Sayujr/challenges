@@ -314,6 +314,7 @@
   "firstLine": "{book} for {task}",
   "firstFull": "First up: {book} for {task}",
   "joinMe": "Join me",
+  "joinUsChip": "Join us",
   "readAlong": "Read along with me this year.",
   "joinUs": "I joined {owner}'s challenge. Join us.",
   "readTheirs": "Read {owner}'s list with me this year.",

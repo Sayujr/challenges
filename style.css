@@ -930,3 +930,22 @@ body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes button{padding:6px 11
 .sznl{font-size:15px}
 .tile .fup{position:absolute;top:5%;left:6%;z-index:2;background:var(--red);color:#fff;border-radius:99px;padding:1.5cqw 4cqw;font:800 9cqw/1.1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .tk.fup2{background:var(--red);color:#fff}
+/* one-screen share */
+.shsw{display:flex;gap:4px;margin:6px 16px 12px;padding:4px;background:#efe8db;border-radius:99px}.shsw button{flex:1;padding:10px;border-radius:99px;font:700 15px Inter;color:var(--ink)}.shsw button.on{background:#fff;box-shadow:0 1px 4px #0002}
+.shhint{margin:2px 16px 10px;text-align:center;font:600 14px Inter;color:var(--red)}
+.shw{position:relative;container-type:inline-size;margin:4px auto 14px;width:min(290px,calc((100svh - 400px)*.5625),calc(100% - 64px));min-width:190px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px -14px #0007;background:#fbf8f2;touch-action:pan-y}
+.shw canvas{display:block;width:100%;height:100%}.sho{position:absolute;inset:0}
+.shph{position:absolute;display:flex;align-items:center;justify-content:center;gap:1.6cqw;border:.9cqw dashed var(--red);border-radius:3cqw;background:rgba(179,38,30,.13);color:var(--red);font:800 3.6cqw/1.1 Inter,sans-serif;text-align:center;padding:0 1cqw}.shph i{font-size:4.6cqw}
+.shph.on{border:0;background:none}.shph.on:focus-visible{outline:2px solid var(--red)}
+.shst{position:absolute;transform:translate(-50%,-50%);width:15cqw;height:15cqw;display:flex;align-items:center;justify-content:center;font-size:15cqw;color:var(--stk,#b3261e);touch-action:none;cursor:grab}.shst i{font-size:15cqw}
+.shchips{display:flex;gap:8px;margin:0 16px 14px}.shchip{flex:1;min-width:0;position:relative;text-align:left;border:1.5px solid #e3d9c4;border-radius:16px;padding:8px 26px 8px 11px;background:#fff}.shchip small{display:block;font:700 10px Inter;letter-spacing:.07em;text-transform:uppercase;color:#7a7468}.shchip b{display:block;font:700 15px/1.25 Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shchip>i{position:absolute;right:9px;top:50%;margin-top:-7px;font-size:14px;color:#6b665f}
+.shgo{display:flex;align-items:center;justify-content:center;gap:9px;font-size:18px;padding:17px}.shgo i{font-size:22px}
+.shmore{margin:2px 18px 10px;text-align:center}.shmb{font:700 13px Inter;color:#6b665f;padding:8px 12px;display:inline-flex;align-items:center;gap:5px}
+.shml{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}.shml>*{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e3d9c4;border-radius:99px;padding:9px 13px;background:#fff;font:600 13px Inter;color:var(--ink)}.shml[hidden]{display:none}
+.shsheet h3{margin:12px 0 10px}.shsheet h3:first-child{margin-top:2px}.shopts{display:flex;gap:8px}.shopt{flex:1;border:1.5px solid #e3d9c4;border-radius:16px;padding:15px 6px;font:700 15px Inter;background:#fff}.shopt.on,.shjo.on,.shsw2.on i,.shphoto.on{border-color:var(--red)}.shopt.on,.shjo.on,.shphoto.on{background:#fbefed;box-shadow:inset 0 0 0 1.5px var(--red)}
+.shjo{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid #e3d9c4;border-radius:16px;padding:13px;margin-bottom:10px;background:#fff}.shjo>i,.shphoto>i{font-size:28px;color:var(--red)}.shjo b,.shphoto b{display:block;font:700 15px/1.3 Inter}.shjo small,.shphoto small{display:block;font:500 13px/1.35 Inter;color:#5d584f;margin-top:2px}
+.shswl{display:flex;gap:8px;justify-content:space-between;margin-bottom:12px}.shsw2{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 12px Inter}.shsw2 i{display:block;width:100%;max-width:62px;aspect-ratio:9/14;border-radius:9px;border:2px solid;position:relative}.shsw2.on i{box-shadow:0 0 0 3px #b3261e44}.shsw2 u{position:absolute;left:14%;right:50%;top:14%;height:8%;border-radius:2px}
+.shphoto{display:flex;gap:12px;align-items:center;border:1.5px solid #e3d9c4;border-radius:16px;padding:13px;margin-bottom:12px;cursor:pointer;background:#fff}
+.shsth{margin:12px 0 8px;font:800 12.5px Inter}.shstl{display:flex;gap:8px}.shstl button{flex:1;aspect-ratio:1;max-width:64px;border-radius:14px;background:#f1e8d6;font-size:27px;color:var(--red);display:flex;align-items:center;justify-content:center}.shnote{margin:6px 0 4px;font:500 13px/1.4 Inter;color:#5d584f}
+.shback{display:inline-flex;align-items:center;gap:5px;font:700 13px Inter;color:#6b665f;margin-bottom:4px;padding:4px 0}
+.shsheet{max-height:86svh;overflow:auto}.shsheet .cta{margin:12px 0 0;width:100%}
