@@ -1450,7 +1450,7 @@ function joinFlow(p){
 
 /* ----- library data ----- */
 var LTH=['literary','scifi','history','science','crime','memoir','india'];
-function libTitle(c){return c.builtin?COPY.names[c.id]:t('lib.ownerChallenge',{owner:c.owner})}
+function libTitle(c){return c.builtin?COPY.names[c.id]:c.name?c.name:t('lib.ownerChallenge',{owner:c.owner})}
 function cMain(c){return c.tasks.slice(0,c.size)}
 function cAdv(c){return c.tasks.slice(c.size)}
 function builtins(){
@@ -1577,6 +1577,7 @@ function sLibAdd(){
  if(!fb())return h+'<p class="lmsg">'+esc(t('lib.offline'))+'</p>';
  var q=myPub(),fv=libForm.vals||{};
  h+='<div class="lform"><label class="lab" for="lfn">'+esc(t('lib.addName'))+'</label><input class="in" id="lfn" maxlength="24" autocomplete="given-name" value="'+esc(fv.nm!=null?fv.nm:q?q.owner:(st.owner||''))+'">';
+ h+='<label class="lab" for="lfm">'+esc(t('lib.addTitleName'))+'</label><input class="in" id="lfm" maxlength="60" placeholder="'+esc(t('lib.addTitleNamePh'))+'" value="'+esc(fv.name!=null?fv.name:q?q.name||'':'')+'">';
  h+='<label class="lab" for="lfc">'+esc(t('lib.addCity'))+'</label><input class="in" id="lfc" maxlength="30" value="'+esc(fv.city!=null?fv.city:q?q.city:'')+'">';
  h+='<label class="lab" for="lfd">'+esc(t('lib.addDesc'))+'</label><input class="in" id="lfd" maxlength="100" placeholder="'+esc(t('lib.addDescPh'))+'" value="'+esc(fv.desc!=null?fv.desc:q?q.desc:'')+'">';
  if(libForm.msg)h+='<p class="ntmsg" role="status">'+esc(libForm.msg)+'</p>';
@@ -1587,14 +1588,14 @@ function sLibAdd(){
 function valOf(id){var e=document.getElementById(id);return e?e.value.trim().replace(/\s+/g,' '):''}
 function libPublishNow(){
  if(!st||!fb()||libForm.busy)return;
- var nm=valOf('lfn').slice(0,24),city=valOf('lfc').slice(0,30),desc=valOf('lfd').slice(0,100);
- if(!nm||!desc){libForm.msg=t('lib.needFields');libForm.vals={nm:nm,city:city,desc:desc};render();return}
+ var nm=valOf('lfn').slice(0,24),city=valOf('lfc').slice(0,30),desc=valOf('lfd').slice(0,100),cname=valOf('lfm').slice(0,60);
+ if(!nm||!desc){libForm.msg=t('lib.needFields');libForm.vals={nm:nm,city:city,desc:desc,name:cname};render();return}
  var main=st.main.filter(tk),ids=main.concat((st.adv||[]).filter(tk)),own={};
  ids.forEach(function(id){var o=st.own&&st.own[id];if(o&&isApproved(o.name))own[id]={name:o.name,icon:o.icon||'pencil-simple'}});
  var n=loadNtf(),fl=mailFlags(n),was=myPub();
- libForm.busy=true;libForm.msg='';libForm.vals={nm:nm,city:city,desc:desc};render();
- wmFB.libPublish({owner:nm,city:city,desc:desc,kind:String(st.kind||'custom').slice(0,12),size:main.length,tasks:ids,own:own,mj:fl.mj,mc:fl.mc},was?was.id:'').then(function(id){
-  pub={id:id,cid:st.cid,owner:nm,city:city,desc:desc};wj('wm-lib-pub',pub);
+ libForm.busy=true;libForm.msg='';libForm.vals={nm:nm,city:city,desc:desc,name:cname};render();
+ wmFB.libPublish({owner:nm,name:cname,city:city,desc:desc,kind:String(st.kind||'custom').slice(0,12),size:main.length,tasks:ids,own:own,mj:fl.mj,mc:fl.mc},was?was.id:'').then(function(id){
+  pub={id:id,cid:st.cid,owner:nm,name:cname,city:city,desc:desc};wj('wm-lib-pub',pub);
   if(!st.owner){st.owner=nm;save()}
   mineCounts=null;LIB.list=null;delete LIB.byId[id];libForm={busy:false,msg:''};
   toast(t(was?'lib.updated':'lib.added'));render();
@@ -1610,7 +1611,7 @@ function mailCells(c){return c.tasks.map(function(id){var x=cTask(c,id);return {
 function libMail(c,kind){
  if(!window.WMEmails||!c||!c.uid||!(kind==='join'?c.mj:c.mc))return Promise.resolve();
  regCOwn(c);
- var o={owner:c.owner,name:t('lib.ownerChallenge',{owner:c.owner}),joined:c.joined,completed:c.completed,total:c.size,cells:mailCells(c),href:location.origin+location.pathname+'#/library-challenges/'+c.id};
+ var o={owner:c.owner,name:libTitle(c),joined:c.joined,completed:c.completed,total:c.size,cells:mailCells(c),href:location.origin+location.pathname+'#/library-challenges/'+c.id};
  return WMEmails.latestPost().then(function(post){o.post=post;var m=kind==='join'?WMEmails.joinEmail(o):WMEmails.completeEmail(o);return wmFB.mailQueue(c.id,kind,c.uid,{subject:m.subject,html:m.html,text:m.text})});
 }
 function libCountJoin(id){

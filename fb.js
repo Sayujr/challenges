@@ -2,7 +2,7 @@
    the app works without it, and wmFB.ready resolves to false when Firebase cannot start. */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,signInAnonymously,onAuthStateChanged,isSignInWithEmailLink,sendSignInLinkToEmail,signInWithEmailLink,linkWithCredential,EmailAuthProvider,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp,getDocs,query,orderBy,limit,where,getCountFromServer,deleteDoc,updateDoc,increment,writeBatch} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp,getDocs,query,orderBy,limit,where,getCountFromServer,deleteDoc,updateDoc,increment,writeBatch,deleteField} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import {getAnalytics,logEvent,isSupported} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js';
 
 var cfg=window.FIREBASE_CONFIG;
@@ -134,7 +134,7 @@ api.startOnce=async function(){
 
 /* challenge library. Library documents live in 'challenges' with ids that start with c-, next to the private saved-state documents. */
 function libId(){var a=new Uint8Array(10);crypto.getRandomValues(a);var s='c-';for(var i=0;i<10;i++)s+='abcdefghjkmnpqrstuvwxyz23456789'[a[i]%31];return s}
-function libOut(id,x){return {id:id,owner:x.owner||'',city:x.city||'',desc:x.desc||'',kind:x.kind||'custom',size:x.size||0,tasks:x.tasks||[],own:x.own||{},joined:x.joined||0,completed:x.completed||0,mj:!!x.mj,mc:!!x.mc,uid:x.uid||'',createdAt:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0,mine:!!(auth.currentUser&&auth.currentUser.uid===x.uid)}}
+function libOut(id,x){return {id:id,owner:x.owner||'',name:x.name||'',city:x.city||'',desc:x.desc||'',kind:x.kind||'custom',size:x.size||0,tasks:x.tasks||[],own:x.own||{},joined:x.joined||0,completed:x.completed||0,mj:!!x.mj,mc:!!x.mc,uid:x.uid||'',createdAt:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0,mine:!!(auth.currentUser&&auth.currentUser.uid===x.uid)}}
 api.libList=async function(){
   await api.anon();
   var s=await getDocs(query(collection(db,'challenges'),where('listed','==',true),limit(120)));
@@ -148,10 +148,12 @@ api.libGet=async function(id){
 api.libPublish=async function(e,id){
   var u=await api.anon();
   var base={uid:u.uid,owner:e.owner,city:e.city||'',desc:e.desc||'',kind:e.kind,size:e.size,tasks:e.tasks,own:e.own||{},listed:true,mj:!!e.mj,mc:!!e.mc};
+  var nm=typeof e.name==='string'?e.name.trim().slice(0,60):'';
   if(id){
-    try{await updateDoc(doc(db,'challenges',id),Object.assign({},base,{updatedAt:serverTimestamp()}));return id}catch(err){if(!err||err.code!=='not-found')throw err}
+    try{await updateDoc(doc(db,'challenges',id),Object.assign({},base,{name:nm||deleteField(),updatedAt:serverTimestamp()}));return id}catch(err){if(!err||err.code!=='not-found')throw err}
   }
   id=libId();
+  if(nm)base.name=nm;
   await setDoc(doc(db,'challenges',id),Object.assign({},base,{joined:0,completed:0,createdAt:serverTimestamp(),updatedAt:serverTimestamp()}));
   return id;
 };

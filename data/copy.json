@@ -713,6 +713,8 @@
   "add": "Add to the challenge library",
   "addTitle": "Add my challenge",
   "addName": "Your first name",
+  "addTitleName": "Name of your challenge (optional)",
+  "addTitleNamePh": "Read around the world",
   "addCity": "City (optional)",
   "addDesc": "One line about your challenge",
   "addDescPh": "Twelve books from other languages and other countries.",
