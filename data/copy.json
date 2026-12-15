@@ -360,7 +360,20 @@
    "books": "Books",
    "bookmark-simple": "Bookmark",
    "star": "Star",
-   "pencil-simple": "Pencil"
+   "pencil-simple": "Pencil",
+   "rocket-launch": "Rocket",
+   "cat": "Cat",
+   "dog": "Dog",
+   "butterfly": "Butterfly",
+   "planet": "Planet",
+   "rabbit": "Rabbit",
+   "lightning": "Lightning",
+   "fire": "Fire",
+   "skull": "Skull",
+   "ghost": "Ghost",
+   "smiley-sticker": "Smiley",
+   "hand-peace": "Peace sign",
+   "paw-print": "Paw"
   },
   "sheetFormat": "Format",
   "sheetSize": "Size",
@@ -397,7 +410,80 @@
   "firstSuggest": "Good picks for this task",
   "message": "I am taking on the #ReadWider2027 challenge. Here is my list if you would like to read along.",
   "photoFail": "That photo could not be opened.",
-  "stickerLimit": "That is plenty of stickers."
+  "stickerLimit": "That is plenty of stickers.",
+  "print": "Print the card",
+  "kids": {
+   "aboutName": "About {name}",
+   "aboutMe": "About me",
+   "family": "Our family",
+   "privacy": "No photos of children are used",
+   "tapName": "Tap to add a name",
+   "hintName": "Tap the box to add a first name, or skip it.",
+   "nameTitle": "Their name",
+   "namePh": "First name",
+   "themes": {
+    "sunny": "Sunny",
+    "ocean": "Ocean",
+    "berry": "Berry",
+    "forest": "Forest"
+   },
+   "formats": {
+    "compact": "Compact card",
+    "full": "Full card",
+    "list": "Printable list"
+   },
+   "frame": "Frame",
+   "frames": {
+    "dots": "Dots",
+    "stars": "Stars",
+    "animals": "Animals",
+    "rockets": "Rockets"
+   },
+   "header": "Kids Book Bingo 2027",
+   "tagline": "is reading wider in 2027",
+   "count": "{done} of {total} books read",
+   "famTitle1": "Our family",
+   "famTitle2": "Book Bingo",
+   "year": "2027",
+   "famCount": "Our family has read {done} of {total}",
+   "join1": "Make your own",
+   "join2": "Kids Book Bingo",
+   "joinSub": "Free to print or play at home",
+   "message": "We are reading wider with Kids Book Bingo 2027. Make your own and play along."
+  },
+  "teen": {
+   "hintName": "Tap the box to add your name. A first name or a nickname is plenty.",
+   "nameTitle": "Your name",
+   "namePh": "First name or nickname",
+   "looks": {
+    "zine": "Zine",
+    "dark": "Dark list"
+   },
+   "palette": "Palette",
+   "palettes": {
+    "zine": "Zine",
+    "night": "Night",
+    "pink": "Pink",
+    "blue": "Blue"
+   },
+   "stripDone": "{n} / {total} done",
+   "stripTasks": "{total} tasks",
+   "isReading": "is reading wider",
+   "amReading": "am reading wider",
+   "in2027": "in 2027",
+   "dIsReading": "is reading",
+   "dAmReading": "am reading",
+   "dWider": "wider in 2027",
+   "statDone": "tasks done",
+   "statSoFar": "so far",
+   "statTasks": "tasks",
+   "statToRead": "to read",
+   "reading": "Reading",
+   "readingNow": "Reading now",
+   "stillChoosing": "Still choosing",
+   "joinedLine": "I joined {owner}'s challenge.",
+   "joinUsWord": "Join us."
+  }
  },
  "share": {
   "title": "Share my progress",

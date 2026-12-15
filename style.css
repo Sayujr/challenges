@@ -950,3 +950,43 @@ body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes button{padding:6px 11
 .shback{display:inline-flex;align-items:center;gap:5px;font:700 13px Inter;color:#6b665f;margin-bottom:4px;padding:4px 0}
 .shsheet{max-height:86svh;overflow:auto}.shsheet .cta{margin:12px 0 0;width:100%}
 .shrow{display:flex;gap:10px;align-items:center;margin:2px 18px 12px}.shgr{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:99px;background:#efe8db;font:700 15px Inter;color:var(--ink)}.shgr i{font-size:20px}.shrow .shmb{flex:none;background:none;border:1.5px solid #e3d9c4;border-radius:99px;padding:12px 18px}
+
+/* kids and teen share screens */
+.shwho{margin:0 16px 10px;display:flex}.shwho .tgl{flex:1}.shwho .tgl button{flex:1}
+.shpriv{display:flex;align-items:center;justify-content:center;gap:6px;margin:-6px 20px 12px;font:700 12.5px/1.25 Inter,sans-serif;color:#4d6a52;text-align:center}.shpriv i{font-size:18px;color:#2f9e5b;flex:none}
+.shpriv2{display:flex;gap:10px;align-items:center;border:2.5px dashed #8a93ad;border-radius:18px;padding:11px 13px;margin:12px 0;font:700 13.5px/1.35 Nunito,Inter,sans-serif;color:var(--kn);background:#f2fbef}.shpriv2 i{font-size:26px;color:#2f9e5b;flex:none}
+.shstl2{display:flex;gap:8px;flex-wrap:wrap}.shstl2 button{width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;border:2.5px solid #111;box-shadow:0 3px 0 #111}.shstl2 button.on{background:#ffe27a}
+body.kidsmode .shw{border:3px solid var(--kn);box-shadow:0 5px 0 var(--kn);border-radius:22px;background:#fff6d8}
+body.kidsmode .shchip{border:2.5px solid var(--kn);border-radius:18px;box-shadow:0 3px 0 var(--kn);background:#fff}
+body.kidsmode .shchip small{font:700 11px Fredoka,Inter,sans-serif;color:#6a5acd;letter-spacing:.06em}
+body.kidsmode .shchip b{font:700 16px Fredoka,Inter,sans-serif;color:var(--kn)}
+body.kidsmode .shchip>i{color:var(--kn)}
+body.kidsmode .shgo{font-size:19px}
+body.kidsmode .shmb{font:700 15px Fredoka,Inter,sans-serif;color:var(--kn);background:#fff;border:2.5px solid var(--kn);box-shadow:0 3px 0 var(--kn);border-radius:99px;padding:9px 26px}
+body.kidsmode .shpriv{color:var(--kn2)}
+body.kidsmode .shhint{font-family:Fredoka,Inter,sans-serif;color:#c2255c}
+body.kidsmode .sheet h3{margin:12px 0 10px}body.kidsmode .sheet h3:first-child{margin-top:2px}
+body.kidsmode .shopt{border:2.5px solid var(--kn);border-radius:18px;box-shadow:0 3px 0 var(--kn);font:700 15px Fredoka,Inter,sans-serif;color:var(--kn);background:#fff}
+body.kidsmode .shopt.on{background:#ffe27a}
+body.kidsmode .shsw2{font:700 12.5px Fredoka,Inter,sans-serif;color:var(--kn)}body.kidsmode .shsw2 i{border:2.5px solid var(--kn);border-radius:12px}body.kidsmode .shsw2.on i{box-shadow:0 0 0 4px #ff8fb0}
+body.kidsmode .shsth{font:700 14px Fredoka,Inter,sans-serif;color:#6a5acd;margin:12px 0 8px;letter-spacing:.04em}
+body.kidsmode .shstl2 button{border-color:var(--kn);box-shadow:0 3px 0 var(--kn)}
+body.kidsmode .shjo{border:2.5px solid var(--kn);border-radius:18px;box-shadow:0 3px 0 var(--kn);font-family:Fredoka,Inter,sans-serif;color:var(--kn)}
+body.teenmode .shw{border:3px solid var(--zk);box-shadow:6px 6px 0 var(--zk);border-radius:0;margin-bottom:20px;background:#f1ecdd}
+body.teenmode .shchip{border:2.5px solid var(--zk);border-radius:0;box-shadow:3px 3px 0 var(--zk);background:#fff;padding:7px 20px 7px 8px}
+body.teenmode .shchip small{font:700 9px "Space Mono",monospace;color:var(--zk);letter-spacing:.04em}
+body.teenmode .shchip b{font:700 13px "Space Grotesk",sans-serif;color:var(--zk)}
+body.teenmode .shchip>i{color:var(--zk);right:6px;font-size:12px}
+body.teenmode .shchips{gap:8px}
+body.teenmode .shgo{font-size:16px}
+body.teenmode .shrow{margin-top:4px}
+body.teenmode .shgr{background:#fff;border:2.5px solid var(--zk);box-shadow:3px 3px 0 var(--zk);border-radius:0;font:700 14px "Space Grotesk",sans-serif;color:var(--zk)}body.teenmode .shgr i{color:var(--zk)}
+body.teenmode .shrow .shmb{border:2.5px solid var(--zk);box-shadow:3px 3px 0 var(--zk);border-radius:0;background:#fff;color:var(--zk);font:700 14px "Space Grotesk",sans-serif;padding:11px 18px}
+body.teenmode .shhint{font:700 11.5px/1.3 "Space Mono",monospace;color:var(--zk)}
+body.teenmode .sheet h3{font:400 20px "Archivo Black",sans-serif;text-transform:uppercase;margin:12px 0 10px}body.teenmode .sheet h3:first-child{margin-top:2px}
+body.teenmode .shopt{border:2.5px solid var(--zk);border-radius:0;box-shadow:3px 3px 0 var(--zk);font:700 14px "Space Grotesk",sans-serif;color:var(--zk);background:#fff}body.teenmode .shopt.on{background:var(--zy)}
+body.teenmode .shjo{border:2.5px solid var(--zk);border-radius:0;box-shadow:3px 3px 0 var(--zk);background:#fff;font-family:"Space Grotesk",sans-serif;color:var(--zk)}body.teenmode .shjo>i{color:var(--zk)}body.teenmode .shjo b{font-family:"Space Grotesk",sans-serif}
+body.teenmode .shsw2{font:700 11.5px "Space Mono",monospace;color:var(--zk)}body.teenmode .shsw2 i{border:2.5px solid var(--zk);border-radius:0;box-shadow:3px 3px 0 var(--zk)}body.teenmode .shsw2.on i{box-shadow:0 0 0 3px var(--zp),3px 3px 0 3px var(--zk)}
+body.teenmode .shphoto{border:2.5px solid var(--zk);border-radius:0;box-shadow:3px 3px 0 var(--zk);background:#fff;font-family:"Space Grotesk",sans-serif}body.teenmode .shphoto>i{color:var(--zk)}body.teenmode .shphoto small,body.teenmode .shphoto b{font-family:"Space Grotesk",sans-serif;color:#333}
+body.teenmode .shsth{font:700 12px "Space Mono",monospace;text-transform:uppercase;color:var(--zk);margin:14px 0 8px}
+body.teenmode .shstl2 button:nth-child(4n+1){background:var(--zy)}body.teenmode .shstl2 button:nth-child(4n+2){background:var(--zp)}body.teenmode .shstl2 button:nth-child(4n+3){background:var(--zg)}body.teenmode .shstl2 button{border-radius:0;box-shadow:3px 3px 0 var(--zk)}body.teenmode .shstl2 button.on{outline:3px solid var(--zk);outline-offset:2px}
