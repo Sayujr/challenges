@@ -29,7 +29,8 @@
      "label": "My translated picks",
      "url": "https://wanderingmirages.wordpress.com/hand-picked/translated/"
     }
-   ]
+   ],
+   "kind": "specific"
   },
   {
    "id": "2",
@@ -56,7 +57,8 @@
     "883365",
     "6277039"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "3",
@@ -74,7 +76,8 @@
     "177318",
     "882394"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "4",
@@ -101,7 +104,8 @@
     "386299",
     "52036"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "5",
@@ -129,7 +133,8 @@
     "975485",
     "236093"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "6",
@@ -145,7 +150,8 @@
    },
    "q": "books published in the year you were born",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "custom"
   },
   {
    "id": "7",
@@ -170,7 +176,8 @@
     "154126",
     "95186"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "8",
@@ -195,7 +202,8 @@
     "11398479",
     "821611"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "10",
@@ -218,7 +226,8 @@
     "152",
     "7135"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "11",
@@ -244,7 +253,8 @@
     "18423",
     "11"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "13",
@@ -271,7 +281,8 @@
     "466793",
     "42038"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "15",
@@ -289,7 +300,8 @@
    },
    "q": "debut novels",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "specific"
   },
   {
    "id": "16",
@@ -316,7 +328,8 @@
     "825690",
     "8305176"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "17",
@@ -341,7 +354,8 @@
     "10979195",
     "31555"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "18",
@@ -363,7 +377,8 @@
     "12172",
     "18245"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "custom"
   },
   {
    "id": "19",
@@ -386,7 +401,8 @@
     "438068",
     "25104"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "22",
@@ -404,7 +420,8 @@
    },
    "q": "audiobooks",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "specific"
   },
   {
    "id": "23",
@@ -420,7 +437,8 @@
    },
    "q": "book reviews",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "specific"
   },
   {
    "id": "24",
@@ -441,7 +459,8 @@
     "38447",
     "88815"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "63",
@@ -462,7 +481,8 @@
     "22738563",
     "30225035"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "64",
@@ -485,7 +505,8 @@
     "17717",
     "1547992"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "27",
@@ -501,7 +522,8 @@
    },
    "q": "library books",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "custom"
   },
   {
    "id": "28",
@@ -517,7 +539,8 @@
    },
    "q": "books set in your city",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "custom"
   },
   {
    "id": "31",
@@ -545,7 +568,8 @@
     "426504",
     "17717"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "34",
@@ -571,7 +595,8 @@
     "8921",
     "181309"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "37",
@@ -596,7 +621,8 @@
     "17262100",
     "67100"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "39",
@@ -624,7 +650,8 @@
     "236093",
     "386299"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "40",
@@ -650,7 +677,8 @@
     "11297044",
     "53504637"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "41",
@@ -675,7 +703,8 @@
     "869205",
     "754272"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "42",
@@ -696,7 +725,8 @@
     "18195846",
     "43015598"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "custom"
   },
   {
    "id": "43",
@@ -714,7 +744,8 @@
    },
    "q": "books in a genre you usually skip",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "custom"
   },
   {
    "id": "45",
@@ -734,7 +765,8 @@
     "983077",
     "30267604"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "custom"
   },
   {
    "id": "67",
@@ -752,7 +784,8 @@
    "suggest": [
     "32767"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "68",
@@ -772,7 +805,8 @@
     "153747",
     "18505792"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "69",
@@ -790,7 +824,8 @@
    "suggest": [
     "368916"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "custom"
   },
   {
    "id": "71",
@@ -816,7 +851,8 @@
     "5211",
     "95186"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "74",
@@ -841,7 +877,8 @@
     "9712",
     "4929"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "75",
@@ -866,7 +903,8 @@
     "37903770",
     "1371"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "85",
@@ -891,7 +929,8 @@
     "95186",
     "14836"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "A3",
@@ -902,7 +941,8 @@
    "advanced": true,
    "q": "book series",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "custom"
   },
   {
    "id": "A4",
@@ -913,7 +953,8 @@
    "advanced": true,
    "q": "hard books to finish",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "custom"
   },
   {
    "id": "A5",
@@ -929,7 +970,8 @@
     "6615848",
     "30735"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "A6",
@@ -945,7 +987,8 @@
     "16005",
     "30735"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "A8",
@@ -960,7 +1003,8 @@
     "15648",
     "16005"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "A11",
@@ -976,7 +1020,8 @@
     "2398604",
     "1365"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "A14",
@@ -991,7 +1036,8 @@
     "38447",
     "22624"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "A17",
@@ -1012,7 +1058,8 @@
      "label": "Cast lists and reading guides",
      "url": "https://www.google.com/search?q=Russian+novel+character+list+reading+guide"
     }
-   ]
+   ],
+   "kind": "specific"
   },
   {
    "id": "A18",
@@ -1023,7 +1070,8 @@
    "advanced": true,
    "q": "books for beginners",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "custom"
   },
   {
    "id": "90",
@@ -1045,7 +1093,8 @@
     "11250317",
     "10545"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "91",
@@ -1061,7 +1110,8 @@
    },
    "q": "books about music",
    "suggest": [],
-   "blog": false
+   "blog": false,
+   "kind": "specific"
   },
   {
    "id": "92",
@@ -1084,7 +1134,8 @@
     "6289283",
     "3621358"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "93",
@@ -1109,7 +1160,8 @@
     "5211",
     "95186"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   },
   {
    "id": "A19",
@@ -1124,7 +1176,8 @@
     "3375878",
     "10864102"
    ],
-   "blog": true
+   "blog": true,
+   "kind": "specific"
   }
  ]
 }
