@@ -1850,7 +1850,7 @@
    "id": "124",
    "name": "A Pulitzer Prize winner",
    "short": "Pulitzer winner",
-   "icon": "article-ny-times",
+   "icon": "newspaper-clipping",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1945,7 +1945,7 @@
    "id": "129",
    "name": "A Pulitzer Prize winner in nonfiction",
    "short": "Pulitzer nonfiction",
-   "icon": "article-ny-times",
+   "icon": "newspaper-clipping",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -2029,7 +2029,7 @@
    "id": "133",
    "name": "Commit to reading the 2027 Pulitzer fiction winner when it comes out",
    "short": "2027 Pulitzer",
-   "icon": "article-ny-times",
+   "icon": "newspaper-clipping",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2053,7 +2053,7 @@
    "id": "134",
    "name": "Commit to reading the 2027 Pulitzer nonfiction winner when it comes out",
    "short": "2027 Pulitzer nonfiction",
-   "icon": "article-ny-times",
+   "icon": "newspaper-clipping",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
