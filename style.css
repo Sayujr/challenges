@@ -887,3 +887,4 @@ body:not(.kidsmode):not(.teenmode) .tile.hasc .spn>span{margin-right:3cqw}
 .advcard button{background:var(--gold);color:#1d1b19;font:700 15px Inter;padding:12px 18px;border-radius:99px}
 .kidsline{margin:18px 16px 110px;font:500 14.5px/1.4 Inter;color:#5a5148}
 .kidsline a{color:var(--red);font-weight:700;text-decoration:underline}
+.themes[hidden]{display:none}
