@@ -917,3 +917,7 @@ body:not(.kidsmode):not(.teenmode) .tile.hasc .spn>span{margin-right:3cqw}
 .cban{display:flex;gap:10px;align-items:flex-start;margin:10px 14px;padding:12px 14px;border-radius:14px;background:#fdf1ee;border:1.5px solid var(--red);font:600 14px/1.35 Inter}.cban>i{font-size:22px;color:var(--red);margin-top:1px}.cban .cta{margin-top:8px;width:auto;padding:9px 20px}
 /* title tap to rename */
 .rnt{display:inline-flex;align-items:center;gap:8px;text-align:left;font:inherit;color:inherit}.rnt i{font-size:.6em;color:#8a8478}
+
+body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes button{padding:6px 11px;font-size:12px}
+.lw:not(.lfull) .slink.ofl{margin:0 16px 6px;font-size:12px}

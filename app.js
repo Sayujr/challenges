@@ -423,7 +423,8 @@ function sStart(){
 }
 function rulesBlock(){return '<div class="rules"><h2>'+esc(t('rules.title'))+'</h2><ul>'+COPY.rules.items.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul></div>'}
 function sRules(){return top(t('rules.title'),st?'#/card':'#/')+rulesBlock()}
-var SZBG={mirage:'#fff1ef','12':'#fff7e6','6':'#eef7ee',kids:'#eef2ff'};
+var SZBG={mirage:'#fff1ef','12':'#fff7e6','6':'#eef7ee',kids:'#eef2ff','9':'#fff1ef','15':'#eef2ff','21':'#fff1ef'};
+function ownGrid(n){var c=n<=9?3:n<=12?4:n<=15?5:7,h='';for(var i=0;i<n;i++)h+=tileHtml({k:'open',icon:'book-open',label:'',tag:'div'});return '<div class="g" style="grid-template-columns:repeat('+c+',1fr);max-width:'+(c*26)+'px">'+h+'</div>'}
 var SZCOL={mirage:['#b3261e','#e07a5f','#1d1b19','#e9c46a'],'12':['#e09f3e','#b5651d','#e9c46a'],'6':['#5fbf6a','#2d6a4f','#95d5b2'],kids:['#6c5ce7','#a29bfe','#202e4d']};
 function previewGrid(k){
  var ps=mkState(k),L=layout(ps),h='';
@@ -464,7 +465,7 @@ function sSizes(){
 function sOwn(first){
  var h=top(t('own.title'),first?'#/':'#/card');
  ['6','9','12','15','21'].forEach(function(k){
-  h+='<button class="sz'+(ownSel===Number(k)?' on':'')+'" style="background:'+(SZBG[k]||'#fff7e6')+'" data-act="ownsz" data-k="'+k+'" aria-pressed="'+(ownSel===Number(k))+'"><div class="big">'+k+'</div><div style="flex:1"><h4>'+esc(t('own.'+k))+'</h4><p>'+esc(t('own.line'+k))+'</p></div></button>';
+  h+='<button class="sz'+(ownSel===Number(k)?' on':'')+'" style="background:'+(SZBG[k]||'#fff7e6')+'" data-act="ownsz" data-k="'+k+'" aria-pressed="'+(ownSel===Number(k))+'"><div class="big">'+k+'</div><div style="flex:1"><h4>'+esc(t('own.'+k))+'</h4><p>'+esc(t('own.line'+k))+'</p><div class="szp">'+ownGrid(Number(k))+'</div></div></button>';
  });
  return h+'<button class="cta" data-act="'+(first?'ownstart':'ownnext')+'">'+esc(t('own.next'))+'</button>';
 }
