@@ -868,3 +868,4 @@ body:not(.kidsmode):not(.teenmode) .tile.hasc .spn>span{margin-right:3cqw}
 .rwr{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font:700 12.5px Inter;border:1.5px solid var(--ink);border-radius:99px;padding:5px 12px;background:#fff;color:var(--ink);cursor:pointer}
 .rkown{display:block;width:100%;margin-top:8px;background:#efe8db;color:var(--ink);border:0;border-radius:99px;padding:13px;font:700 14px Inter}
 .inv .bt2[data-act=buildown]{margin-top:8px}
+.rwrw{padding:0 14px 12px}

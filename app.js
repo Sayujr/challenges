@@ -884,7 +884,7 @@ function sRiku(){
   if(S.k==='done')fin++;else if(S.k==='reading')rd++;else op++;
   var link=((RPOLL[id]||[]).length)?'#/vote/'+id:'#/vote/sg/'+id;
   var st2=S.k==='done'?'<span class="stt fin">'+esc(t('rk.finished',{date:S.date?fmtDate(S.date):''}).replace(/\s+$/,''))+'</span>'+(S.rating?'<span class="rg"><span class="sx">★</span>'+esc(t('notes.rikuGave',{n:S.rating}))+'</span>':'')+(S.review?'<a class="rv" target="_blank" rel="noopener" href="'+esc(S.review)+'">'+esc(t('rk.review'))+'</a>':''):S.k==='reading'?'<span class="stt rd">'+esc(t('rk.reading'))+'</span>':'<span class="stt">'+esc(t('rk.choosing'))+'</span><a class="rv" href="'+link+'">'+esc(t('rk.help'))+'</a>';
-  rows+='<div class="rk"><div class="rkh"><em>'+ic(x.icon)+'</em><b>'+esc(x.name)+'</b></div>'+(p?'<div class="rkb"'+pickAttr(p,id)+'><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+'</span>'+st2+'<button class="rwr" data-act="rwr" data-id="'+id+'">'+ic('users-three')+esc(t('wtr.readWith',{owner:rwOwner()}))+'</button></div></div>':'<div class="rkb none"><div>'+st2+'</div></div>')+'</div>';
+  rows+='<div class="rk"><div class="rkh"><em>'+ic(x.icon)+'</em><b>'+esc(x.name)+'</b></div>'+(p?'<div class="rkb"'+pickAttr(p,id)+'><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+'</span>'+st2+'</div></div><div class="rwrw"><button class="rwr" data-act="rwr" data-id="'+id+'">'+ic('users-three')+esc(t('wtr.readWith',{owner:rwOwner()}))+'</button></div>':'<div class="rkb none"><div>'+st2+'</div></div>')+'</div>';
  });
  var h=top(t('names.riku'),'#/',null,true)+'<a class="lnk rkmk" href="#/make" data-act="newdraft">'+ic('sliders-horizontal')+esc(t('join.otherMake'))+'</a><div class="rkpage wide"><div class="rkL"><div class="rmini">'+rikuTiles('mini')+'</div><p class="rkp">'+esc(fin?t('rk.progressSome',{picked:fin+rd,total:n,done:fin}):t('rk.progressNone',{picked:fin+rd,total:n}))+'</p><div class="rkact">';
  if(openPolls().length)h+='<a class="rkhelp" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>';
@@ -1132,10 +1132,10 @@ function doSave(c,dateV){
  if(addS.bonus){bonusSave(c,dateV);return}
  var prev=prog(st).level,bid=addS.id,bk={title:c.title,author:c.author,cover:c.cover,stars:addS.stars,date:dateV,status:'done'},bth=addS.both||{};
  if(c.isbn)bk.isbn=c.isbn;
- var p0=st.books[bid],ot=Object.assign({},bk);
+ var p0=st.books[bid],ot=Object.assign({},bk),m0=p0&&Array.isArray(p0.more)?p0.more:[];
  st.books[bid]=bk;
  if(p0){
-  var mm=moreOf(bid).filter(function(m){return !sameBk(m,bk)});
+  var mm=m0.filter(function(m){return !sameBk(m,bk)});
   if(!sameBk(p0,bk)&&p0.status!=='done'&&mm.filter(function(q){return q.status!=='done'}).length<MORE_MAX)mm.unshift(plain(p0));
   if(mm.length)bk.more=mm;
  }
@@ -1833,7 +1833,7 @@ app.addEventListener('change',function(e){
 app.addEventListener('keydown',function(e){
  if(e.key==='Enter'&&e.target.id==='ownt'){e.preventDefault();addOwn()}
  else if(e.key==='Enter'&&e.target.id==='aq'){e.preventDefault();search()}
- else if(e.key==='Enter'&&e.target.id==='sgq'){e.preventDefault();var q=e.target.value.trim();if(!q)return;var id=e.target.dataset.task;addS={id:id,q:q,results:null,loading:false,err:false,chosen:null,stars:0,date:today(),prior:bookStatus(id)==='want'||bookStatus(id)==='reading'?bookStatus(id):null,auto:true};location.hash='#/add/'+id}
+ else if(e.key==='Enter'&&e.target.id==='sgq'){e.preventDefault();var q=e.target.value.trim();if(!q)return;var id=e.target.dataset.task;addS={id:id,q:q,results:null,loading:false,err:false,chosen:null,stars:0,date:today(),prior:null,another:true,auto:true};location.hash='#/add/'+id}
  else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.sg[data-act="suggpick"]')){e.preventDefault();suggPick(e.target)}
 });
 window.addEventListener('hashchange',onHash);
@@ -2116,7 +2116,7 @@ function profRow(e){
  return '<div class="prow"><div class="obi pi">'+(e.cover?'<img alt="" loading="lazy" src="'+coverUrl(e.cover,'M')+'" onerror="this.remove()">':'<span class="nc2">'+esc(e.title)+'</span>')+'</div><div class="pr1"><b>'+esc(e.title)+'</b><span class="pa">'+esc(e.author||t('add.unknownAuthor'))+'</span><div>'+chips+'</div>'+ni+'</div></div>';
 }
 function sProfile(){
- var list=profBooks(),w=wider(),h=top(t('wtr.profileTitle'),'#/card',null)+hashHtml();
+ var list=profBooks(),w=wider(),h=top(t('wtr.profileTitle'),'#/card',null,true);
  var tasksN=list.reduce(function(a,e){e.tasks.forEach(function(i){a[i]=1});return a},{});
  var nt=Object.keys(tasksN).length;
  h+='<div class="wprof"><div class="mt"><div class="h">'+esc(t('wtr.meterTitle'))+'</div><div class="s">'+esc(t('wtr.meterSub'))+'</div><div class="tt3"><div><i>'+(w.countries==null?'&ndash;':w.countries)+'</i>'+esc(t('wtr.meterCountries'))+'</div><div><i>'+w.kinds+'</i>'+esc(t('wtr.meterKinds'))+'</div><div><i>'+w.trans+'</i>'+esc(t('wtr.meterTrans'))+'</div></div></div>';
@@ -2173,9 +2173,13 @@ function showPop(html,bind){
  document.body.appendChild(e);popEl=e;if(bind)bind(e);return e;
 }
 function grLink(b){return 'https://www.goodreads.com/search?q='+encodeURIComponent(b.title+' '+(b.author||''))}
-function isbnPop(){
+function isbnPop(fixed){
  var miss=profBooks().filter(function(b){return !b.isbn});
- if(!miss.length){closePop();grDownload(false);return}
+ if(!miss.length){
+  if(!fixed){closePop();grDownload(false);return}
+  showPop('<h4>'+esc(t('wtr.allFixed'))+'</h4><button class="pb r" data-d="all">'+esc(t('wtr.download'))+'</button>',function(e){e.querySelector('[data-d=all]').onclick=function(){closePop();grDownload(false)}});
+  return;
+ }
  var h='<h4>'+esc(miss.length===1?t('wtr.noIsbnOne'):t('wtr.noIsbnMany',{n:miss.length}))+'</h4><p>'+esc(t('wtr.noIsbnLine'))+'</p><div class="ipl">'+miss.map(function(b){
   return '<div class="bk2">'+(b.cover?'<img alt="" src="'+coverUrl(b.cover,'M')+'" onerror="this.remove()">':'<span class="nc2">'+esc(b.title)+'</span>')+'<div><b>'+esc(b.title)+'</b><span class="pa">'+esc(b.author||'')+'</span><div class="bb"><button data-act="isbned" data-k="'+esc(b.key)+'" data-pop="1">'+esc(t('wtr.pickEdition'))+'</button><button data-act="isbntype" data-k="'+esc(b.key)+'" data-pop="1">'+esc(t('wtr.typeIsbn'))+'</button></div><a class="glk" target="_blank" rel="noopener" href="'+esc(grLink(b))+'">'+esc(t('wtr.findGr'))+'</a></div></div>';
  }).join('')+'</div><button class="pb r" data-d="all">'+esc(t('wtr.download'))+'</button><button class="pb g" data-d="skip">'+esc(t('wtr.skipDownload'))+'</button>';
@@ -2186,11 +2190,11 @@ function isbnPop(){
  });
 }
 function profByKey(k){return profBooks().filter(function(e){return e.key===k})[0]}
-function afterIsbn(fromPop){save();closePop();toast(t('wtr.saved'));if(fromPop){isbnPop()}else if(location.hash==='#/profile')render()}
+function afterIsbn(fromPop){save();closePop();toast(t('wtr.saved'));if(fromPop){isbnPop(true)}else if(location.hash==='#/profile')render()}
 function editionPop(k,fromPop){
  var b=profByKey(k);if(!b)return;
  showPop('<h4>'+esc(t('wtr.pickEdition'))+'</h4><p>'+esc(t('wtr.editionLine',{book:b.title+(b.author?', '+b.author:'')}))+'</p><div class="edl"><p class="msg">'+esc(t('wtr.editionLoading'))+'</p></div><button class="pb g" data-b="1">'+esc(t('wtr.back'))+'</button>',function(e){
-  e.querySelector('[data-b]').onclick=function(){closePop();if(fromPop)isbnPop()};
+  e.querySelector('[data-b]').onclick=function(){closePop();if(fromPop)isbnPop(true)};
   fetch('https://openlibrary.org/search.json?limit=1&fields=key&title='+encodeURIComponent(b.title)+'&author='+encodeURIComponent(b.author||'')).then(function(r){return r.json()}).then(function(j){
    var key=j.docs&&j.docs[0]&&j.docs[0].key;if(!key)throw 0;
    return fetch('https://openlibrary.org'+key+'/editions.json?limit=40');
@@ -2210,7 +2214,7 @@ function typePop(k,fromPop){
   inp.focus();
   inp.oninput=function(){var v=inp.value.trim(),ok=isbnOk(v);sv.disabled=!ok;mk.textContent=ok?'✓':'';msg.textContent=!v?'':ok?t('wtr.isbnOk'):t('wtr.isbnBad');msg.className='ok'+(v&&!ok?' bad':'')};
   sv.onclick=function(){var v=isbnOk(inp.value);if(!v)return;setIsbn(b,v);afterIsbn(fromPop)};
-  e.querySelector('[data-b]').onclick=function(){closePop();if(fromPop)isbnPop()};
+  e.querySelector('[data-b]').onclick=function(){closePop();if(fromPop)isbnPop(true)};
  });
 }
 

@@ -876,6 +876,7 @@
   "buildOwn": "Build my own",
   "replaced": "{task} is now in your challenge.",
   "started": "Your challenge has started.",
-  "taskAdded": "{task} is now in your challenge."
+  "taskAdded": "{task} is now in your challenge.",
+  "allFixed": "All books have an ISBN now."
  }
 }
