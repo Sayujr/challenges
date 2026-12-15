@@ -141,7 +141,18 @@
   "none": "No task matches that search.",
   "startOwn": "Start with these tasks",
   "ownCount": "{done} of {total} chosen",
-  "needSize": "Choose {n} tasks"
+  "needSize": "Choose {n} tasks",
+  "tabAdult": "Adult tasks",
+  "tabAdv": "Advanced add-ons",
+  "advTitle": "Advanced add-ons",
+  "advLine": "Harder reads for readers who want a stretch. They go in their own block, beside your main list.",
+  "advCardLine": "Harder reads, kept apart from your main list. Add a few if you want a stretch.",
+  "advBtn": "See advanced add-ons",
+  "countAdv": "{n} tasks + {m} advanced",
+  "ownCountAdv": "{done} of {total} chosen + {m} advanced",
+  "advFull": "You can add up to 3 advanced tasks.",
+  "kidsLine": "Reading with a child?",
+  "kidsLink": "Make a Kids Book Bingo card"
  },
  "card": {
   "compact": "Compact",
