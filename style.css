@@ -795,3 +795,19 @@ body.teenmode .ownf .oic button{border:2.5px solid var(--zk);border-radius:0}bod
 .bothrow{margin:12px 16px 4px}.bothrow .ntr{margin:0 0 8px}.bothrow small{display:block;font:500 12.5px Inter;color:var(--mute);margin-top:3px}
 .lcn{margin:0 16px 10px}.c3 .lcn{margin-left:0;margin-right:0}
 .lfilters .tgl{max-width:520px}
+
+/* round 2 */
+.nc.tt,.cv.tt{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#f6ecd9,#ead9bb);border:1px solid #d9c7a3;color:#4a3b22;font:600 8.5px/1.15 Newsreader,serif;text-align:center;padding:3px;overflow:hidden;border-radius:3px;box-sizing:border-box}
+.nc.tt span,.cv.tt span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.sg .nc.tt{flex:none;width:40px;height:60px}
+.lv span b{display:block;font:inherit}.lv span small{display:block;margin-top:3px;font:500 10.5px/1.25 Inter;letter-spacing:0;text-transform:none;opacity:.85}
+body.kidsmode .lv span small,body.teenmode .lv span small{font-family:Inter,sans-serif}
+.srcs{display:flex;flex-wrap:wrap;gap:2px 10px;margin:3px 0 0;font:500 11px Inter}.srcs a{color:#6b665f;text-decoration:underline}
+.kn{margin:-4px 16px 12px;font:600 13px Inter,sans-serif;color:#3d3a35}
+.themes{flex-wrap:wrap;overflow:visible}
+.toast,.utoast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.sitebar nav a[hidden]{display:none}
+.szc{margin:2px 0 4px;font:700 13px Inter;color:#3d3a35}
+.lnk.rn{background:none;border:0;cursor:pointer;font-family:inherit}
+.ntmsg{margin:8px 0;font:600 13px Inter;color:#2f6b34;min-height:1em}
+.tile.adv .tl{font-size:7.4px;letter-spacing:0}

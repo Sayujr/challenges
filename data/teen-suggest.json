@@ -1,0 +1,532 @@
+{
+ "t-series": [
+  {
+   "title": "An Ember in the Ashes",
+   "author": "Sabaa Tahir",
+   "isbn": "9781595148049",
+   "reason": "4.2 from 368,000 readers",
+   "fit": "\"BOOK ONE IN THE NEW YORK TIMES BESTSELLING SERIES\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/317030/an-ember-in-the-ashes-by-sabaa-tahir/",
+    "https://www.goodreads.com/book/isbn/9781595148049"
+   ]
+  },
+  {
+   "title": "The Maze Runner",
+   "author": "James Dashner",
+   "isbn": "9780385737951",
+   "reason": "4.1 from 1,767,000 readers",
+   "fit": "\"book one of this post-apocalyptic phenomenon\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/36941/the-maze-runner-by-james-dashner/",
+    "https://www.goodreads.com/book/isbn/9780385737951"
+   ]
+  },
+  {
+   "title": "Illuminae",
+   "author": "Amie Kaufman and Jay Kristoff",
+   "isbn": "9780553499131",
+   "reason": "4.2 from 166,000 readers",
+   "fit": "\"Illuminae is the first book in a heart-stopping, high-octane trilogy\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/241107/illuminae-by-amie-kaufman-and-jay-kristoff/",
+    "https://www.goodreads.com/book/isbn/9780553499131"
+   ]
+  }
+ ],
+ "t-graphic": [
+  {
+   "title": "Dancing at the Pity Party",
+   "author": "Tyler Feder",
+   "isbn": "9780525553038",
+   "reason": "4.5 from 11,800 readers",
+   "fit": "\"Part poignant memoir ... this graphic novel is extraordinarily comforting and engaging\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/573483/dancing-at-the-pity-party-by-tyler-feder/",
+    "https://www.goodreads.com/book/isbn/9780525553038"
+   ]
+  }
+ ],
+ "t-letters": [
+  {
+   "title": "Dear Justyce",
+   "author": "Nic Stone",
+   "isbn": "9781984829689",
+   "reason": "4.4 from 19,900 readers",
+   "fit": "\"An incarcerated teen writes letters to his best friend about his experiences\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/594995/dear-justyce-by-nic-stone/",
+    "https://www.goodreads.com/book/isbn/9781984829689"
+   ]
+  },
+  {
+   "title": "Illuminae",
+   "author": "Amie Kaufman and Jay Kristoff",
+   "isbn": "9780553499131",
+   "reason": "4.2 from 166,000 readers",
+   "fit": "\"Told through a fascinating dossier of hacked documents, including emails ... IMs\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/241107/illuminae-by-amie-kaufman-and-jay-kristoff/",
+    "https://www.goodreads.com/book/isbn/9780553499131"
+   ]
+  }
+ ],
+ "t-retold": [
+  {
+   "title": "The Wrath and the Dawn",
+   "author": "Renee Ahdieh",
+   "isbn": "9780147513854",
+   "reason": "4.0 from 189,000 readers",
+   "fit": "\"Inspired by A Thousand and One Nights\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/316779/the-wrath-and-the-dawn-by-renee-ahdieh/",
+    "https://www.goodreads.com/book/isbn/9780147513854"
+   ]
+  }
+ ],
+ "t-money": [
+  {
+   "title": "The Truth About Forever",
+   "author": "Sarah Dessen",
+   "isbn": "9780142406250",
+   "reason": "4.1 from 228,000 readers",
+   "fit": "\"Her plans didn't include landing a job at Wish Catering\" (Macy's first summer job)",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/291274/the-truth-about-forever-by-sarah-dessen/",
+    "https://www.goodreads.com/book/isbn/9780142406250"
+   ]
+  }
+ ],
+ "t-newstart": [
+  {
+   "title": "Anna and the French Kiss",
+   "author": "Stephanie Perkins",
+   "isbn": "9780142419403",
+   "reason": "4.0 from 468,000 readers",
+   "fit": "\"A young woman embarks on an unexpected adventure when her father sends her to a boarding school in the romantic city of Paris\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/306664/anna-and-the-french-kiss-by-stephanie-perkins/",
+    "https://www.goodreads.com/book/isbn/9780142419403"
+   ]
+  }
+ ],
+ "t-banned": [
+  {
+   "title": "Looking for Alaska",
+   "author": "John Green",
+   "isbn": "9780142402511",
+   "reason": "Most challenged book in the US, American Library Association 2015; Printz Award",
+   "fit": "Ranked first on the ALA Top Ten Most Challenged Books list for 2015",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/292717/looking-for-alaska-by-john-green/",
+    "https://www.goodreads.com/book/isbn/9780142402511",
+    "https://www.ala.org/advocacy/bbooks/frequentlychallengedbooks/top10",
+    "https://www.smithsonianmag.com/smart-news/these-were-2015s-most-challenged-books-180958749/"
+   ]
+  }
+ ],
+ "t-school": [
+  {
+   "title": "Looking for Alaska",
+   "author": "John Green",
+   "isbn": "9780142402511",
+   "reason": "Printz Award; 4.0 from 1,800,000 readers",
+   "fit": "\"He leaves for boarding school ... Much awaits Miles at Culver Creek\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/292717/looking-for-alaska-by-john-green/",
+    "https://www.goodreads.com/book/isbn/9780142402511"
+   ]
+  },
+  {
+   "title": "Anna and the French Kiss",
+   "author": "Stephanie Perkins",
+   "isbn": "9780142419403",
+   "reason": "4.0 from 468,000 readers",
+   "fit": "\"sends her to a boarding school in the romantic city of Paris\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/306664/anna-and-the-french-kiss-by-stephanie-perkins/",
+    "https://www.goodreads.com/book/isbn/9780142419403"
+   ]
+  },
+  {
+   "title": "Aurora Rising",
+   "author": "Amie Kaufman and Jay Kristoff",
+   "isbn": "9781524720988",
+   "reason": "4.1 from 76,000 readers",
+   "fit": "\"the graduating cadets of Aurora Academy are being assigned their first missions\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/548791/aurora-rising-by-amie-kaufman-and-jay-kristoff/",
+    "https://www.goodreads.com/book/isbn/9781524720988"
+   ]
+  }
+ ],
+ "t-country": [
+  {
+   "title": "Darius the Great Is Not Okay",
+   "author": "Adib Khorram",
+   "isbn": "9780525552970",
+   "reason": "4.2 from 38,000 readers",
+   "fit": "\"on a summer visit to Iran\" (Darius is half Persian, half American)",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/573023/darius-the-great-is-not-okay-by-adib-khorram/",
+    "https://www.goodreads.com/book/isbn/9780525552970"
+   ]
+  },
+  {
+   "title": "Anna and the French Kiss",
+   "author": "Stephanie Perkins",
+   "isbn": "9780142419403",
+   "reason": "4.0 from 468,000 readers",
+   "fit": "Set in Paris, France",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/306664/anna-and-the-french-kiss-by-stephanie-perkins/",
+    "https://www.goodreads.com/book/isbn/9780142419403"
+   ]
+  },
+  {
+   "title": "Between Shades of Gray",
+   "author": "Ruta Sepetys",
+   "isbn": "9780142420591",
+   "reason": "4.4 from 291,000 readers",
+   "fit": "\"hauled away by the Soviet secret police from her home in Lithuania\" and sent to Siberia",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/305597/between-shades-of-gray-by-ruta-sepetys/",
+    "https://www.goodreads.com/book/isbn/9780142420591"
+   ]
+  }
+ ],
+ "t-event": [
+  {
+   "title": "Salt to the Sea",
+   "author": "Ruta Sepetys",
+   "isbn": "9780142423622",
+   "reason": "Carnegie Medal winner; 4.3 from 276,000 readers",
+   "fit": "\"shines a light on one of World War II's most devastating, yet overlooked, tragedies\" (the sinking of the Wilhelm Gustloff)",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/311729/salt-to-the-sea-by-ruta-sepetys/",
+    "https://www.goodreads.com/book/isbn/9780142423622"
+   ]
+  },
+  {
+   "title": "Between Shades of Gray",
+   "author": "Ruta Sepetys",
+   "isbn": "9780142420591",
+   "reason": "4.4 from 291,000 readers",
+   "fit": "A novel of the Soviet deportations from Lithuania to Siberia in 1941",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/305597/between-shades-of-gray-by-ruta-sepetys/",
+    "https://www.goodreads.com/book/isbn/9780142420591"
+   ]
+  }
+ ],
+ "t-science": [
+  {
+   "title": "Illuminae",
+   "author": "Amie Kaufman and Jay Kristoff",
+   "isbn": "9780553499131",
+   "reason": "4.2 from 166,000 readers",
+   "fit": "\"The first in an epic sci-fi series\" about a plague, an AI and a fleet in space",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/241107/illuminae-by-amie-kaufman-and-jay-kristoff/",
+    "https://www.goodreads.com/book/isbn/9780553499131"
+   ]
+  },
+  {
+   "title": "Aurora Rising",
+   "author": "Amie Kaufman and Jay Kristoff",
+   "isbn": "9781524720988",
+   "reason": "4.1 from 76,000 readers",
+   "fit": "\"a new science-fiction epic. The year is 2380\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/548791/aurora-rising-by-amie-kaufman-and-jay-kristoff/",
+    "https://www.goodreads.com/book/isbn/9781524720988"
+   ]
+  },
+  {
+   "title": "Legend",
+   "author": "Marie Lu",
+   "isbn": "9780142422076",
+   "reason": "4.2 from 578,000 readers",
+   "fit": "\"Once known as the western coast of the United States, the Republic is now a nation perpetually at war\" (a future America)",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/309223/legend-by-marie-lu/",
+    "https://www.goodreads.com/book/isbn/9780142422076"
+   ]
+  }
+ ],
+ "t-debut": [
+  {
+   "title": "Looking for Alaska",
+   "author": "John Green",
+   "isbn": "9780142402511",
+   "reason": "Printz Award; 4.0 from 1,800,000 readers",
+   "fit": "\"The award-winning, genre-defining debut from John Green\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/292717/looking-for-alaska-by-john-green/",
+    "https://www.goodreads.com/book/isbn/9780142402511"
+   ]
+  },
+  {
+   "title": "Dear Martin",
+   "author": "Nic Stone",
+   "isbn": "9781101939529",
+   "reason": "4.3 from 88,000 readers",
+   "fit": "\"The revolutionary debut novel about a young Black teen\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/534050/dear-martin-deluxe-edition-by-nic-stone/",
+    "https://www.goodreads.com/book/isbn/9781101939529"
+   ]
+  },
+  {
+   "title": "A Good Girl's Guide to Murder",
+   "author": "Holly Jackson",
+   "isbn": "9781984896391",
+   "reason": "4.3 from 1,973,000 readers",
+   "fit": "Holly Jackson's 2019 debut novel",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/607351/a-good-girls-guide-to-murder-deluxe-edition-by-holly-jackson/",
+    "https://www.goodreads.com/book/isbn/9781984896391",
+    "https://en.wikipedia.org/wiki/A_Good_Girl%27s_Guide_to_Murder"
+   ]
+  }
+ ],
+ "t-narrators": [
+  {
+   "title": "The Sun Is Also a Star",
+   "author": "Nicola Yoon",
+   "isbn": "9781984849397",
+   "reason": "Printz Honor, 2017; National Book Award finalist",
+   "fit": "Told in the voices of Natasha, Daniel and \"The Universe\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/240387/the-sun-is-also-a-star-movie-tie-in-edition-by-nicola-yoon/",
+    "https://www.goodreads.com/book/isbn/9781984849397"
+   ]
+  },
+  {
+   "title": "I'll Give You the Sun",
+   "author": "Jandy Nelson",
+   "isbn": "9780803734968",
+   "reason": "Printz Award, 2015; 4.2 from 365,000 readers",
+   "fit": "\"The early years are Noah's story to tell. The later years are Jude's.\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/306095/ill-give-you-the-sun-by-jandy-nelson/",
+    "https://www.goodreads.com/book/isbn/9780803734968"
+   ]
+  }
+ ],
+ "t-family": [
+  {
+   "title": "Darius the Great Is Not Okay",
+   "author": "Adib Khorram",
+   "isbn": "9780525552970",
+   "reason": "4.2 from 38,000 readers",
+   "fit": "A half Persian, half American teen visits his mother's family in Iran",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/573023/darius-the-great-is-not-okay-by-adib-khorram/",
+    "https://www.goodreads.com/book/isbn/9780525552970"
+   ]
+  },
+  {
+   "title": "Home Is Not a Country",
+   "author": "Safia Elhillo",
+   "isbn": "9780593177082",
+   "reason": "Coretta Scott King Honor; National Book Award longlist",
+   "fit": "\"a tender meditation on family, belonging, and home\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/625716/home-is-not-a-country-by-safia-elhillo/",
+    "https://www.goodreads.com/book/isbn/9780593177082"
+   ]
+  }
+ ],
+ "t-buzz": [
+  {
+   "title": "One of Us Is Lying",
+   "author": "Karen M. McManus",
+   "isbn": "9781524714680",
+   "reason": "4.0 from 1,128,000 readers",
+   "fit": "\"#1 New York Times bestseller\" named one of the ten best books of the year by Entertainment Weekly",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/548793/one-of-us-is-lying-by-karen-m-mcmanus/",
+    "https://www.goodreads.com/book/isbn/9781524714680"
+   ]
+  },
+  {
+   "title": "A Good Girl's Guide to Murder",
+   "author": "Holly Jackson",
+   "isbn": "9781984896391",
+   "reason": "4.3 from 1,973,000 readers",
+   "fit": "\"the global phenomenon\" and a \"multimillion bestselling mystery series\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/607351/a-good-girls-guide-to-murder-deluxe-edition-by-holly-jackson/",
+    "https://www.goodreads.com/book/isbn/9781984896391"
+   ]
+  }
+ ],
+ "t-show": [
+  {
+   "title": "A Good Girl's Guide to Murder",
+   "author": "Holly Jackson",
+   "isbn": "9781984896391",
+   "reason": "4.3 from 1,973,000 readers",
+   "fit": "Adapted as a BBC Three series (2024)",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/607351/a-good-girls-guide-to-murder-deluxe-edition-by-holly-jackson/",
+    "https://www.goodreads.com/book/isbn/9781984896391",
+    "https://en.wikipedia.org/wiki/A_Good_Girl%27s_Guide_to_Murder_(TV_series)"
+   ]
+  }
+ ],
+ "t-under30": [
+  {
+   "title": "The Outsiders",
+   "author": "S. E. Hinton",
+   "isbn": "9780142407332",
+   "reason": "4.2 from 1,715,000 readers",
+   "fit": "Hinton wrote it at 16 and it was published when she was 18 or 19",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/301182/the-outsiders-by-s-e-hinton/",
+    "https://www.goodreads.com/book/isbn/9780142407332",
+    "https://en.wikipedia.org/wiki/S._E._Hinton"
+   ]
+  },
+  {
+   "title": "A Good Girl's Guide to Murder",
+   "author": "Holly Jackson",
+   "isbn": "9781984896391",
+   "reason": "4.3 from 1,973,000 readers",
+   "fit": "Holly Jackson, born December 1992, published it in 2019 aged 26 or 27",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/607351/a-good-girls-guide-to-murder-deluxe-edition-by-holly-jackson/",
+    "https://www.goodreads.com/book/isbn/9781984896391",
+    "https://en.wikipedia.org/wiki/Holly_Jackson"
+   ]
+  }
+ ],
+ "t-verse": [
+  {
+   "title": "Home Is Not a Country",
+   "author": "Safia Elhillo",
+   "isbn": "9780593177082",
+   "reason": "Coretta Scott King Honor; National Book Award longlist",
+   "fit": "\"this powerful novel-in-verse\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/625716/home-is-not-a-country-by-safia-elhillo/",
+    "https://www.goodreads.com/book/isbn/9780593177082"
+   ]
+  }
+ ],
+ "t-weekend": [
+  {
+   "title": "The Outsiders",
+   "author": "S. E. Hinton",
+   "isbn": "9780142407332",
+   "reason": "4.2 from 1,715,000 readers",
+   "fit": "Short novel, 208 pages per the publisher",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/301182/the-outsiders-by-s-e-hinton/",
+    "https://www.goodreads.com/book/isbn/9780142407332"
+   ]
+  },
+  {
+   "title": "Home Is Not a Country",
+   "author": "Safia Elhillo",
+   "isbn": "9780593177082",
+   "reason": "Coretta Scott King Honor; National Book Award longlist",
+   "fit": "Verse novel, 224 pages per the publisher",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/625716/home-is-not-a-country-by-safia-elhillo/",
+    "https://www.goodreads.com/book/isbn/9780593177082"
+   ]
+  }
+ ],
+ "t-found": [
+  {
+   "title": "Aurora Rising",
+   "author": "Amie Kaufman and Jay Kristoff",
+   "isbn": "9781524720988",
+   "reason": "4.1 from 76,000 readers",
+   "fit": "\"Tyler's squad of losers, discipline cases, and misfits might just be the last hope for the entire galaxy\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/548791/aurora-rising-by-amie-kaufman-and-jay-kristoff/",
+    "https://www.goodreads.com/book/isbn/9781524720988"
+   ]
+  },
+  {
+   "title": "The Truth About Forever",
+   "author": "Sarah Dessen",
+   "isbn": "9780142406250",
+   "reason": "4.1 from 228,000 readers",
+   "fit": "\"a group of beautiful misfits who come together to create something extraordinary\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/291274/the-truth-about-forever-by-sarah-dessen/",
+    "https://www.goodreads.com/book/isbn/9780142406250"
+   ]
+  }
+ ],
+ "t-friendship": [
+  {
+   "title": "Looking for Alaska",
+   "author": "John Green",
+   "isbn": "9780142402511",
+   "reason": "Printz Award; 4.0 from 1,800,000 readers",
+   "fit": "\"First friend ... chronicles the indelible impact one life can have on another\"",
+   "age": "Teen & Young Adult, ages 14 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/292717/looking-for-alaska-by-john-green/",
+    "https://www.goodreads.com/book/isbn/9780142402511"
+   ]
+  }
+ ],
+ "t-decision": [
+  {
+   "title": "If I Stay",
+   "author": "Gayle Forman",
+   "isbn": "9780142415436",
+   "reason": "3.9 from 984,000 readers",
+   "fit": "\"asks the ultimate question: What would you do if you had to choose?\"",
+   "age": "Teen & Young Adult, ages 12 and up (Penguin Random House)",
+   "src": [
+    "https://www.penguinrandomhouse.com/books/304635/if-i-stay-by-gayle-forman/",
+    "https://www.goodreads.com/book/isbn/9780142415436"
+   ]
+  }
+ ]
+}

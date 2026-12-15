@@ -88,7 +88,9 @@
   "counts": {
    "6": "6",
    "12": "12",
-   "21": "21"
+   "21": "21",
+   "9": "9",
+   "15": "15"
   },
   "likes": {
    "literary": "Literary",
@@ -138,18 +140,19 @@
   "remove": "Take this task out",
   "none": "No task matches that search.",
   "startOwn": "Start with these tasks",
-  "ownCount": "{done} of {total} chosen"
+  "ownCount": "{done} of {total} chosen",
+  "needSize": "Choose {n} tasks"
  },
  "card": {
-  "compact": "Compact",
-  "full": "Full",
+  "compact": "Short names",
+  "full": "Full names",
   "card": "Bingo card",
   "list": "Checklist",
   "free": "Free",
   "freeFull": "Free",
   "advanced": "Advanced",
   "legendMain": "{n} tasks",
-  "legendAdv": "3 advanced",
+  "legendAdv": "{n} advanced squares, each covers up to three tasks",
   "legendFree": "Free",
   "bingoBadge": "Bingo",
   "bingoLine": "You finished a line.",
@@ -242,7 +245,12 @@
   "mirageTodo": "The advanced squares are still open.",
   "certificate": "Download my certificate",
   "finishTitle": "{level}",
-  "share": "Share my card"
+  "share": "Share my card",
+  "hint": {
+   "bingo": "Finish any full line",
+   "blackout": "Finish every task on the card",
+   "mirage": "Finish every task and the advanced squares"
+  }
  },
  "share": {
   "title": "Share my progress",
@@ -271,7 +279,8 @@
   "grOpen": "{i}. {task}: still choosing",
   "grCount": "{k} of {n} read so far.",
   "grTrack": "Track yours: https://challenges.wanderingmirages.com",
-  "openGroup": "Open the Goodreads group"
+  "openGroup": "Open the Goodreads group",
+  "kidsHashtag": "#KIDSBOOKBINGO2027"
  },
  "join": {
   "kicker": "A challenge from a friend",
@@ -396,7 +405,9 @@
   "year": "2027",
   "groupLegacy": "Your current tasks",
   "libTitle": "Kids tasks",
-  "libSearch": "Search tasks, such as poems or food"
+  "libSearch": "Search tasks, such as poems or food",
+  "otherOne": "1 book on another age card",
+  "otherMany": "{n} books on other age cards"
  },
  "levels": {
   "bingo": "Bingo",
@@ -465,15 +476,18 @@
   "size": "Change the size",
   "tasks": "Add or remove tasks",
   "dialogTitle": "Confirm your challenge",
-  "dialogLine": "Once you confirm, the list of tasks is locked for the year. You can keep logging books as before.",
+  "dialogLine": "Once you confirm, your tasks stay as they are for 2027. You can keep logging books as before.",
   "dialogYes": "Confirm",
   "dialogNo": "Keep editing",
   "apply": "Use this size",
   "libDone": "Save these tasks",
-  "convertTitle": "Make it your own list?",
+  "convertTitle": "Switch to your own list?",
   "convertLine": "Changing the tasks makes this your own list, not the Mirage Challenge. Go ahead?",
   "convertYes": "Go ahead",
-  "convertNo": "Keep the Mirage Challenge"
+  "convertNo": "Keep the Mirage Challenge",
+  "inToast": "You are in. Your 2027 challenge is confirmed.",
+  "keptLine": "These books stay on your list: {books}.",
+  "keptToast": "Tasks that already have a book stay on your list."
  },
  "vote": {
   "title": "Help me choose",
@@ -619,7 +633,7 @@
  "drop": {
   "title": "Choose what to remove",
   "go": "Drop these {n}",
-  "more": "Choose {n} more",
+  "more": "Choose {n} more to remove",
   "has": "has a book",
   "cancel": "Keep my list"
  },
@@ -649,7 +663,8 @@
   "add": "Add this task",
   "cancel": "Cancel",
   "mine": "My own tasks",
-  "added": "Your task is added."
+  "added": "Your task is added.",
+  "15": "15 tasks"
  },
  "teen": {
   "switchTitle": "Switch to the Teen and YA challenge?",
@@ -660,7 +675,9 @@
   "groupMain": "Core tasks",
   "groupMore": "More tasks",
   "exploreYA": "Goodreads YA lists",
-  "exploreMore": "Explore more"
+  "exploreMore": "Explore more",
+  "loved": "Loved by teen readers",
+  "switchLine": "The Teen and YA challenge is a card of twelve tasks for readers aged about 13 to 18, such as a graphic memoir or a book told in letters."
  },
  "lib": {
   "title": "Challenge library",
@@ -731,7 +748,7 @@
   "title": "Notification settings",
   "email": "Your email",
   "emailPh": "you@example.com",
-  "saved": "Saved.",
+  "saved": "Your settings are saved.",
   "bad": "That email address does not look right.",
   "offline": "Saving is not available right now. Your settings stay on this device.",
   "gMine": "My progress",
@@ -745,9 +762,16 @@
   "jchanges": "Email me when {owner} changes the list",
   "jchangesAny": "Email me when a challenge I joined changes its list",
   "gMade": "Challenges I made",
-  "noJoin": "Don't notify me when someone joins my challenge",
-  "noDone": "Don't notify me when someone completes my challenge",
   "gBlog": "From the blog",
-  "blog": "Email me when Riku reviews a book on my card"
+  "blog": "Email me when Riku reviews a book on my card",
+  "tellJoin": "Email me when someone joins my challenge",
+  "tellDone": "Email me when someone completes my challenge",
+  "saveBtn": "Save my settings"
+ },
+ "ren": {
+  "link": "Rename my challenge",
+  "title": "Name your challenge",
+  "save": "Save name",
+  "cancel": "Cancel"
  }
 }

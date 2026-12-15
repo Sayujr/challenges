@@ -123,6 +123,15 @@ api.stat=async function(field){
   await updateDoc(ref,{[field]:increment(1)});
 };
 
+/* One count per anonymous id, and only when the reader confirms a challenge. The starters document is created once; the counter rises in the same batch. */
+api.startOnce=async function(){
+  var u=await api.anon();var sref=doc(db,'starters',u.uid);
+  var have=await getDoc(sref);if(have.exists())return;
+  var tref=doc(db,'stats','totals'),cur=await getDoc(tref);
+  if(!cur.exists()){try{await setDoc(tref,{started:0,confirmed:0,finished:0})}catch(e){}}
+  var b=writeBatch(db);b.set(sref,{createdAt:serverTimestamp()});b.update(tref,{started:increment(1)});await b.commit();
+};
+
 /* challenge library. Library documents live in 'challenges' with ids that start with c-, next to the private saved-state documents. */
 function libId(){var a=new Uint8Array(10);crypto.getRandomValues(a);var s='c-';for(var i=0;i<10;i++)s+='abcdefghjkmnpqrstuvwxyz23456789'[a[i]%31];return s}
 function libOut(id,x){return {id:id,owner:x.owner||'',city:x.city||'',desc:x.desc||'',kind:x.kind||'custom',size:x.size||0,tasks:x.tasks||[],own:x.own||{},joined:x.joined||0,completed:x.completed||0,mj:!!x.mj,mc:!!x.mc,uid:x.uid||'',createdAt:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0,mine:!!(auth.currentUser&&auth.currentUser.uid===x.uid)}}

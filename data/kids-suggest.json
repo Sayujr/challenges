@@ -651,116 +651,378 @@
  "_riku": {
   "k-bedtime": {
    "0 to 2": [
-    "Goodnight Moon",
-    "Guess How Much I Love You",
-    "Llama Llama Red Pajama"
+    {
+     "title": "Goodnight Moon",
+     "author": "Margaret Wise Brown",
+     "isbn": "9780694003617",
+     "src": [
+      "https://openlibrary.org/isbn/9780694003617"
+     ]
+    },
+    {
+     "title": "Guess How Much I Love You",
+     "author": "Sam McBratney",
+     "isbn": "9780763642648",
+     "src": [
+      "https://openlibrary.org/isbn/9780763642648"
+     ]
+    },
+    {
+     "title": "Llama Llama Red Pajama",
+     "author": "Anna Dewdney",
+     "isbn": "9780670059836",
+     "src": [
+      "https://openlibrary.org/isbn/9780670059836"
+     ]
+    }
    ]
   },
   "k-sounds": {
    "0 to 2": [
-    "Moo, Baa, La La La!"
+    {
+     "title": "Moo, Baa, La La La!",
+     "author": "Sandra Boynton",
+     "isbn": "9780671449018",
+     "src": [
+      "https://openlibrary.org/isbn/9780671449018"
+     ]
+    }
    ]
   },
   "k-nature": {
    "0 to 2": [
-    "The Very Hungry Caterpillar"
+    {
+     "title": "The Very Hungry Caterpillar",
+     "author": "Eric Carle",
+     "isbn": "9780399226908",
+     "src": [
+      "https://openlibrary.org/isbn/9780399226908"
+     ]
+    }
    ]
   },
   "k-nowords": {
    "3 to 5": [
-    "The Lion & the Mouse"
+    {
+     "title": "The Lion & the Mouse",
+     "author": "Jerry Pinkney",
+     "isbn": "9780316013567",
+     "src": [
+      "https://openlibrary.org/isbn/9780316013567"
+     ]
+    }
    ]
   },
   "k-kind": {
    "3 to 5": [
-    "Giraffes Can't Dance",
-    "How the Grinch Stole Christmas!",
-    "The Lion & the Mouse"
+    {
+     "title": "Giraffes Can't Dance",
+     "author": "Giles Andreae",
+     "isbn": "9781841215655",
+     "src": [
+      "https://openlibrary.org/isbn/9781841215655"
+     ]
+    },
+    {
+     "title": "How the Grinch Stole Christmas!",
+     "author": "Dr. Seuss",
+     "isbn": "9780394800790",
+     "src": [
+      "https://openlibrary.org/isbn/9780394800790"
+     ]
+    },
+    {
+     "title": "The Lion & the Mouse",
+     "author": "Jerry Pinkney",
+     "isbn": "9780316013567",
+     "src": [
+      "https://openlibrary.org/isbn/9780316013567"
+     ]
+    }
    ]
   },
   "k-feeling": {
    "3 to 5": [
-    "Giraffes Can't Dance",
-    "How the Grinch Stole Christmas!"
+    {
+     "title": "Giraffes Can't Dance",
+     "author": "Giles Andreae",
+     "isbn": "9781841215655",
+     "src": [
+      "https://openlibrary.org/isbn/9781841215655"
+     ]
+    },
+    {
+     "title": "How the Grinch Stole Christmas!",
+     "author": "Dr. Seuss",
+     "isbn": "9780394800790",
+     "src": [
+      "https://openlibrary.org/isbn/9780394800790"
+     ]
+    }
    ],
    "6 to 8": [
-    "The Dot",
-    "Frog and Toad Are Friends"
+    {
+     "title": "The Dot",
+     "author": "Peter H. Reynolds",
+     "isbn": "9780763619619",
+     "src": [
+      "https://openlibrary.org/isbn/9780763619619"
+     ]
+    },
+    {
+     "title": "Frog and Toad Are Friends",
+     "author": "Arnold Lobel",
+     "isbn": "9780064440202",
+     "src": [
+      "https://openlibrary.org/isbn/9780064440202"
+     ]
+    }
    ],
    "9 to 12": [
-    "Wonder",
-    "Out of My Mind"
+    {
+     "title": "Wonder",
+     "author": "R. J. Palacio",
+     "isbn": "9780375869020",
+     "src": [
+      "https://openlibrary.org/isbn/9780375869020"
+     ]
+    },
+    {
+     "title": "Out of My Mind",
+     "author": "Sharon M. Draper",
+     "isbn": "9781416971702",
+     "src": [
+      "https://openlibrary.org/isbn/9781416971702"
+     ]
+    }
    ]
   },
   "k-culture": {
    "3 to 5": [
-    "The Blue Jackal (Karadi Tales)"
+    {
+     "title": "The Blue Jackal (Karadi Tales)",
+     "author": "Karadi Tales",
+     "isbn": "9788186838006",
+     "src": [
+      "https://openlibrary.org/isbn/9788186838006"
+     ]
+    }
    ],
    "6 to 8": [
-    "Animal Tales from India",
-    "Anansi the Spider"
+    {
+     "title": "Animal Tales from India",
+     "author": "Nikita Gill",
+     "isbn": "9781839944628",
+     "src": [
+      "https://openlibrary.org/isbn/9781839944628"
+     ]
+    },
+    {
+     "title": "Anansi the Spider",
+     "author": "Gerald McDermott",
+     "isbn": "9780805003116",
+     "src": [
+      "https://openlibrary.org/isbn/9780805003116"
+     ]
+    }
    ],
    "9 to 12": [
-    "The Puffin History of India, Volume 1",
-    "The Magic Drum and Other Favourite Stories",
-    "Panchatantra (Puffin Classics)"
+    {
+     "title": "The Puffin History of India, Volume 1",
+     "author": "Roshen Dalal",
+     "isbn": "9780143432029",
+     "src": [
+      "https://openlibrary.org/isbn/9780143432029"
+     ]
+    },
+    {
+     "title": "The Magic Drum and Other Favourite Stories",
+     "author": "Sudha Murty",
+     "isbn": "9780143333630",
+     "src": [
+      "https://openlibrary.org/isbn/9780143333630"
+     ]
+    },
+    {
+     "title": "Panchatantra (Puffin Classics)",
+     "author": "Vishnu Sharma, translated by Rohini Chowdhury"
+    }
    ]
   },
   "k-true": {
    "6 to 8": [
-    "Rosa",
-    "Henry's Freedom Box"
+    {
+     "title": "Rosa",
+     "author": "Nikki Giovanni",
+     "isbn": "9780312376024",
+     "src": [
+      "https://openlibrary.org/isbn/9780312376024"
+     ]
+    },
+    {
+     "title": "Henry's Freedom Box",
+     "author": "Ellen Levine",
+     "isbn": "9780439777339",
+     "src": [
+      "https://openlibrary.org/isbn/9780439777339"
+     ]
+    }
    ]
   },
   "k-past": {
    "6 to 8": [
-    "Henry's Freedom Box"
+    {
+     "title": "Henry's Freedom Box",
+     "author": "Ellen Levine",
+     "isbn": "9780439777339",
+     "src": [
+      "https://openlibrary.org/isbn/9780439777339"
+     ]
+    }
    ]
   },
   "k-own": {
    "6 to 8": [
-    "Today I Will Fly!",
-    "Frog and Toad Are Friends",
-    "Nate the Great"
+    {
+     "title": "Today I Will Fly!",
+     "author": "Mo Willems",
+     "isbn": "9781423102953",
+     "src": [
+      "https://openlibrary.org/isbn/9781423102953"
+     ]
+    },
+    {
+     "title": "Frog and Toad Are Friends",
+     "author": "Arnold Lobel",
+     "isbn": "9780064440202",
+     "src": [
+      "https://openlibrary.org/isbn/9780064440202"
+     ]
+    },
+    {
+     "title": "Nate the Great",
+     "author": "Marjorie Weinman Sharmat",
+     "isbn": "9780440461265",
+     "src": [
+      "https://openlibrary.org/isbn/9780440461265"
+     ]
+    }
    ]
   },
   "k-chapter": {
    "6 to 8": [
-    "My Father's Dragon",
-    "The Boxcar Children"
+    {
+     "title": "My Father's Dragon",
+     "author": "Ruth Stiles Gannett",
+     "isbn": "9780394914381",
+     "src": [
+      "https://openlibrary.org/isbn/9780394914381"
+     ]
+    },
+    {
+     "title": "The Boxcar Children",
+     "author": "Gertrude Chandler Warner",
+     "isbn": "9780590426909",
+     "src": [
+      "https://openlibrary.org/isbn/9780590426909"
+     ]
+    }
    ]
   },
   "k-poems": {
    "6 to 8": [
-    "Where the Sidewalk Ends"
+    {
+     "title": "Where the Sidewalk Ends",
+     "author": "Shel Silverstein",
+     "isbn": "9780060256678",
+     "src": [
+      "https://openlibrary.org/isbn/9780060256678"
+     ]
+    }
    ]
   },
   "k-family": {
    "6 to 8": [
-    "The Boxcar Children"
+    {
+     "title": "The Boxcar Children",
+     "author": "Gertrude Chandler Warner",
+     "isbn": "9780590426909",
+     "src": [
+      "https://openlibrary.org/isbn/9780590426909"
+     ]
+    }
    ],
    "9 to 12": [
-    "Number the Stars"
+    {
+     "title": "Number the Stars",
+     "author": "Lois Lowry",
+     "isbn": "9780547577098",
+     "src": [
+      "https://openlibrary.org/isbn/9780547577098"
+     ]
+    }
    ]
   },
   "k-prize": {
    "6 to 8": [
-    "Anansi the Spider"
+    {
+     "title": "Anansi the Spider",
+     "author": "Gerald McDermott",
+     "isbn": "9780805003116",
+     "src": [
+      "https://openlibrary.org/isbn/9780805003116"
+     ]
+    }
    ],
    "9 to 12": [
-    "Number the Stars"
+    {
+     "title": "Number the Stars",
+     "author": "Lois Lowry",
+     "isbn": "9780547577098",
+     "src": [
+      "https://openlibrary.org/isbn/9780547577098"
+     ]
+    }
    ]
   },
   "k-grow": {
    "9 to 12": [
-    "Brown Girl Dreaming",
-    "Wonder"
+    {
+     "title": "Brown Girl Dreaming",
+     "author": "Jacqueline Woodson",
+     "isbn": "9780147515827",
+     "src": [
+      "https://openlibrary.org/isbn/9780147515827"
+     ]
+    },
+    {
+     "title": "Wonder",
+     "author": "R. J. Palacio",
+     "isbn": "9780375869020",
+     "src": [
+      "https://openlibrary.org/isbn/9780375869020"
+     ]
+    }
    ]
   },
   "k-series": {
    "9 to 12": [
-    "The Lightning Thief",
-    "The Lion, the Witch and the Wardrobe"
+    {
+     "title": "The Lightning Thief",
+     "author": "Rick Riordan",
+     "isbn": "9780786838653",
+     "src": [
+      "https://openlibrary.org/isbn/9780786838653"
+     ]
+    },
+    {
+     "title": "The Lion, the Witch and the Wardrobe",
+     "author": "C. S. Lewis",
+     "isbn": "9780064404990",
+     "src": [
+      "https://openlibrary.org/isbn/9780064404990"
+     ]
+    }
    ]
   }
  },

@@ -186,6 +186,16 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // One document per anonymous id, created when that reader confirms a challenge. It makes the "started" count one per device.
+    match /starters/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create: if signedIn() && request.auth.uid == uid
+        && onlyKeys(['createdAt'])
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
     // Anonymous totals: public to read. Created once with zeros, then each update raises exactly one counter by 1.
     match /stats/totals {
       allow read: if true;
@@ -197,7 +207,9 @@ service cloud.firestore {
         && request.resource.data.finished == 0;
       allow update: if signedIn() && (
         (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['started'])
-          && request.resource.data.started == resource.data.started + 1)
+          && request.resource.data.started == resource.data.started + 1
+          && !exists(/databases/$(database)/documents/starters/$(request.auth.uid))
+          && existsAfter(/databases/$(database)/documents/starters/$(request.auth.uid)))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmed'])
           && request.resource.data.confirmed == resource.data.confirmed + 1)
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['finished'])
