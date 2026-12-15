@@ -555,6 +555,46 @@
     "note": "",
     "advanced": false,
     "band": "9-12"
+   },
+   {
+    "id": "k-space",
+    "name": "A space adventure",
+    "short": "A space adventure",
+    "icon": "rocket-launch",
+    "color": "#118ab2",
+    "note": "",
+    "advanced": false,
+    "band": "6-8"
+   },
+   {
+    "id": "k-map",
+    "name": "A map in the book",
+    "short": "A map in the book",
+    "icon": "map-trifold",
+    "color": "#8338ec",
+    "note": "",
+    "advanced": false,
+    "band": "6-8"
+   },
+   {
+    "id": "k-fairy",
+    "name": "A fairy tale",
+    "short": "A fairy tale",
+    "icon": "crown",
+    "color": "#e76f51",
+    "note": "",
+    "advanced": false,
+    "band": "3-5"
+   },
+   {
+    "id": "k-mystery",
+    "name": "A mystery",
+    "short": "A mystery",
+    "icon": "magnifying-glass",
+    "color": "#264653",
+    "note": "",
+    "advanced": false,
+    "band": "9-12"
    }
   ],
   "legacy": [
@@ -639,7 +679,9 @@
    "63",
    "64",
    "71",
-   "42"
+   "42",
+   "94",
+   "95"
   ],
   "moods": [
    "27",

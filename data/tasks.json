@@ -1178,6 +1178,40 @@
    ],
    "blog": true,
    "kind": "specific"
+  },
+  {
+   "id": "94",
+   "name": "A book by a writer from the Middle East",
+   "short": "Middle East",
+   "icon": "globe-hemisphere-east",
+   "note": "Novels, memoirs and poems from writers born or raised across the Middle East. Translated books count too.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 1
+   },
+   "q": "Middle Eastern authors",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific"
+  },
+  {
+   "id": "95",
+   "name": "A book set in Japan or Korea",
+   "short": "Japan or Korea",
+   "icon": "globe-hemisphere-east",
+   "note": "Any book where the story takes place in Japan or Korea, in any period. It can be fiction or nonfiction.",
+   "advanced": false,
+   "tags": {
+    "likes": [],
+    "ways": [],
+    "stretch": 0
+   },
+   "q": "novels set in Japan or Korea",
+   "suggest": [],
+   "blog": false,
+   "kind": "specific"
   }
  ]
 }
