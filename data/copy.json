@@ -77,7 +77,9 @@
    "line": "Twelve picture book and read-aloud tasks to share with children."
   },
   "unit": "tasks",
-  "start": "Start this challenge"
+  "start": "Start this challenge",
+  "fromList": "Start from a list",
+  "pickNumber": "Or pick a number and choose every task"
  },
  "make": {
   "title": "Build my own",

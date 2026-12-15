@@ -922,3 +922,6 @@ body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes{flex-wrap:nowrap;over
 body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes button{padding:6px 11px;font-size:12px}
 .lw:not(.lfull) .slink.ofl{margin:0 16px 6px;font-size:12px}
 .ownq{margin:-4px 16px 12px;font:600 19px Newsreader,serif;color:var(--ink)}
+.szh{margin:18px 16px 8px;font:700 13px Newsreader,serif;letter-spacing:.12em;text-transform:uppercase;color:#8a8574}
+.szn{display:flex;gap:8px;margin:0 14px}.szn button{flex:1;border-radius:14px;padding:14px 0;font:700 26px Newsreader,serif;color:var(--ink);border:2px solid transparent}.szn button.on{border-color:var(--ink)}
+.sznl{margin:8px 16px 4px;font-size:15px;color:#4a463f}
