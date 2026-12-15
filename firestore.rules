@@ -198,6 +198,28 @@ service cloud.firestore {
     }
 
     // Anonymous totals: public to read. Created once with zeros, then each update raises exactly one counter by 1.
+    // Per-task reader counts, written by the taskCounts function (admin SDK bypasses rules).
+    match /stats/taskCounts {
+      allow read: if true;
+      allow write: if false;
+    }
+    // "Tell me when this is announced". Write only; the commitNotify function reads and marks notified.
+    match /commitWatch/{id} {
+      allow read, update, delete: if false;
+      allow create: if signedIn()
+        && onlyKeys(['uid', 'taskId', 'email', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'taskId', 'email', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && isStr(request.resource.data.taskId, 12)
+        && request.resource.data.email is string
+        && request.resource.data.email.size() < 200
+        && request.resource.data.email.matches('.*@.*')
+        && request.resource.data.createdAt == request.time;
+    }
+    // Written by Riku (console/admin) only.
+    match /commitWinners/{taskId} {
+      allow read, write: if false;
+    }
     match /stats/totals {
       allow read: if true;
       allow create: if signedIn()
