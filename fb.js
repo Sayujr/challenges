@@ -115,6 +115,7 @@ api.suggest=async function(taskId,text){await api.anon();await addDoc(collection
 api.proposeTask=async function(text,kind){await api.anon();await addDoc(collection(db,'taskProposals'),{kind:String(kind||'custom').slice(0,12),text:String(text).slice(0,80),status:'pending',createdAt:serverTimestamp()})};
 api.subscribe=async function(email,source){await api.anon();await addDoc(collection(db,'subscribers'),{email:email,createdAt:serverTimestamp(),source:source})};
 
+api.taskCounts=async function(){try{var s=await getDoc(doc(db,'stats','taskCounts'));return s.exists()?s.data():null}catch(e){return null}};
 api.stats=async function(){var s=await getDoc(doc(db,'stats','totals'));return s.exists()?s.data():null};
 api.stat=async function(field){
   await api.anon();var ref=doc(db,'stats','totals');

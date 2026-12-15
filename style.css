@@ -869,3 +869,21 @@ body:not(.kidsmode):not(.teenmode) .tile.hasc .spn>span{margin-right:3cqw}
 .rkown{display:block;width:100%;margin-top:8px;background:#efe8db;color:var(--ink);border:0;border-radius:99px;padding:13px;font:700 14px Inter}
 .inv .bt2[data-act=buildown]{margin-top:8px}
 .rwrw{padding:0 14px 12px}
+
+/* task library: tabs, advanced add-ons, end links */
+.libtabs{display:flex;gap:6px;margin:4px 16px 12px;padding:5px;background:#f1ebe0;border-radius:99px}
+.libtabs button{flex:1;font:700 14px Inter;padding:11px 8px;border-radius:99px;color:var(--ink)}
+.libtabs button.on{background:#fff;box-shadow:0 1px 3px #0002}
+.libtabs button.adv.on{background:#1d1b19;color:var(--gold);box-shadow:0 0 0 2px #c9a24a}
+.advpane,.advcard{margin:14px 14px 0;padding:18px 14px 8px;border-radius:24px;background:linear-gradient(160deg,#2b2520,#1d1b19);color:#fff}
+.advpane h3,.advcard h3{font:700 24px 'Fraunces',Georgia,serif;color:var(--gold);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.advpane p,.advcard p{font:500 14.5px/1.4 Inter;margin:0 0 14px;color:#f3ead8}
+.advpane .lib{margin:0 0 9px;width:100%;background:#2b2520;border:1.5px solid #c9a24a;color:#fff}
+.advpane .lib .ic{background:#3a332b;color:var(--gold)}
+.advpane .lib.on{background:#3d352a}
+.advpane .lib .tog{border-color:var(--gold);color:var(--gold);background:transparent}
+.advpane .lib.on .tog{background:var(--gold);color:#1d1b19}
+.advcard{padding-bottom:18px;border:1.5px solid #c9a24a;margin-top:18px}
+.advcard button{background:var(--gold);color:#1d1b19;font:700 15px Inter;padding:12px 18px;border-radius:99px}
+.kidsline{margin:18px 16px 110px;font:500 14.5px/1.4 Inter;color:#5a5148}
+.kidsline a{color:var(--red);font-weight:700;text-decoration:underline}
