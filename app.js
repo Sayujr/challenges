@@ -777,6 +777,7 @@ function cardCell(s,c,i,P,compact){
  if(b){o.k='book';o.tick=1;var nbx=bonusCount(b);if(nbx){o.badge='\u00d7'+(nbx+1);o.badgeCls='bx'}o.icon=x.icon;o.label=x.short;o.title=b.title;o.cover=b.cover?coverUrl(b.cover,'M'):'';if(!cardStatic)o.attrs+=sbAttr(b,1)}
  else if(c.type!=='adv'){o.k='open';o.icon=x.icon}
  if(s.kind==='kids'&&x.color)o.col=x.color;
+ if(s.firstUp===c.id&&firstUpOf(s)&&!b)o.corner='<span class="fup">'+esc(t('sh.firstUp'))+'</span>';
  if(x.commit&&!b&&bs==='none'){var rdy=commitReady(c.id);o.corner='<span class="cm'+(rdy?' rdy':'')+'" title="'+esc(rdy?t('commit.bell'):t('commit.waiting'))+'">'+icb(rdy?'bell-ringing':'hourglass')+(rdy?'<u></u>':'')+'</span>'}
  if(bs==='want'||bs==='reading'){o.st=bs;o.spine=s.books[c.id].title;if(c.type==='adv'){o.icon=x.icon;o.label=x.short}
   var sbk=s.books[c.id];if(!cardStatic&&sbk.col&&sbk.cover&&s.kind!=='kids'&&s.kind!=='teen'){o.cls=(o.cls||'')+' hasc';o.attrs+=' style="'+esc(spineVars(sbk))+'"'}}
@@ -1020,6 +1021,18 @@ function sPrint(){
  inn+='</ul><div class="pr-foot">'+esc(t('print.footer'))+'</div>';
  h+=frameHtml(inn,frameKind())+'</div><div class="noprint"><button class="cta" data-act="doprint">'+esc(t('print.button'))+'</button></div>';
  return h;
+}
+/* where this challenge came from, for the share join line: {o:owner, l:link, n:the name it was created with} */
+function joinOrigin(s){
+ if(!s)return null;
+ if(s.jf&&s.jf.o)return s.jf;
+ if(s.lib&&s.jn)return {o:s.jn,l:location.origin+location.pathname+'#/library-challenges/'+s.lib,n:s.name};
+ return null;
+}
+/* the book the reader chose to start with: a marker on the task, the book itself is that task's main pick */
+function firstUpOf(s){
+ var id=s&&s.firstUp,b=id&&s.books&&s.books[id];
+ return b&&b.title&&tk(id)&&bookStatus(id,s)!=='done'?{id:id,b:b}:null;
 }
 function sShare(){
  var link=buildLink(st,true);
@@ -1629,6 +1642,7 @@ function joinFlow(p){
  function mk(){
   var s=mkState(kind,{main:p.m,adv:p.a||[],own:ownFor((p.m||[]).concat(p.a||[])),name:p.y?null:(p.n||(kind==='friend'?t('names.friend',{owner:p.o||t('names.anonOwner')}):null))});
   if(libId){s.lib=libId;s.jn=p.o||''}
+  if(p.o){var q=Object.assign({},p);q.d={};s.jf={o:p.o,l:libId?location.origin+location.pathname+'#/library-challenges/'+libId:location.origin+location.pathname+'#/join/'+b64e(q),n:s.name}}
   return s;
  }
  var ex=findJoined(p,libId);
@@ -2276,7 +2290,8 @@ function bonusCount(b){return (b.more||[]).filter(function(m){return m.status===
 function profRow(e){
  var chips=e.tasks.length?e.tasks.map(function(id){return '<span class="tk">'+esc(taskShort(id))+'</span>'}).join(''):'<span class="tk no">'+esc(t('wtr.noTask'))+'</span><button class="sm" data-act="atbook" data-k="'+esc(e.key)+'">'+esc(t('wtr.addToTask'))+'</button>';
  var ni=e.isbn?'':'<div class="ni">'+esc(t('wtr.noIsbnBook'))+'<div class="bs"><button data-act="isbned" data-k="'+esc(e.key)+'">'+esc(t('wtr.pickEdition'))+'</button><button data-act="isbntype" data-k="'+esc(e.key)+'">'+esc(t('wtr.typeIsbn'))+'</button></div></div>';
- return '<div class="prow"><div class="obi pi">'+(e.cover?'<img alt="" loading="lazy" src="'+coverUrl(e.cover,'M')+'" onerror="this.remove()">':'<span class="nc2">'+esc(e.title)+'</span>')+'</div><div class="pr1"><b>'+esc(e.title)+'</b><span class="pa">'+esc(e.author||t('add.unknownAuthor'))+'</span><div>'+chips+'</div>'+ni+'</div></div>';
+ var fu=st&&firstUpOf(st),fuTag=fu&&e.tasks.indexOf(fu.id)>=0&&sameBk(e,fu.b)?'<span class="tk fup2">'+esc(t('sh.firstUp'))+'</span>':'';
+ return '<div class="prow"><div class="obi pi">'+(e.cover?'<img alt="" loading="lazy" src="'+coverUrl(e.cover,'M')+'" onerror="this.remove()">':'<span class="nc2">'+esc(e.title)+'</span>')+'</div><div class="pr1"><b>'+esc(e.title)+'</b><span class="pa">'+esc(e.author||t('add.unknownAuthor'))+'</span><div>'+fuTag+chips+'</div>'+ni+'</div></div>';
 }
 function sProfile(){
  var list=profBooks(),w=wider(),h=top(t('wtr.profileTitle'),'#/card',null,true);
