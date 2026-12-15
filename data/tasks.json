@@ -1382,7 +1382,7 @@
    "id": "100",
    "name": "A book from a prize shortlist or winners list",
    "short": "Prize shortlist",
-   "icon": "medal",
+   "icon": "list-star",
    "note": "Pick any shortlist or winners list you like, then read one book from it.",
    "advanced": false,
    "tags": {
@@ -1812,7 +1812,7 @@
    "id": "122",
    "name": "A Goodreads Choice 2026 winner",
    "short": "Goodreads Choice 2026",
-   "icon": "trophy",
+   "icon": "thumbs-up",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1831,7 +1831,7 @@
    "id": "123",
    "name": "A Booker Prize winner",
    "short": "Booker winner",
-   "icon": "trophy",
+   "icon": "bookmarks",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1850,7 +1850,7 @@
    "id": "124",
    "name": "A Pulitzer Prize winner",
    "short": "Pulitzer winner",
-   "icon": "trophy",
+   "icon": "article-ny-times",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1869,7 +1869,7 @@
    "id": "125",
    "name": "An International Booker winner",
    "short": "Intl Booker winner",
-   "icon": "trophy",
+   "icon": "globe-stand",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1888,7 +1888,7 @@
    "id": "126",
    "name": "A Women's Prize winner",
    "short": "Women's Prize winner",
-   "icon": "trophy",
+   "icon": "flower",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1907,7 +1907,7 @@
    "id": "127",
    "name": "A JCB Prize winner",
    "short": "JCB winner",
-   "icon": "trophy",
+   "icon": "flower-tulip",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1926,7 +1926,7 @@
    "id": "128",
    "name": "A Mirage Awards winner",
    "short": "Mirage winner",
-   "icon": "trophy",
+   "icon": "seal-check",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1945,7 +1945,7 @@
    "id": "129",
    "name": "A Pulitzer Prize winner in nonfiction",
    "short": "Pulitzer nonfiction",
-   "icon": "trophy",
+   "icon": "article-ny-times",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1965,7 +1965,7 @@
    "id": "130",
    "name": "A Royal Society science book prize winner",
    "short": "Royal Society winner",
-   "icon": "trophy",
+   "icon": "microscope",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -1985,7 +1985,7 @@
    "id": "131",
    "name": "A nonfiction prize winner",
    "short": "Nonfiction prize winner",
-   "icon": "trophy",
+   "icon": "certificate",
    "note": "A past winner. Choose any year you like.",
    "advanced": false,
    "tags": {
@@ -2005,7 +2005,7 @@
    "id": "132",
    "name": "Commit to reading the 2027 International Booker winner when it comes out",
    "short": "2027 Intl Booker",
-   "icon": "trophy",
+   "icon": "globe-stand",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2029,7 +2029,7 @@
    "id": "133",
    "name": "Commit to reading the 2027 Pulitzer fiction winner when it comes out",
    "short": "2027 Pulitzer",
-   "icon": "trophy",
+   "icon": "article-ny-times",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2053,7 +2053,7 @@
    "id": "134",
    "name": "Commit to reading the 2027 Pulitzer nonfiction winner when it comes out",
    "short": "2027 Pulitzer nonfiction",
-   "icon": "trophy",
+   "icon": "article-ny-times",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2078,7 +2078,7 @@
    "id": "135",
    "name": "Commit to reading the 2027 Women's Prize winner when it comes out",
    "short": "2027 Women's Prize",
-   "icon": "trophy",
+   "icon": "flower",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2102,7 +2102,7 @@
    "id": "136",
    "name": "Commit to reading the 2027 Women's Prize for Non-Fiction winner when it comes out",
    "short": "2027 Women's Nonfiction",
-   "icon": "trophy",
+   "icon": "flower",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2127,7 +2127,7 @@
    "id": "137",
    "name": "Commit to reading the 2027 Hugo novel winner when it comes out",
    "short": "2027 Hugo",
-   "icon": "trophy",
+   "icon": "planet",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2175,7 +2175,7 @@
    "id": "139",
    "name": "Commit to reading the 2027 Booker winner when it comes out",
    "short": "2027 Booker",
-   "icon": "trophy",
+   "icon": "bookmarks",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2199,7 +2199,7 @@
    "id": "140",
    "name": "Commit to reading the 2027 National Book Award fiction winner when it comes out",
    "short": "2027 Natl Book Award",
-   "icon": "trophy",
+   "icon": "seal",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2223,7 +2223,7 @@
    "id": "141",
    "name": "Commit to reading the 2027 JCB Prize winner when it comes out",
    "short": "2027 JCB",
-   "icon": "trophy",
+   "icon": "flower-tulip",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2247,7 +2247,7 @@
    "id": "142",
    "name": "Commit to reading the Goodreads Choice 2027 winner when it comes out",
    "short": "Goodreads Choice 2027",
-   "icon": "trophy",
+   "icon": "thumbs-up",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2271,7 +2271,7 @@
    "id": "143",
    "name": "Commit to reading the Goodreads Choice 2027 nonfiction winner when it comes out",
    "short": "Goodreads 2027 nonfiction",
-   "icon": "trophy",
+   "icon": "thumbs-up",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2296,7 +2296,7 @@
    "id": "144",
    "name": "Commit to reading a Mirage Awards 2027 winner when it comes out",
    "short": "Mirage Awards 2027",
-   "icon": "trophy",
+   "icon": "seal-check",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
