@@ -990,3 +990,10 @@ body.teenmode .shsw2{font:700 11.5px "Space Mono",monospace;color:var(--zk)}body
 body.teenmode .shphoto{border:2.5px solid var(--zk);border-radius:0;box-shadow:3px 3px 0 var(--zk);background:#fff;font-family:"Space Grotesk",sans-serif}body.teenmode .shphoto>i{color:var(--zk)}body.teenmode .shphoto small,body.teenmode .shphoto b{font-family:"Space Grotesk",sans-serif;color:#333}
 body.teenmode .shsth{font:700 12px "Space Mono",monospace;text-transform:uppercase;color:var(--zk);margin:14px 0 8px}
 body.teenmode .shstl2 button:nth-child(4n+1){background:var(--zy)}body.teenmode .shstl2 button:nth-child(4n+2){background:var(--zp)}body.teenmode .shstl2 button:nth-child(4n+3){background:var(--zg)}body.teenmode .shstl2 button{border-radius:0;box-shadow:3px 3px 0 var(--zk)}body.teenmode .shstl2 button.on{outline:3px solid var(--zk);outline-offset:2px}
+
+.sitebar .bi .lk{display:flex;align-items:center;flex:none;color:#e9e4da;font-size:18px;line-height:1}.sitebar .bi .lk:hover{color:var(--gold)}
+.sitebar nav a.lk{font-size:18px}
+body.kidsmode .sitebar nav a.lk{color:var(--kn)}body.teenmode .sitebar nav a.lk{color:var(--zy)}
+@media (max-width:420px){.sitebar nav a.lk{font-size:16px}}
+.sfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:28px 16px 0;padding:18px 0 22px;border-top:1px solid var(--line);font:600 13px Inter;color:var(--mute)}
+.sfoot a{color:var(--mute);text-decoration:none}.sfoot a:hover{text-decoration:underline}.sfoot .al{display:inline-flex;align-items:center;gap:6px;color:var(--red)}
