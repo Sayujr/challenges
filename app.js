@@ -457,10 +457,10 @@ function sSizes(){
  h+='<h3 class="szh">'+esc(t('sizes.fromList'))+'</h3>';
  ['mirage','12','6'].forEach(function(k){
   var c=CH[k],n=c.main.length,sp=previewGrid(k),on=sizeSel===k;
-  h+='<button class="sz'+(on?' on':'')+'" style="background:'+SZBG[k]+'" data-act="size" data-k="'+k+'" aria-pressed="'+on+'"><div class="big">'+n+'</div><div style="flex:1"><h4>'+esc(t('sizes.'+k+'.label'))+'</h4><p>'+esc(t('sizes.'+k+'.line'))+'</p><div class="szp">'+sp+'</div></div></button>';
+  h+='<button class="sz'+(on?' on':'')+'" style="background:'+SZBG[k]+'" data-act="size" data-k="'+k+'" aria-pressed="'+on+'"><div class="big">'+n+'</div><div style="flex:1">'+(k==='mirage'?'<span class="szhard">'+esc(t('sizes.hardTag'))+'</span>':'')+'<h4>'+esc(t('sizes.'+k+'.label'))+'</h4><p>'+esc(t('sizes.'+k+'.line'))+'</p><div class="szp">'+sp+'</div></div></button>';
  });
  h+='<h3 class="szh">'+esc(t('sizes.pickNumber'))+'</h3><div class="szn">';
- ['6','9','12','15','21'].forEach(function(k){var on=num&&ownSel===Number(k);h+='<button class="'+(on?'on':'')+'" style="background:'+(SZBG[k]||'#fff7e6')+'" data-act="ownsz" data-k="'+k+'" aria-pressed="'+on+'">'+k+'</button>'});
+ ['6','9','12','15','21'].forEach(function(k){var on=num&&ownSel===Number(k);h+='<button class="'+(on?'on':'')+'" style="background:'+(SZBG[k]||'#fff7e6')+'" data-act="ownsz" data-k="'+k+'" aria-pressed="'+on+'">'+k+((k==='6'||k==='15')?'<span class="sztag">'+esc(t('own.tag'+k))+'</span>':'')+'</button>'});
  h+='</div>'+(num?'<p class="sznl">'+esc(t('own.line'+ownSel))+'</p>':'');
  return h+'<button class="cta" data-act="'+(num?(ed?'ownnext':'ownstart'):'startsize')+'">'+esc(num?t('own.next'):t(ed?'draft.apply':'sizes.start'))+'</button>';
 }

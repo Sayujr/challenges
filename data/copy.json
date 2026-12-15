@@ -79,7 +79,8 @@
   "unit": "tasks",
   "start": "Start this challenge",
   "fromList": "Start from a list",
-  "pickNumber": "Or pick a number and choose every task"
+  "pickNumber": "Or pick a number and choose every task",
+  "hardTag": "Hard mode"
  },
  "make": {
   "title": "Build my own",
@@ -145,8 +146,8 @@
   "ownCount": "{done} of {total} chosen",
   "needSize": "Choose {n} tasks",
   "tabAdult": "Tasks",
-  "tabAdv": "Advanced add-ons",
-  "advTitle": "Advanced add-ons",
+  "tabAdv": "Advanced",
+  "advTitle": "Advanced",
   "advLine": "Harder reads for readers who want a stretch. They go in their own block, beside your main list.",
   "advCardLine": "Harder reads, kept apart from your main list. Add a few if you want a stretch.",
   "advBtn": "See advanced add-ons",
@@ -714,13 +715,15 @@
   "mine": "My own tasks",
   "added": "Your task is added.",
   "15": "15 tasks",
-  "line6": "A gentle start",
-  "line9": "A little more each season",
-  "line12": "One a month",
-  "line15": "A fuller year",
-  "line21": "For keen readers",
+  "line6": "Six tasks to open six new doors this year.",
+  "line9": "Two or three tasks each season.",
+  "line12": "One task for every month of the year. Ready for this one?",
+  "line15": "A step past one a month, for readers who like a push.",
+  "line21": "For readers going all in this year.",
   "firstTitle": "Build my own",
-  "question": "How many tasks do you want this year?"
+  "question": "How many tasks do you want this year?",
+  "tag6": "Starter",
+  "tag15": "Our pick"
  },
  "teen": {
   "switchTitle": "Switch to the Teen and YA challenge?",
