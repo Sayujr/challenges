@@ -949,3 +949,4 @@ body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes button{padding:6px 11
 .shsth{margin:12px 0 8px;font:800 12.5px Inter}.shstl{display:flex;gap:8px}.shstl button{flex:1;aspect-ratio:1;max-width:64px;border-radius:14px;background:#f1e8d6;font-size:27px;color:var(--red);display:flex;align-items:center;justify-content:center}.shnote{margin:6px 0 4px;font:500 13px/1.4 Inter;color:#5d584f}
 .shback{display:inline-flex;align-items:center;gap:5px;font:700 13px Inter;color:#6b665f;margin-bottom:4px;padding:4px 0}
 .shsheet{max-height:86svh;overflow:auto}.shsheet .cta{margin:12px 0 0;width:100%}
+.shrow{display:flex;gap:10px;align-items:center;margin:2px 18px 12px}.shgr{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:99px;background:#efe8db;font:700 15px Inter;color:var(--ink)}.shgr i{font-size:20px}.shrow .shmb{flex:none;background:none;border:1.5px solid #e3d9c4;border-radius:99px;padding:12px 18px}
