@@ -863,11 +863,11 @@
     "advanced": false
    },
    {
-    "id": "t-friend",
-    "name": "A book a friend recommends",
-    "short": "Friend's pick",
-    "icon": "chat-circle-text",
-    "q": "friend recommended",
+    "id": "t-sports-team",
+    "name": "A book with a sports team",
+    "short": "Sports team",
+    "icon": "basketball",
+    "q": "sports team",
     "note": "",
     "advanced": false
    },

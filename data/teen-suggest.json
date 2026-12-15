@@ -528,5 +528,88 @@
     "https://www.goodreads.com/book/isbn/9780142415436"
    ]
   }
+ ],
+ "t-sports-team": [
+  {
+   "title": "Rez Ball",
+   "author": "Byron Graves",
+   "isbn": "9780063160378",
+   "reason": "William C. Morris YA Debut Award winner 2024 (ALA)",
+   "fit": "A Red Lake Reservation high school basketball player leads his team to honor his late brother's legacy.",
+   "age": "Heartdrum / HarperCollins; retailers list ages 13-17",
+   "src": [
+    "https://www.ala.org/news/2011/11/rez-ball-wins-2024-william-c-morris-award",
+    "https://www.tatteredcover.com/products/9780063160378",
+    "https://sites.google.com/sjsu.edu/youngadultlibrarycollection/rez-ball"
+   ]
+  },
+  {
+   "title": "Check, Please! Book 1: #Hockey",
+   "author": "Ngozi Ukazu",
+   "isbn": "9781250177964",
+   "reason": "Goodreads about 4.2 from about 28,000 ratings (secondhand snapshot); 2019 Morris Debut finalist (ALA); Harvey Award",
+   "fit": "Former figure skater Bitty joins the Samwell University men's hockey team and the team is the heart of the story.",
+   "age": "First Second; one library listing says 14+, another calls it middle grade (mixed)",
+   "src": [
+    "https://www.ala.org/awardsgrants/check-please-hockey",
+    "https://en.wikipedia.org/wiki/Ngozi_Ukazu",
+    "https://www.goodreads.com/author/show/7238562"
+   ]
+  },
+  {
+   "title": "Boy21",
+   "author": "Matthew Quick",
+   "isbn": "9780316193146",
+   "reason": "Goodreads about 3.94 from about 10,900 ratings (secondhand mirror, Goodreads page itself not readable); no award",
+   "fit": "Finley's high school basketball team is where he builds a friendship with the new star who calls himself Boy21.",
+   "age": "Little, Brown, Teen & Young Adult; Common Sense Media 12+, publisher ages 12-17",
+   "src": [
+    "https://www.hachettebookgroup.com/titles/matthew-quick/boy21/9780316193146/",
+    "https://www.commonsensemedia.org/book-reviews/boy21",
+    "https://www.goodreads.com/book/show/11138172"
+   ]
+  }
+ ],
+ "t-work": [
+  {
+   "title": "Concrete Rose",
+   "author": "Angie Thomas",
+   "isbn": "9780062846716",
+   "reason": "4.4 from 70,600 readers; Printz Honor 2022, Carnegie Medal longlist",
+   "fit": "Mav quits selling drugs and takes a job at the local grocer while money stays tight (library review).",
+   "age": "Young adult, ages 13-18 (Kirkus Reviews); Balzer + Bray / HarperCollins",
+   "src": [
+    "https://haverhillpl.org/concrete-rose-by-angie-thomas/",
+    "https://www.kirkusreviews.com/book-reviews/angie-thomas/concrete-rose/",
+    "https://en.wikipedia.org/wiki/Concrete_Rose_(novel)",
+    "https://www.goodreads.com/book/isbn/9780062846716"
+   ]
+  },
+  {
+   "title": "The Boy in the Black Suit",
+   "author": "Jason Reynolds",
+   "isbn": "9781442459519",
+   "reason": "4.0 from 9,200 readers; Coretta Scott King Author Honor 2016, YALSA Best Fiction for Young Adults",
+   "fit": "After his mother dies, 17-year-old Matt takes a job at a funeral home and helps support himself and his father.",
+   "age": "Young adult, ages 11-18 (Kirkus Reviews); Atheneum / Simon & Schuster",
+   "src": [
+    "https://www.kirkusreviews.com/book-reviews/jason-reynolds/the-boy-in-the-black-suit/",
+    "https://en.wikipedia.org/wiki/The_Boy_in_the_Black_Suit",
+    "https://www.goodreads.com/book/isbn/9781442459519"
+   ]
+  },
+  {
+   "title": "Love and Other Perishable Items",
+   "author": "Laura Buzo",
+   "isbn": "9780375870002",
+   "reason": "Kirkus Best Teen Book 2013; William C. Morris Debut finalist; ALA Best Books for YA nominee (Goodreads only about 3.5, so passes on awards)",
+   "fit": "Fifteen-year-old Amelia gets her first job on the checkout at a Sydney supermarket and the story follows that working year.",
+   "age": "Knopf Books for Young Readers; ages 14 and up",
+   "src": [
+    "https://penguinrandomhouse.com/books/212879/love-and-other-perishable-items-by-laura-buzo",
+    "https://www.slj.com/story/review-love-and-other-perishable-items",
+    "https://www.readthistwice.com/book/love-and-other-perishable-items"
+   ]
+  }
  ]
 }
