@@ -144,15 +144,16 @@
   "needSize": "Choose {n} tasks"
  },
  "card": {
-  "compact": "Short names",
-  "full": "Full names",
+  "compact": "Compact",
+  "full": "Full",
   "card": "Bingo card",
   "list": "Checklist",
   "free": "Free",
   "freeFull": "Free",
   "advanced": "Advanced",
   "legendMain": "{n} tasks",
-  "legendAdv": "{n} advanced squares, each covers up to three tasks",
+  "legendAdv": "{n} advanced squares",
+  "legendAdvMore": "Each covers up to three tasks.",
   "legendFree": "Free",
   "bingoBadge": "Bingo",
   "bingoLine": "You finished a line.",
@@ -485,7 +486,7 @@
   "convertLine": "Changing the tasks makes this your own list, not the Mirage Challenge. Go ahead?",
   "convertYes": "Go ahead",
   "convertNo": "Keep the Mirage Challenge",
-  "inToast": "You are in. Your 2027 challenge is confirmed.",
+  "inToast": "You're in. Happy reading in 2027.",
   "keptLine": "These books stay on your list: {books}.",
   "keptToast": "Tasks that already have a book stay on your list."
  },
@@ -766,7 +767,7 @@
   "blog": "Email me when Riku reviews a book on my card",
   "tellJoin": "Email me when someone joins my challenge",
   "tellDone": "Email me when someone completes my challenge",
-  "saveBtn": "Save my settings"
+  "saveBtn": "Save"
  },
  "ren": {
   "link": "Rename my challenge",

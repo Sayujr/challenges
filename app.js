@@ -683,7 +683,7 @@ function sCard(){
  h+='<div class="tgl" role="group"><button data-act="compact" data-v="1" class="'+(st.compact?'on':'')+'">'+esc(t('card.compact'))+'</button><button data-act="compact" data-v="0" class="'+(st.compact?'':'on')+'">'+esc(t('card.full'))+'</button></div></div>';
  h+=frameHtml(cardBlock(st,P,st.compact),frameKind());
  var sq=P.L.cells.some(function(c){return c.type==='free'});
- h+='<div class="key"><span><b style="background:#fffaf0;border:1.5px solid #e6d8bd"></b>'+esc(t('card.legendMain',{n:P.total}))+'</span>'+(P.advTotal?'<span><b style="background:#1d1b19;border:1.5px solid #c9a24a"></b>'+esc(t('card.legendAdv',{n:P.advTotal}))+'</span>':'')+(sq?'<span><b style="background:#e9c46a"></b>'+esc(t('card.legendFree'))+'</span>':'')+'</div>';
+ h+='<div class="key"><span><b style="background:#fffaf0;border:1.5px solid #e6d8bd"></b>'+esc(t('card.legendMain',{n:P.total}))+'</span>'+(P.advTotal?'<span class="advkey" role="button" tabindex="0" onclick="this.classList.toggle(\'open\')"><b style="background:#1d1b19;border:1.5px solid #c9a24a"></b>'+esc(t('card.legendAdv',{n:P.advTotal}))+'<em class="advmore"> '+esc(t('card.legendAdvMore'))+'</em></span>':'')+(sq?'<span><b style="background:#e9c46a"></b>'+esc(t('card.legendFree'))+'</span>':'')+'</div>';
  var xl=extraLine(st);if(xl)h+='<p class="xline">'+esc(t('list.count',{done:P.md,total:P.total})+', '+xl+'.')+'</p>';
  h+=bannerHtml(P);
  h+='</div><div class="c3">';

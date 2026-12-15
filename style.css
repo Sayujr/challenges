@@ -811,3 +811,5 @@ body.kidsmode .lv span small,body.teenmode .lv span small{font-family:Inter,sans
 .lnk.rn{background:none;border:0;cursor:pointer;font-family:inherit}
 .ntmsg{margin:8px 0;font:600 13px Inter;color:#2f6b34;min-height:1em}
 .tile.adv .tl{font-size:7.4px;letter-spacing:0}
+
+.advkey{cursor:pointer;text-decoration:underline dotted}.advkey .advmore{display:none;font-style:normal}.advkey.open .advmore{display:inline}
