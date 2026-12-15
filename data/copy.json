@@ -716,7 +716,9 @@
   "line9": "A little more each season",
   "line12": "One a month",
   "line15": "A fuller year",
-  "line21": "For keen readers"
+  "line21": "For keen readers",
+  "firstTitle": "Build my own",
+  "question": "How many tasks do you want this year?"
  },
  "teen": {
   "switchTitle": "Switch to the Teen and YA challenge?",

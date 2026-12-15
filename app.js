@@ -463,9 +463,9 @@ function sSizes(){
  return h;
 }
 function sOwn(first){
- var h=top(t('own.title'),first?'#/':'#/card');
+ var h=top(t(first?'own.firstTitle':'own.title'),first?'#/':'#/card')+(first?'<p class="ownq">'+esc(t('own.question'))+'</p>':'');
  ['6','9','12','15','21'].forEach(function(k){
-  h+='<button class="sz'+(ownSel===Number(k)?' on':'')+'" style="background:'+(SZBG[k]||'#fff7e6')+'" data-act="ownsz" data-k="'+k+'" aria-pressed="'+(ownSel===Number(k))+'"><div class="big">'+k+'</div><div style="flex:1"><h4>'+esc(t('own.'+k))+'</h4><p>'+esc(t('own.line'+k))+'</p><div class="szp">'+ownGrid(Number(k))+'</div></div></button>';
+  h+='<button class="sz'+(ownSel===Number(k)?' on':'')+'" style="background:'+(SZBG[k]||'#fff7e6')+'" data-act="ownsz" data-k="'+k+'" aria-pressed="'+(ownSel===Number(k))+'"><div class="big">'+k+'</div><div style="flex:1"><h4>'+esc(t('own.'+k))+'</h4><p>'+esc(t('own.line'+k))+'</p></div></button>';
  });
  return h+'<button class="cta" data-act="'+(first?'ownstart':'ownnext')+'">'+esc(t('own.next'))+'</button>';
 }

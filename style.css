@@ -921,3 +921,4 @@ body:not(.kidsmode):not(.teenmode) .tile.hasc .spn>span{margin-right:3cqw}
 body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
 body:not(.kidsmode):not(.teenmode) .lw:not(.lfull) .themes button{padding:6px 11px;font-size:12px}
 .lw:not(.lfull) .slink.ofl{margin:0 16px 6px;font-size:12px}
+.ownq{margin:-4px 16px 12px;font:600 19px Newsreader,serif;color:var(--ink)}
