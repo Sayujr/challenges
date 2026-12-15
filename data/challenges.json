@@ -600,7 +600,7 @@
     "id": "k-picture",
     "name": "Commit to reading Riku's first picture book when it comes out",
     "short": "Riku's picture book",
-    "icon": "hourglass",
+    "icon": "book-bookmark",
     "color": "#e76f51",
     "note": "",
     "advanced": false,

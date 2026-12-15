@@ -2005,7 +2005,7 @@
    "id": "132",
    "name": "Commit to reading the 2027 International Booker winner when it comes out",
    "short": "2027 Intl Booker",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2029,7 +2029,7 @@
    "id": "133",
    "name": "Commit to reading the 2027 Pulitzer fiction winner when it comes out",
    "short": "2027 Pulitzer",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2053,7 +2053,7 @@
    "id": "134",
    "name": "Commit to reading the 2027 Pulitzer nonfiction winner when it comes out",
    "short": "2027 Pulitzer nonfiction",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2078,7 +2078,7 @@
    "id": "135",
    "name": "Commit to reading the 2027 Women's Prize winner when it comes out",
    "short": "2027 Women's Prize",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2102,7 +2102,7 @@
    "id": "136",
    "name": "Commit to reading the 2027 Women's Prize for Non-Fiction winner when it comes out",
    "short": "2027 Women's Nonfiction",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2127,7 +2127,7 @@
    "id": "137",
    "name": "Commit to reading the 2027 Hugo novel winner when it comes out",
    "short": "2027 Hugo",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2151,7 +2151,7 @@
    "id": "138",
    "name": "Commit to reading a book by the 2027 Nobel Literature winner when it is announced",
    "short": "2027 Nobel",
-   "icon": "hourglass",
+   "icon": "medal",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2175,7 +2175,7 @@
    "id": "139",
    "name": "Commit to reading the 2027 Booker winner when it comes out",
    "short": "2027 Booker",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2199,7 +2199,7 @@
    "id": "140",
    "name": "Commit to reading the 2027 National Book Award fiction winner when it comes out",
    "short": "2027 Natl Book Award",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2223,7 +2223,7 @@
    "id": "141",
    "name": "Commit to reading the 2027 JCB Prize winner when it comes out",
    "short": "2027 JCB",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2247,7 +2247,7 @@
    "id": "142",
    "name": "Commit to reading the Goodreads Choice 2027 winner when it comes out",
    "short": "Goodreads Choice 2027",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2271,7 +2271,7 @@
    "id": "143",
    "name": "Commit to reading the Goodreads Choice 2027 nonfiction winner when it comes out",
    "short": "Goodreads 2027 nonfiction",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2296,7 +2296,7 @@
    "id": "144",
    "name": "Commit to reading a Mirage Awards 2027 winner when it comes out",
    "short": "Mirage Awards 2027",
-   "icon": "hourglass",
+   "icon": "trophy",
    "note": "A commit task. You add it now and the book is filled in when the winner is announced.",
    "advanced": false,
    "tags": {
@@ -2320,7 +2320,7 @@
    "id": "145",
    "name": "Commit to reading a favourite author's new book the month it comes out",
    "short": "New from a favourite",
-   "icon": "hourglass",
+   "icon": "pen-nib",
    "note": "A commit task. You pick the month and the book when it is time.",
    "advanced": false,
    "tags": {
@@ -2344,7 +2344,7 @@
    "id": "146",
    "name": "Commit to reading a book before its 2027 film or series comes out",
    "short": "Before the screen",
-   "icon": "hourglass",
+   "icon": "film-slate",
    "note": "A commit task. You pick the month and the book when it is time.",
    "advanced": false,
    "tags": {
@@ -2368,7 +2368,7 @@
    "id": "147",
    "name": "Commit to reading a Highfliers pick the month it appears",
    "short": "Highfliers pick",
-   "icon": "hourglass",
+   "icon": "rocket-launch",
    "note": "A commit task. You pick the month and the book when it is time.",
    "advanced": false,
    "tags": {
