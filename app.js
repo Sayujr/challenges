@@ -5,7 +5,7 @@ var KEY='wm-challenge-2027';
 var TILE_BOOK=(new URLSearchParams(location.search).get('tile')||'a')==='b'?'b':'a';
 document.body.classList.add('tb-'+TILE_BOOK);
 var FLAGS={firebase:true};
-var fbOk=false,siteTally={},tallyBusy={},wallList=null,wallBusy=false,siMsg='',siBusy=false,remoteHas=null,syncT=null,sgDone={};
+var fbOk=false,siteTally={},tallyBusy={},wallList=null,wallBusy=false,siMsg='',siBusy=false,siTool=false,remoteHas=null,syncT=null,sgDone={};
 function fb(){return FLAGS.firebase&&fbOk&&window.wmFB}
 function track(n,p){try{if(window.wmFB)window.wmFB.track(n,p||{})}catch(e){}}
 function syncOn(){return localStorage.getItem('wm-sync')==='1'}
@@ -1098,21 +1098,27 @@ function sSignin(arg){
  if(!fb())return h+'<p class="msg">'+esc(t('si.off'))+'</p>';
  var code=wmFB.code,em=wmFB.isEmail()?wmFB.email():'';
  if(em&&remoteHas===null&&!window._rt){window._rt=1;wmFB.load().then(function(x){remoteHas=x||false;render()})}
+ if(arg)siTool=true;
  h+='<div class="si">';
  if(siMsg)h+='<p class="simsg" role="status">'+esc(siMsg)+'</p>';
- h+='<section><h3>'+esc(t('si.codeHead'))+'</h3><p>'+esc(t('si.codeLine'))+'</p>';
- if(code){
-  var link=location.origin+location.pathname+'#/signin/'+code,body=t('si.mailBody',{code:code,link:link});
-  h+='<div class="codebox" id="cb">'+esc(code)+'</div><div class="two"><button class="cta ghost" data-act="copycode">'+ic('copy')+esc(t('si.copyCode'))+'</button><a class="cta dark" href="mailto:?subject='+encodeURIComponent(t('si.mailSubject'))+'&body='+encodeURIComponent(body)+'">'+ic('envelope-simple')+esc(t('si.sendSelf'))+'</a></div>';
- }else h+='<button class="cta" data-act="getcode"'+(siBusy?' disabled':'')+'>'+esc(t('si.getCode'))+'</button>';
- h+='</section>';
- if(st)h+='<section><h3>'+esc(t('si.saveHead'))+'</h3><p>'+esc(t(syncOn()?'si.saveOn':'si.saveLine'))+'</p><button class="cta ghost" data-act="savenow">'+esc(t('si.saveNow'))+'</button>'+(remoteHas?'<button class="cta ghost" data-act="useremote">'+esc(t('si.useRemote'))+'</button>':'')+'</section>';
- h+='<section><h3>'+esc(t('si.restoreHead'))+'</h3><label class="lab" for="sr">'+esc(t('si.restoreLabel'))+'</label><input class="in" id="sr" maxlength="12" autocapitalize="characters" autocomplete="off" value="'+esc((arg||'').toUpperCase())+'" placeholder="'+esc(t('si.restorePh'))+'"><button class="cta dark" data-act="restore">'+esc(t('si.restoreBtn'))+'</button></section>';
  h+='<section><h3>'+esc(t('si.emailHead'))+'</h3>';
- if(em)h+='<p>'+esc(t('si.signedIn',{email:em}))+'</p><button class="cta ghost" data-act="signout">'+esc(t('si.signOut'))+'</button>';
+ if(em)h+='<p>'+esc(t('si.signedIn',{email:em}))+'</p><button class="slink sio" data-act="signout">'+esc(t('si.signOut'))+'</button>';
  else if(wmFB.emailPending)h+='<p>'+esc(t('si.emailNeed'))+'</p><input class="in" id="se" type="email" autocomplete="email" maxlength="120" placeholder="'+esc(t('si.emailPh'))+'"><button class="cta" data-act="finishlink">'+esc(t('si.emailFinish'))+'</button>';
  else h+='<p>'+esc(t('si.emailLine'))+'</p><input class="in" id="se" type="email" autocomplete="email" maxlength="120" placeholder="'+esc(t('si.emailPh'))+'" aria-label="'+esc(t('si.emailPh'))+'"><button class="cta dark" data-act="sendlink">'+esc(t('si.emailSend'))+'</button>';
- return h+'</section></div>';
+ h+='</section><div class="siq">';
+ h+='<button class="cta ghost sm" data-act="sitool" aria-expanded="'+(siTool?'true':'false')+'">'+esc(t('si.codeBtn'))+'</button>';
+ if(remoteHas)h+='<button class="cta ghost sm" data-act="useremote">'+esc(t('si.useRemote'))+'</button><small>'+esc(t('si.remoteLine'))+'</small>';
+ if(st)h+='<button class="cta ghost sm" data-act="savenow">'+esc(t('si.saveNow'))+'</button><small>'+esc(t('si.saveLine'))+'</small>';
+ h+='</div>';
+ if(siTool){
+  h+='<section><h3>'+esc(t('si.codeBtn'))+'</h3><p>'+esc(t('si.codeLine'))+'</p>';
+  if(code){
+   var link=location.origin+location.pathname+'#/signin/'+code,body=t('si.mailBody',{code:code,link:link});
+   h+='<div class="codebox" id="cb">'+esc(code)+'</div><div class="two"><button class="cta ghost" data-act="copycode">'+ic('copy')+esc(t('si.copyCode'))+'</button><a class="cta dark" href="mailto:?subject='+encodeURIComponent(t('si.mailSubject'))+'&body='+encodeURIComponent(body)+'">'+ic('envelope-simple')+esc(t('si.sendSelf'))+'</a></div>';
+  }else h+='<button class="cta" data-act="getcode"'+(siBusy?' disabled':'')+'>'+esc(t('si.getCode'))+'</button>';
+  h+='<label class="lab" for="sr">'+esc(t('si.restoreLabel'))+'</label><input class="in" id="sr" maxlength="12" autocapitalize="characters" autocomplete="off" value="'+esc((arg||'').toUpperCase())+'" placeholder="'+esc(t('si.restorePh'))+'"><button class="cta dark" data-act="restore">'+esc(t('si.restoreBtn'))+'</button></section>';
+ }
+ return h+'</div>';
 }
 function startSync(){localStorage.setItem('wm-sync','1');if(st)wmFB.save(JSON.stringify(st)).catch(function(){})}
 function doGetCode(){siBusy=true;siMsg='';render();wmFB.makeCode(st?JSON.stringify(st):'').then(function(){siBusy=false;startSync();render()}).catch(function(){siBusy=false;siMsg=t('si.fail');render()})}
@@ -2477,6 +2483,7 @@ app.addEventListener('click',function(e){
  if(a==='vote'){if(d.locked)return;submitVote(d.id,Number(d.i));render();return}
  if(a==='sendsg'){var gt=(document.getElementById('sgt').value||'').trim(),ga=(document.getElementById('sga').value||'').trim();if(!gt)return;var tx2=ga?gt+', '+ga:gt;var sv2=sugg();(sv2[d.id]=sv2[d.id]||[]).push(tx2);try{localStorage.setItem('wm-suggest',JSON.stringify(sv2))}catch(e){}if(fb())wmFB.suggest(d.id,tx2).catch(function(){});sgDone[d.id]=1;render();return}
  if(a==='subscribe'){doSubscribe();return}
+ if(a==='sitool'){siTool=!siTool;render();return}
  if(a==='getcode'){doGetCode();return}
  if(a==='copycode'){copyText(wmFB.code).then(function(ok){toast(ok?t('si.copied'):t('share.failed'))});return}
  if(a==='restore'){doRestore();return}
