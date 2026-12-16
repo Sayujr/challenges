@@ -181,5 +181,31 @@ api.mailQueue=async function(id,kind,ownerUid,message){
 };
 api.notifySave=async function(n){var u=await api.anon();await setDoc(doc(db,'notify',u.uid),{email:n.email||'',prefs:n.prefs,challenge:n.challenge||'',updatedAt:serverTimestamp()})};
 api.notifyGet=async function(){var u=await api.anon();var s=await getDoc(doc(db,'notify',u.uid));return s.exists()?s.data():null};
+/* prize reviews: a reader sends a book that is not on a prize list; Riku approves or rejects it on #/reviews */
+api.prizeReview=async function(o){
+  var u=await api.anon();
+  var d={uid:u.uid,title:String(o.title||'').slice(0,200),author:String(o.author||'').slice(0,120),taskId:String(o.taskId).slice(0,12),prize:String(o.prize||'').slice(0,80),note:String(o.note||'').slice(0,300),status:'pending',createdAt:serverTimestamp()};
+  if(o.isbn)d.isbn=String(o.isbn).slice(0,13);
+  var r=await addDoc(collection(db,'prizeReviews'),d);return r.id;
+};
+api.myPrizeReviews=async function(){
+  var u=auth&&auth.currentUser;if(!u)return [];
+  var s=await getDocs(query(collection(db,'prizeReviews'),where('uid','==',u.uid)));
+  return s.docs.map(function(d){var x=d.data();return {id:d.id,status:x.status,taskId:x.taskId,title:x.title,author:x.author}});
+};
+api.approvedPrize=async function(){
+  var s=await getDocs(collection(db,'approvedPrizeBooks'));
+  return s.docs.map(function(d){var x=d.data();return {title:x.title,author:x.author||'',taskId:x.taskId,prize:x.prize||''}});
+};
+api.reviewList=async function(){
+  var s=await getDocs(query(collection(db,'prizeReviews'),where('status','==','pending')));
+  return s.docs.map(function(d){var x=d.data();return {id:d.id,title:x.title,author:x.author||'',isbn:x.isbn||'',taskId:x.taskId,prize:x.prize,note:x.note||'',createdAt:x.createdAt&&x.createdAt.toMillis?x.createdAt.toMillis():0}});
+};
+api.reviewDecide=async function(it,status){
+  var b=writeBatch(db);
+  b.update(doc(db,'prizeReviews',it.id),{status:status,decidedAt:serverTimestamp()});
+  if(status==='approved')b.set(doc(db,'approvedPrizeBooks',it.id),{title:it.title,author:it.author||'',taskId:String(it.taskId),prize:it.prize||'',createdAt:serverTimestamp()});
+  await b.commit();
+};
 window.wmFB=api;
 api.ready.then(function(ok){window.dispatchEvent(new CustomEvent('wm-fb',{detail:ok}))});

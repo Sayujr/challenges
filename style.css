@@ -997,3 +997,32 @@ body.kidsmode .sitebar nav a.lk{color:var(--kn)}body.teenmode .sitebar nav a.lk{
 @media (max-width:420px){.sitebar nav a.lk{font-size:16px}}
 .sfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:28px 16px 0;padding:18px 0 22px;border-top:1px solid var(--line);font:600 13px Inter;color:var(--mute)}
 .sfoot a{color:var(--mute);text-decoration:none}.sfoot a:hover{text-decoration:underline}.sfoot .al{display:inline-flex;align-items:center;gap:6px;color:var(--red)}
+/* Back Row Readers club card and sheets */
+.clubc{position:relative;display:flex;gap:12px;align-items:flex-start;margin:10px 14px 12px;padding:14px 12px 12px 14px;background:#fff;border:1.5px solid var(--line);border-radius:16px}
+.clubc .ccv{flex:none;padding:0;border:0;background:none;cursor:pointer}.clubc .ccv img{width:52px;height:79px;object-fit:cover;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.25);display:block}
+.clubc .cbx{flex:1;min-width:0}.clubc .k{font:800 11px Inter;letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin:0 0 3px}
+.clubc p{margin:0 18px 0 0;font:500 14.5px/1.35 Inter;color:var(--ink)}.clubc p b{font-weight:700}
+.clubc .cbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.clubc .cbn{display:inline-block;margin:0;border:0;border-radius:99px;padding:8px 12px;font:700 13px Inter;white-space:nowrap;cursor:pointer;text-decoration:none}
+.clubc .cbn.g{background:#efe8db;color:var(--ink)}.clubc .cbn.d{background:var(--ink);color:#fff}
+.clubc .cfin{background:none;border:0;padding:0;margin-top:8px;font:600 12.5px Inter;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.clubc .cx{position:absolute;top:6px;right:4px;width:28px;height:28px;border:0;background:none;color:var(--mute);font-size:15px;cursor:pointer;border-radius:50%}
+.csh2 .cbk img{width:62px;height:94px}.csh2 .cbk b{font:700 17px/1.25 Inter}.csh2 .rs{color:#1f4f8f;font:600 13.5px/1.3 Inter}
+.csh2 .cl2{font:500 14.5px/1.45 Inter;margin:4px 0 8px}
+.csh2 .cfq{font:600 23px/1.2 Newsreader,serif;margin:6px 0 10px}
+.csh2 .cnn{display:block;margin:6px auto 2px;color:var(--ink)}
+.atr.cfr .fit{display:table}.atr.sel{border:2px solid var(--ink)}.atr .ck{color:var(--red);font-size:22px;flex:none}
+.cci{background:#f6efe2;border-radius:14px;padding:11px 12px;margin:10px 0 4px}
+.cci p{display:flex;gap:8px;align-items:center;margin:0!important;font:600 14px/1.35 Inter!important}.cci p i{font-size:20px;color:var(--red);flex:none}.cci a{color:var(--ink)}
+.cibs{display:flex;gap:8px;margin-top:9px}.cib{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:8px 10px;font:700 13px Inter;color:var(--ink);text-decoration:none;white-space:nowrap}.cib i{font-size:18px;color:var(--red)}
+.cdev{font:500 13px/1.4 Inter;color:var(--mute);text-align:center;margin:8px 0 2px!important}
+.lnk2{background:none;border:0;padding:0;font:700 13px Inter;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* prize checks */
+.pzm{font:500 14.5px/1.45 Inter;margin:2px 0 6px}
+.pzr{margin:8px 0!important}
+.pzf{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:4px 0 12px;font:14px/1.35 Inter}.pzf dt{font-weight:700;color:var(--mute)}.pzf dd{margin:0}
+.wsh .pzn{width:100%;box-sizing:border-box;margin:6px 0 4px;font:14px/1.4 Inter;resize:vertical}
+.mine .chipx.pz,.mine .ml.pz{background:#fff3e0;color:#8a4b00}.mine .ml.pz{display:inline-block;border-radius:4px;padding:2px 6px}
+.mine.mpz{background:#fff;border:1.5px dashed #e9c46a}
+.pzc{position:absolute;top:4px;left:4px;z-index:3;background:#fff3e0;color:#8a4b00;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.rvl{margin:8px 16px}.rvr{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;background:#fff}.rvr b{display:block;font:700 15px Inter}.rvr span{display:block;font:13px Inter;color:var(--mute);margin-top:2px}.rvr .rvt{color:var(--ink);font-weight:600}.rvr p{font:14px/1.4 Inter;margin:8px 0;word-break:break-word}.rvr .two{display:flex;gap:8px}.rvr .two .cta{margin:0;flex:1;width:auto}

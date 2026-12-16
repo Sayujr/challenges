@@ -216,6 +216,43 @@ service cloud.firestore {
         && request.resource.data.email.matches('.*@.*')
         && request.resource.data.createdAt == request.time;
     }
+    // Riku's account. Fill in his Firebase uid (the same value as ADMIN_UIDS in app.js). Anonymous sign-ins never count.
+    function isAdmin() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.auth.uid in ['REPLACE_WITH_RIKU_UID'];
+    }
+    // A reader sends a book that is not on a prize list. Create only; a reader can read only their own, Riku reads and decides all.
+    match /prizeReviews/{id} {
+      allow get, list: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && onlyKeys(['uid', 'title', 'author', 'isbn', 'taskId', 'prize', 'note', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'title', 'author', 'taskId', 'prize', 'note', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && isStr(request.resource.data.title, 200)
+        && request.resource.data.author is string && request.resource.data.author.size() <= 120
+        && (!('isbn' in request.resource.data) || (request.resource.data.isbn is string && request.resource.data.isbn.size() <= 13))
+        && isStr(request.resource.data.taskId, 12)
+        && isStr(request.resource.data.prize, 80)
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decidedAt'])
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.decidedAt == request.time;
+      allow delete: if false;
+    }
+    // Books Riku approved for a prize task. Everyone reads them; only Riku writes.
+    match /approvedPrizeBooks/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && onlyKeys(['title', 'author', 'taskId', 'prize', 'createdAt'])
+        && isStr(request.resource.data.title, 200)
+        && request.resource.data.author is string && request.resource.data.author.size() <= 120
+        && isStr(request.resource.data.taskId, 12)
+        && request.resource.data.prize is string && request.resource.data.prize.size() <= 80;
+      allow delete: if isAdmin();
+    }
     // Written by Riku (console/admin) only.
     match /commitWinners/{taskId} {
       allow read, write: if false;
