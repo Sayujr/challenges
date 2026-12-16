@@ -216,10 +216,9 @@ service cloud.firestore {
         && request.resource.data.email.matches('.*@.*')
         && request.resource.data.createdAt == request.time;
     }
-    // Riku's account. Fill in his Firebase uid (the same value as ADMIN_UIDS in app.js). Anonymous sign-ins never count.
+    // Riku's account: the custom claim owner:true, set only by the claimOwner function for his verified email.
     function isAdmin() {
-      return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'
-        && request.auth.uid in ['REPLACE_WITH_RIKU_UID'];
+      return request.auth != null && request.auth.token.owner == true;
     }
     // A reader sends a book that is not on a prize list. Create only; a reader can read only their own, Riku reads and decides all.
     match /prizeReviews/{id} {

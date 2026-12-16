@@ -682,7 +682,8 @@
   "addBook": "Add a book",
   "changeBook": "Change the book",
   "grAvg": "{avg} on Goodreads",
-  "rikuGave": "Riku gave it {n}"
+  "rikuGave": "Riku gave it {n}",
+  "winners": "Pick from the winners list"
  },
  "readalong": {
   "label": "Read along with Riku",
@@ -1212,5 +1213,29 @@
   "rejected": "Rejected.",
   "noNote": "No note.",
   "task": "{task} ({prize})"
+ },
+ "owner": {
+  "chip": "Owner",
+  "reviews": "Reviews"
+ },
+ "win": {
+  "title": "Winners list",
+  "search": "Title or author",
+  "all": "All",
+  "winners": "Winners",
+  "shortlist": "Shortlist",
+  "anyYear": "Any year",
+  "anyPrize": "Any prize",
+  "winner": "Winner",
+  "short": "Shortlist",
+  "more": "Show more",
+  "none": "No books match. Try another search or filter.",
+  "count": "{n} books",
+  "countA": "{n} authors",
+  "anyBook": "Pick any book by this author",
+  "laureate": "Laureate, {y}",
+  "allTime": "All time",
+  "countOne": "1 book",
+  "countAOne": "1 author"
  }
 }

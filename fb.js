@@ -4,9 +4,10 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,signInAnonymously,onAuthStateChanged,isSignInWithEmailLink,sendSignInLinkToEmail,signInWithEmailLink,linkWithCredential,EmailAuthProvider,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,setDoc,getDoc,addDoc,collection,serverTimestamp,getDocs,query,orderBy,limit,where,getCountFromServer,deleteDoc,updateDoc,increment,writeBatch,deleteField} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import {getAnalytics,logEvent,isSupported} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js';
+import {getFunctions,httpsCallable} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 
 var cfg=window.FIREBASE_CONFIG;
-var api={ready:null,user:null,code:localStorage.getItem('wm-code')||'',emailPending:false};
+var api={ready:null,user:null,code:localStorage.getItem('wm-code')||'',emailPending:false,isOwner:false};
 var app,auth,db,an=null,anonP=null;
 var ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -24,7 +25,8 @@ api.ready=(async function(){
       var em=localStorage.getItem('wm-email');
       if(em)await api.finishEmail(em);else api.emailPending=true;
     }
-    onAuthStateChanged(auth,function(u){api.user=u;changed()});
+    onAuthStateChanged(auth,function(u){api.user=u;if(!u||u.isAnonymous)api.isOwner=false;changed()});
+    api.ownerCheck(false);
     return true;
   }catch(e){console.warn('firebase off',e);return false}
 })();
@@ -51,10 +53,26 @@ api.finishEmail=async function(email){
       catch(e){await signInWithEmailLink(auth,email,location.href)}
     }else await signInWithEmailLink(auth,email,location.href);
     api.emailPending=false;localStorage.removeItem('wm-email');
-    history.replaceState(null,'',location.pathname+'#/signin');changed();return true;
+    history.replaceState(null,'',location.pathname+'#/signin');changed();
+    api.ownerCheck(true);
+    return true;
   }catch(e){console.warn(e);return false}
 };
-api.signOut=async function(){await signOut(auth);api.code='';localStorage.removeItem('wm-code');changed()};
+/* Owner: claimOwner (a callable function) sets the custom claim owner:true for Riku's verified email.
+   Called silently after an email-link sign-in; a refused call (permission-denied) is normal for everyone else. */
+api.ownerCheck=async function(claim){
+  try{
+    var u=auth&&auth.currentUser;if(!u||u.isAnonymous){api.isOwner=false;return false}
+    var r=await u.getIdTokenResult(true);
+    if(!r.claims.owner&&u.emailVerified&&(claim||!sessionStorage.getItem('wm-owner-tried'))){
+      try{sessionStorage.setItem('wm-owner-tried','1')}catch(e){}
+      try{await httpsCallable(getFunctions(app,'us-central1'),'claimOwner')()}catch(e){if(!/permission-denied/.test(String(e&&e.code)))console.warn('claimOwner',e&&e.code)}
+      r=await u.getIdTokenResult(true);
+    }
+    var was=api.isOwner;api.isOwner=!!r.claims.owner;if(was!==api.isOwner)changed();return api.isOwner;
+  }catch(e){return false}
+};
+api.signOut=async function(){api.isOwner=false;await signOut(auth);api.code='';localStorage.removeItem('wm-code');changed()};
 
 /* private code */
 api.makeCode=async function(stateJson){

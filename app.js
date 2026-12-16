@@ -11,7 +11,7 @@ function track(n,p){try{if(window.wmFB)window.wmFB.track(n,p||{})}catch(e){}}
 function syncOn(){return localStorage.getItem('wm-sync')==='1'}
 function queueSync(){if(!fb()||!syncOn()||!st)return;clearTimeout(syncT);syncT=setTimeout(function(){wmFB.save(JSON.stringify(st)).catch(function(){});if(localStorage.getItem('wm-wall')==='1')wallPush()},1500)}
 window.addEventListener('wm-fb',function(e){fbOk=!!e.detail;if(fbOk){track('page_view',{page_path:location.hash||'#/'});if(typeof flushProposals==='function')flushProposals();if(typeof checkAllComplete==='function')setTimeout(checkAllComplete,0);setTimeout(function(){prizeSync();clubResume()},0)}render()});
-window.addEventListener('wm-auth',function(){if(/^#\/signin/.test(location.hash)||/^#\/reviews/.test(location.hash))render();if(typeof clubResume==='function'&&fbOk){clubResume();prizeSync()}});
+window.addEventListener('wm-auth',function(){if(/^#\/signin/.test(location.hash)||/^#\/reviews/.test(location.hash))render();if(typeof ownerUi==='function')ownerUi();if(typeof clubResume==='function'&&fbOk){clubResume();prizeSync()}});
 var app=document.getElementById('app');
 var COPY,TASKS,CH,TMAP={},RB={},RP={},RPOLL={},POP={},popOpen={},openRows={},welcomeOpen=false,rulesOpen=false,panelId=null,editLib=false,ownLib=false,fromStart=false,ownSel=12;
 var more={order:[],items:{}},APPR={},LIB={list:null,busy:false,err:false,sort:'joined',size:'all',theme:'all',fetching:{},byId:{}},pub=null,mineCounts=null;
@@ -134,7 +134,7 @@ function tipsHtml(x,parts){
   h+='<div class="sgh">'+esc(t('notes.popular'))+'</div><div class="sgl">'+shown.map(function(b,i){return popRow(b,i,x.id)}).join('')+'</div>'+(!all&&pl.length>3?'<button class="slink pm" data-act="popmore" data-id="'+x.id+'">'+esc(t('notes.showMore',{n:pl.length-3}))+'</button>':'')}
  var hr=h;h='';
  var q=encodeURIComponent(x.q||x.short);
- hx+='<div class="sgh">'+esc(t('notes.explore'))+'</div><div class="sgx ex"><a target="_blank" rel="noopener" href="https://www.goodreads.com/search?q='+q+'&search_type=lists">'+ic('list-bullets')+esc(t('notes.goodreads'))+'</a><a target="_blank" rel="noopener" href="https://www.nytimes.com/search?query='+q+'">'+ic('newspaper')+esc(t('notes.nyt'))+'</a><a target="_blank" rel="noopener" href="'+esc(pickerUrl(x))+'">'+ic('magic-wand')+esc(t('notes.picker'))+'</a>'+(x.blog?'<a target="_blank" rel="noopener" href="https://wanderingmirages.wordpress.com/browse-reviews/">'+ic('arrow-square-out')+esc(t('notes.blog'))+'</a>':'')+'</div>';
+ hx+='<div class="sgh">'+esc(t('notes.explore'))+'</div><div class="sgx ex">'+(window.WMPrize&&WMPrize.isPrizeTask(x.id)&&PRIZE_DATA?'<a class="wpk" href="#/winners/'+esc(x.id)+'">'+ic('trophy')+esc(t('notes.winners'))+'</a>':'')+'<a target="_blank" rel="noopener" href="https://www.goodreads.com/search?q='+q+'&search_type=lists">'+ic('list-bullets')+esc(t('notes.goodreads'))+'</a><a target="_blank" rel="noopener" href="https://www.nytimes.com/search?query='+q+'">'+ic('newspaper')+esc(t('notes.nyt'))+'</a><a target="_blank" rel="noopener" href="'+esc(pickerUrl(x))+'">'+ic('magic-wand')+esc(t('notes.picker'))+'</a>'+(x.blog?'<a target="_blank" rel="noopener" href="https://wanderingmirages.wordpress.com/browse-reviews/">'+ic('arrow-square-out')+esc(t('notes.blog'))+'</a>':'')+'</div>';
  hx+='<div class="sgh">'+esc(t('notes.searchAny'))+'</div><div class="field sq"><span class="ph">'+icb('magnifying-glass')+'</span><input id="sgq" data-task="'+x.id+'" type="search" enterkeyhint="search" placeholder="'+esc(t('notes.searchPh'))+'" aria-label="'+esc(t('notes.searchAny'))+'"></div>';
  if(parts)return {l:hl,r:hr+hx};return hl+hr+hx;
 }
@@ -2088,7 +2088,7 @@ function render(){
  document.body.classList.toggle('teenmode',!!st&&st.kind==='teen'&&(['card','list','progress','task','add','finish','share','signin'].indexOf(r)>=0||(r==='library'&&editLib)||(r==='sizes'&&arg==='edit')));
  document.body.classList.toggle('kidsmode',!!st&&st.kind==='kids'&&(['card','list','progress','task','add','finish','share','signin'].indexOf(r)>=0||(r==='library'&&editLib)||(r==='sizes'&&arg==='edit')));
  var kb2=document.querySelector('.sitebar .bk2');if(kb2)kb2.hidden=document.body.classList.contains('teenmode');
- var needs=['card','list','progress','task','add','finish','certificate','print','share','profile'];
+ var needs=['card','list','progress','task','add','finish','certificate','print','share','profile','winners'];
  if(needs.indexOf(r)>=0&&!st){location.replace('#/');return}
  switch(r){
   case '':html=sStart();break;
@@ -2114,12 +2114,13 @@ function render(){
   case 'library-challenges':html=sLibCh(arg);break;
   case 'notify':html=sNotify();break;
   case 'reviews':html=sReviews();break;
+  case 'winners':html=sWinners(arg);break;
   case 'join':
    try{friend=b64d(arg);if(!friend||!Array.isArray(friend.m))throw 0;html=friendHtml(friend)}catch(e){friend=null;html=top(t('app.title'))+'<p class="msg">'+esc(t('join.bad'))+'</p><a class="cta" href="#/">'+esc(t('app.home'))+'</a>'}
    break;
   default:html=sStart();
  }
- app.innerHTML=html;
+ app.innerHTML=html;ownerUi();if(r==='winners')winBind();
  if(r==='profile')fillIsbns();
  spines();
  if(r==='add'&&addS&&addS.auto){addS.auto=false;search()}
@@ -2497,6 +2498,7 @@ app.addEventListener('click',function(e){
  if(a==='rules'){rulesOpen=!rulesOpen;render();return}
  if(a==='readwith'){readWith(d.id);return}
  if(clubAct(a,d))return;
+ if(winAct(a,d))return;
  if(a==='rmbook'){var old=st.books[d.id],pm=moreOf(d.id);if(pm.length){var f0=pm[0];st.books[d.id]=Object.assign(plain(f0),{stars:f0.status==='done'?f0.stars:0,date:f0.status==='done'?f0.date:'',status:f0.status==='done'?'done':'want',since:'',more:pm.slice(1)});if(!st.books[d.id].more.length)delete st.books[d.id].more}else delete st.books[d.id];save();if(location.hash==='#/task/'+d.id)render();else location.hash='#/task/'+d.id;toastUndo(t('bk.removed'),function(){st.books[d.id]=old;save();render()});return}
  if(a==='popmore'){popOpen[d.id]=true;render();return}
  if(a==='suggpick'){suggPick(b);return}
@@ -3014,8 +3016,6 @@ function deepAdd(){
 }
 
 /* ---------- prize checks: a winner task takes only a book on that prize's list (prize.js) ---------- */
-// Riku's Firebase uid goes here (and in firestore.rules isAdmin). No uid is in the repo yet.
-var ADMIN_UIDS=['REPLACE_WITH_RIKU_UID'];
 function prizeRes(id,bk){return window.WMPrize?WMPrize.check(id,bk):null}
 function pendingOn(id,bk){var b=st&&st.books[id];if(!b)return false;if(b.pr&&sameBk(b,bk))return true;return moreOf(id).some(function(m){return m.pr&&sameBk(m,bk)})}
 function prizeOk(id,bk){var r=prizeRes(id,bk);return !r||r.ok||pendingOn(id,bk)}
@@ -3082,17 +3082,24 @@ function prizeNotes(){
 }
 /* Riku's review page: #/reviews */
 var RV={list:null,busy:false,err:false};
-function isAdmin(){return !!fb()&&wmFB.isEmail()&&ADMIN_UIDS.indexOf(wmFB.uid())>=0}
+/* Owner: Riku's account carries the custom claim owner:true (set by the claimOwner function after an email sign-in). */
+function isAdmin(){return !!fb()&&!!wmFB.isOwner}
+function ownerUi(){
+ var a=document.querySelector('.sitebar .ow');if(!a)return;var on=isAdmin();a.hidden=!on;document.body.classList.toggle('isowner',on);
+ if(!on){RV.count=null;return}
+ var c=a.querySelector('.ocn');if(c)c.textContent=RV.count?String(RV.count):'';
+ if(RV.count==null&&!RV.counting){RV.counting=true;wmFB.reviewList().then(function(l){RV.count=l.length;RV.counting=false;ownerUi()}).catch(function(){RV.counting=false})}
+}
 function sReviews(){
  var h=top(t('reviews.title'),'#/');
  if(!isAdmin())return h+'<p class="msg">'+esc(t('reviews.only'))+'</p>';
- if(!RV.list&&!RV.busy){RV.busy=true;wmFB.reviewList().then(function(l){RV.list=l.sort(function(a,b){return a.createdAt-b.createdAt});RV.busy=false;RV.err=false;render()}).catch(function(){RV.busy=false;RV.err=true;RV.list=[];render()})}
+ if(!RV.list&&!RV.busy){RV.busy=true;wmFB.reviewList().then(function(l){RV.list=l.sort(function(a,b){return a.createdAt-b.createdAt});RV.count=l.length;ownerUi();RV.busy=false;RV.err=false;render()}).catch(function(){RV.busy=false;RV.err=true;RV.list=[];render()})}
  if(!RV.list)return h+'<p class="msg">'+esc(t('reviews.loading'))+'</p>';
  if(RV.err)return h+'<p class="msg">'+esc(t('reviews.fail'))+'</p>';
  if(!RV.list.length)return h+'<p class="msg">'+esc(t('reviews.none'))+'</p>';
  return h+'<div class="rvl">'+RV.list.map(function(r,i){var x=tk(r.taskId);return '<div class="rvr"><b>'+esc(r.title)+'</b><span>'+esc(r.author||t('add.unknownAuthor'))+(r.isbn?', ISBN '+esc(r.isbn):'')+'</span><span class="rvt">'+esc(t('reviews.task',{task:x?x.name:r.taskId,prize:r.prize}))+'</span><p>'+(r.note?(/^https?:\/\//.test(r.note)?'<a target="_blank" rel="noopener" href="'+esc(r.note)+'">'+esc(r.note)+'</a>':esc(r.note)):esc(t('reviews.noNote')))+'</p><div class="two"><button class="cta dark" data-act="rvdo" data-v="approved" data-i="'+i+'">'+esc(t('reviews.approve'))+'</button><button class="cta ghost" data-act="rvdo" data-v="rejected" data-i="'+i+'">'+esc(t('reviews.reject'))+'</button></div></div>'}).join('')+'</div>';
 }
-function rvDo(i,v){var it=RV.list&&RV.list[i];if(!it)return;wmFB.reviewDecide(it,v).then(function(){RV.list.splice(i,1);if(v==='approved')WMPrize.setApproved([{title:it.title,author:it.author,taskId:it.taskId}]);toast(t(v==='approved'?'reviews.approved':'reviews.rejected'));render()}).catch(function(){toast(t('reviews.fail'))})}
+function rvDo(i,v){var it=RV.list&&RV.list[i];if(!it)return;wmFB.reviewDecide(it,v).then(function(){RV.list.splice(i,1);RV.count=RV.list.length;ownerUi();if(v==='approved')WMPrize.setApproved([{title:it.title,author:it.author,taskId:it.taskId}]);toast(t(v==='approved'?'reviews.approved':'reviews.rejected'));render()}).catch(function(){toast(t('reviews.fail'))})}
 
 /* ---------- Back Row Readers: club book from data/club.json ---------- */
 var CLUB=null;
@@ -3260,10 +3267,93 @@ function deepClub(){
  setTimeout(function(){if(c==='finished'){if(st)clubFinished(clubBook(),{manual:true});else clubBuddy()}else if(st)openRw(String(CLUB.bestFit),null,true);else clubNoCh('want')},300);
 }
 
+/* ---------- winners list picker for prize tasks: #/winners/<task id> ---------- */
+var PRIZE_DATA=null,WIN={id:'',q:'',s:'all',y:'',p:'',n:60,cur:[]},WCOV=null;
+function winItems(id){
+ var r=window.WMPrize&&WMPrize.TASKS[String(id)];if(!r||!PRIZE_DATA)return [];
+ var out=[],seen={};
+ (PRIZE_DATA.books||[]).forEach(function(b){
+  if(!r.p||r.p.indexOf(b.p)<0||(b.s!=='w'&&!r.s))return;
+  var k=WMPrize.ntitle(b.t)+'|'+(WMPrize.surnames(b.a)[0]||''),e=seen[k];
+  if(e){e.prizes.push({p:b.p,y:b.y,s:b.s});if(b.s==='w')e.s='w';if((b.y||0)>(e.y||0))e.y=b.y;return}
+  e={k:'b',t:b.t,a:b.a,y:b.y,s:b.s,prizes:[{p:b.p,y:b.y,s:b.s}]};seen[k]=e;out.push(e);
+ });
+ (PRIZE_DATA.authors||[]).forEach(function(a){if(r.au&&r.au.indexOf(a.p)>=0)out.push({k:'a',a:a.a,y:a.y,s:'w',prizes:[{p:a.p,y:a.y,s:'w'}]})});
+ return out.sort(function(x,y){return (y.y||0)-(x.y||0)||String(x.t||x.a).localeCompare(String(y.t||y.a))});
+}
+function prizeName(code){return (PRIZE_DATA&&PRIZE_DATA.prizes&&PRIZE_DATA.prizes[code]&&PRIZE_DATA.prizes[code].name)||code}
+function winFiltered(){
+ var q=WMPrize.ntitle(WIN.q||''),qa=String(WIN.q||'').toLowerCase().trim();
+ return winItems(WIN.id).filter(function(e){
+  if(!e.prizes.some(function(p){return (WIN.s==='all'||p.s===(WIN.s==='w'?'w':'s'))&&(!WIN.y||String(p.y||'')===WIN.y)&&(!WIN.p||p.p===WIN.p)}))return false;
+  if(qa&&!((e.t&&WMPrize.ntitle(e.t).indexOf(q)>=0)||String(e.a||'').toLowerCase().indexOf(qa)>=0))return false;
+  return true;
+ });
+}
+function winRow(e,i){
+ var multi=(WMPrize.TASKS[WIN.id].p||[]).length>1;
+ var tags=e.prizes.slice(0,3).map(function(p){return (multi?esc(prizeName(p.p))+', ':'')+(p.y?esc(p.y):esc(t('win.allTime')))+(p.s==='w'?'':' '+esc(t('win.short')))}).join('; ');
+ if(e.k==='a')return '<div class="wrow wa"><span class="wcv wna">'+ic('user')+'</span><div class="wtx"><b>'+esc(e.a)+'</b><span>'+esc(t('win.laureate',{y:e.y||''}))+'</span><button class="lnk2" data-act="winauthor" data-i="'+i+'">'+esc(t('win.anyBook'))+'</button></div></div>';
+ return '<button class="wrow" data-act="winpick" data-i="'+i+'"><span class="wcv" data-wt="'+esc(e.t)+'" data-wa="'+esc(e.a)+'"><span>'+esc(e.t)+'</span></span><span class="wtx"><b>'+esc(e.t)+'</b><span>'+esc(e.a)+'</span><em class="'+(e.s==='w'?'ww':'ws')+'">'+(e.s==='w'?esc(t('win.winner')):esc(t('win.short')))+'</em><small>'+tags+'</small></span>'+icb('caret-right','ar')+'</button>';
+}
+function winListHtml(){
+ var l=winFiltered();WIN.cur=l;var au=l.length&&l.every(function(e){return e.k==='a'});
+ var h='<p class="wct">'+esc(t(au?(l.length===1?'win.countAOne':'win.countA'):(l.length===1?'win.countOne':'win.count'),{n:l.length}))+'</p>';
+ if(!l.length)return h+'<p class="msg">'+esc(t('win.none'))+'</p>';
+ h+=l.slice(0,WIN.n).map(winRow).join('');
+ if(l.length>WIN.n)h+='<button class="cta ghost" data-act="winmore">'+esc(t('win.more'))+'</button>';
+ return h;
+}
+function sWinners(id){
+ var x=tk(id),r=window.WMPrize&&WMPrize.TASKS[String(id)];if(!x||!r)return sCard();
+ if(WIN.id!==String(id))WIN={id:String(id),q:'',s:'all',y:'',p:'',n:60,cur:[]};
+ var all=winItems(id),yrs={};all.forEach(function(e){e.prizes.forEach(function(p){if(p.y)yrs[p.y]=1})});
+ var ys=Object.keys(yrs).sort(function(a,b){return b-a}),codes=r.p&&r.p.length>1?r.p:null;
+ var h=top(t('win.title'),'#/task/'+id,x.name);
+ h+='<div class="wbar"><div class="field sq"><span class="ph">'+icb('magnifying-glass')+'</span><input id="wq" type="search" enterkeyhint="search" placeholder="'+esc(t('win.search'))+'" aria-label="'+esc(t('win.search'))+'" value="'+esc(WIN.q)+'"></div><div class="wfl">';
+ if(r.s)h+='<div class="tgl" role="group">'+['all','w','s'].map(function(k){return '<button data-act="winst" data-v="'+k+'" class="'+(WIN.s===k?'on':'')+'">'+esc(t(k==='all'?'win.all':k==='w'?'win.winners':'win.shortlist'))+'</button>'}).join('')+'</div>';
+ h+='<select id="wy" aria-label="'+esc(t('win.anyYear'))+'"><option value="">'+esc(t('win.anyYear'))+'</option>'+ys.map(function(y){return '<option'+(WIN.y===y?' selected':'')+'>'+esc(y)+'</option>'}).join('')+'</select>';
+ if(codes)h+='<select id="wp" aria-label="'+esc(t('win.anyPrize'))+'"><option value="">'+esc(t('win.anyPrize'))+'</option>'+codes.map(function(c){return '<option value="'+esc(c)+'"'+(WIN.p===c?' selected':'')+'>'+esc(prizeName(c))+'</option>'}).join('')+'</select>';
+ h+='</div></div><div id="wlist" class="wlist">'+winListHtml()+'</div>';
+ return h;
+}
+function winRefresh(){var l=document.getElementById('wlist');if(l){l.innerHTML=winListHtml();winCovers()}}
+function winBind(){
+ var q=document.getElementById('wq');if(q)q.oninput=function(){WIN.q=q.value;WIN.n=60;winRefresh()};
+ var y=document.getElementById('wy');if(y)y.onchange=function(){WIN.y=y.value;WIN.n=60;winRefresh()};
+ var p=document.getElementById('wp');if(p)p.onchange=function(){WIN.p=p.value;WIN.n=60;winRefresh()};
+ winCovers();
+}
+/* Covers from Open Library, looked up only for rows that scroll into view, a few at a time, and cached. */
+var wcObs=null,wcQ=[],wcBusy=0;
+function wcLoad(){if(WCOV)return;try{WCOV=JSON.parse(localStorage.getItem('wm-wcov'))||{}}catch(e){WCOV={}}}
+function wcSave(){try{localStorage.setItem('wm-wcov',JSON.stringify(WCOV))}catch(e){}}
+function wcSet(el,id){if(!id)return;var im=document.createElement('img');im.alt='';im.src=coverUrl(id,'M');im.onerror=function(){im.remove()};el.appendChild(im)}
+function wcPump(){
+ while(wcBusy<3&&wcQ.length){(function(el){var k=el.getAttribute('data-wt')+'|'+el.getAttribute('data-wa');wcBusy++;
+  fetch('https://openlibrary.org/search.json?limit=1&fields=cover_i&title='+encodeURIComponent(el.getAttribute('data-wt'))+'&author='+encodeURIComponent(el.getAttribute('data-wa'))).then(function(r){return r.json()}).then(function(j){var c=(j.docs&&j.docs[0]&&j.docs[0].cover_i)||0;WCOV[k]=c;wcSave();wcSet(el,c)}).catch(function(){}).then(function(){wcBusy--;wcPump()});
+ })(wcQ.shift())}
+}
+function winCovers(){
+ wcLoad();if(wcObs)wcObs.disconnect();wcQ=[];
+ var els=[].slice.call(document.querySelectorAll('.wcv[data-wt]'));
+ var need=function(el){var k=el.getAttribute('data-wt')+'|'+el.getAttribute('data-wa');if(k in WCOV){wcSet(el,WCOV[k]);return}wcQ.push(el);wcPump()};
+ if(!('IntersectionObserver' in window)){els.slice(0,20).forEach(need);return}
+ wcObs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){wcObs.unobserve(en.target);need(en.target)}})},{rootMargin:'200px'});
+ els.forEach(function(el){wcObs.observe(el)});
+}
+function winAct(a,d){
+ if(a==='winst'){WIN.s=d.v;WIN.n=60;render();return true}
+ if(a==='winmore'){WIN.n+=60;winRefresh();return true}
+ if(a==='winpick'){var e=WIN.cur[Number(d.i)];if(e&&st)useBook(WIN.id,{title:e.t,author:e.a,reason:e.prizes.map(function(p){return prizeName(p.p)+(p.y?' '+p.y:'')+(p.s==='w'?'':' ('+t('win.short')+')')}).slice(0,2).join(', ')});return true}
+ if(a==='winauthor'){var e2=WIN.cur[Number(d.i)];if(!e2||!st)return true;var id=WIN.id,bs=bookStatus(id);addS={id:id,q:e2.a,results:null,loading:false,err:false,chosen:null,stars:0,date:today(),prior:bs==='want'||bs==='reading'?bs:null,auto:true};location.hash='#/add/'+id;return true}
+ return false;
+}
+
 /* ---------- boot ---------- */
 Promise.all(['data/copy.json','data/tasks.json','data/challenges.json','data/riku-books.json','data/riku-picks.json','data/riku-polls.json','data/popular.json','data/kids-suggest.json','data/approved-tasks.json','data/teen-suggest.json','data/commits.json','data/club.json','data/prize-books.json'].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()}).catch(function(e){if(/popular|kids-suggest|approved-tasks|teen-suggest|commits|club|prize-books/.test(u))return /prize-books/.test(u)?null:{};throw e})})).then(function(a){
- CLUB=(a[11]&&a[11].title)?a[11]:null;if(window.WMPrize&&a[12])WMPrize.load(a[12]);
- COPY=a[0];(function(){var b=document.createElement('div');b.className='sitebar noprint';b.innerHTML='<div class="bi"><a class="br" href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.brand)+'</a><nav><a href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.blog)+'</a><a class="bk2" href="'+esc(COPY.links.kids)+'">'+esc(COPY.bar.kids)+'</a><a class="bv" href="#/vote" hidden>'+esc(COPY.bar.vote)+'</a><a class="dk" target="_blank" rel="noopener" href="'+esc(COPY.links.group)+'">'+esc(COPY.bar.group)+'</a><a class="lk" href="'+LINKS_URL+'" aria-label="LinkInBio">'+linkIc()+'</a></nav></div>';app.parentNode.insertBefore(b,app)})();if(window.WMBookCard)WMBookCard.configure({strings:COPY.bookcard,taskLabel:function(i){return tk(i)?tk(i).short:i},onUse:function(o){if(!st){location.hash='#/';return}useBook(o.task,{title:o.title,author:o.author,isbn:o.isbn,gr:o.gr,review:o.review,coverUrl:o.coverUrl})}});TASKS=a[1].tasks;CH=a[2];RB=a[3];RP=a[4];RPOLL=a[5];POP=(a[6]&&typeof a[6]==='object'&&!Array.isArray(a[6]))?a[6]:{};KS=(a[7]&&typeof a[7]==='object'&&!Array.isArray(a[7]))?a[7]:{};TS=(a[9]&&typeof a[9]==='object'&&!Array.isArray(a[9]))?a[9]:{};COMMITS=(a[10]&&typeof a[10]==='object'&&!Array.isArray(a[10]))?a[10]:{};(Array.isArray(a[8])?a[8]:[]).forEach(function(x){APPR[String(x).trim().toLowerCase()]=1});
+ CLUB=(a[11]&&a[11].title)?a[11]:null;PRIZE_DATA=a[12]||null;if(window.WMPrize&&a[12])WMPrize.load(a[12]);
+ COPY=a[0];(function(){var b=document.createElement('div');b.className='sitebar noprint';b.innerHTML='<div class="bi"><a class="br" href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.brand)+'</a><nav><a href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.blog)+'</a><a class="bk2" href="'+esc(COPY.links.kids)+'">'+esc(COPY.bar.kids)+'</a><a class="bv" href="#/vote" hidden>'+esc(COPY.bar.vote)+'</a><a class="dk" target="_blank" rel="noopener" href="'+esc(COPY.links.group)+'">'+esc(COPY.bar.group)+'</a><a class="ow" href="#/reviews" hidden><span class="och">'+esc(COPY.owner.chip)+'</span>'+esc(COPY.owner.reviews)+'<b class="ocn"></b></a><a class="lk" href="'+LINKS_URL+'" aria-label="LinkInBio">'+linkIc()+'</a></nav></div>';app.parentNode.insertBefore(b,app)})();if(window.WMBookCard)WMBookCard.configure({strings:COPY.bookcard,taskLabel:function(i){return tk(i)?tk(i).short:i},onUse:function(o){if(!st){location.hash='#/';return}useBook(o.task,{title:o.title,author:o.author,isbn:o.isbn,gr:o.gr,review:o.review,coverUrl:o.coverUrl})}});TASKS=a[1].tasks;CH=a[2];RB=a[3];RP=a[4];RPOLL=a[5];POP=(a[6]&&typeof a[6]==='object'&&!Array.isArray(a[6]))?a[6]:{};KS=(a[7]&&typeof a[7]==='object'&&!Array.isArray(a[7]))?a[7]:{};TS=(a[9]&&typeof a[9]==='object'&&!Array.isArray(a[9]))?a[9]:{};COMMITS=(a[10]&&typeof a[10]==='object'&&!Array.isArray(a[10]))?a[10]:{};(Array.isArray(a[8])?a[8]:[]).forEach(function(x){APPR[String(x).trim().toLowerCase()]=1});
  TASKS.forEach(function(x){TMAP[x.id]=x});
  CH.kids.kidsTasks.forEach(function(x){TMAP[x.id]=x;});
  if(CH.teen)CH.teen.teenTasks.forEach(function(x){TMAP[x.id]=x});
