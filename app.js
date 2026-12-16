@@ -10,8 +10,8 @@ function fb(){return FLAGS.firebase&&fbOk&&window.wmFB}
 function track(n,p){try{if(window.wmFB)window.wmFB.track(n,p||{})}catch(e){}}
 function syncOn(){return localStorage.getItem('wm-sync')==='1'}
 function queueSync(){if(!fb()||!syncOn()||!st)return;clearTimeout(syncT);syncT=setTimeout(function(){wmFB.save(JSON.stringify(st)).catch(function(){});if(localStorage.getItem('wm-wall')==='1')wallPush()},1500)}
-window.addEventListener('wm-fb',function(e){fbOk=!!e.detail;if(fbOk){track('page_view',{page_path:location.hash||'#/'});if(typeof flushProposals==='function')flushProposals();if(typeof checkAllComplete==='function')setTimeout(checkAllComplete,0);setTimeout(function(){prizeSync();clubResume()},0)}render()});
-window.addEventListener('wm-auth',function(){if(/^#\/signin/.test(location.hash)||/^#\/reviews/.test(location.hash))render();if(typeof ownerUi==='function')ownerUi();if(typeof clubResume==='function'&&fbOk){clubResume();prizeSync()}});
+window.addEventListener('wm-fb',function(e){fbOk=!!e.detail;if(fbOk){track('page_view',{page_path:location.hash||'#/'});if(typeof flushProposals==='function')flushProposals();if(typeof checkAllComplete==='function')setTimeout(checkAllComplete,0);setTimeout(function(){prizeSync();clubResume()},0);if(typeof rkSync==='function')setTimeout(rkSync,0)}render()});
+window.addEventListener('wm-auth',function(){if(/^#\/signin/.test(location.hash)||/^#\/reviews/.test(location.hash)||/^#\/rkedit/.test(location.hash)||/^#?\/?$/.test(location.hash))render();if(typeof ownerUi==='function')ownerUi();if(typeof clubResume==='function'&&fbOk){clubResume();prizeSync()}});
 var app=document.getElementById('app');
 var COPY,TASKS,CH,TMAP={},RB={},RP={},RPOLL={},POP={},popOpen={},openRows={},welcomeOpen=false,rulesOpen=false,panelId=null,editLib=false,ownLib=false,fromStart=false,ownSel=12;
 var more={order:[],items:{}},APPR={},LIB={list:null,busy:false,err:false,sort:'joined',size:'all',theme:'all',fetching:{},byId:{}},pub=null,mineCounts=null;
@@ -43,12 +43,12 @@ function ratingRow(b){
  if(b.gr_avg)h+='<span class="gr">'+gstars(b.gr_avg)+'<em>'+esc(t('notes.grAvg',{avg:Number(b.gr_avg).toFixed(2)}))+'</em></span>';
  return h+'<span class="rg"><span class="sx">\u2605</span>'+esc(t('notes.rikuGave',{n:b.rating}))+'</span>';
 }
-function pickAttr(p,task){return bkAttr({gr:p.gr,isbn:p.isbn,title:p.title,author:p.author,cover:p.cover,avg:p.gr_avg,rating:p.rating,review:p.review,task:task})}
+function pickAttr(p,task){return bkAttr({gr:p.gr,isbn:p.isbn,title:p.title,author:p.author,cover:p.cover,coverUrl:p.coverUrl,avg:p.gr_avg,rating:p.rating,review:p.review,task:task})}
 function pickHtml(x){
  if(!CH.riku||CH.riku.main.indexOf(x.id)<0)return '';
  var p=RP[x.id];
  if(!p)return st&&st.kind==='riku'?'<p class="soon">'+esc(t('readalong.soon'))+'</p>':'';
- return '<div class="ra"'+pickAttr(p,x.id)+'><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><div class="k">'+esc(t('readalong.label'))+'</div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+(p.when?'. '+esc(t('readalong.when',{when:p.when})):'')+'</span><button data-act="readwith" data-id="'+x.id+'">'+esc(t('readalong.button'))+'</button></div></div>';
+ return '<div class="ra"'+pickAttr(p,x.id)+'><img alt="" src="'+rpImg(p)+'" onerror="this.style.visibility=\'hidden\'"><div><div class="k">'+esc(t('readalong.label'))+'</div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+(p.when?'. '+esc(t('readalong.when',{when:p.when})):'')+'</span><button data-act="readwith" data-id="'+x.id+'">'+esc(t('readalong.button'))+'</button></div></div>';
 }
 var PICKGEN={literary:'lit',scifi:'scifi',history:'history',science:'science',crime:'crime',memoir:'memoir',india:'india'};
 function pickerUrl(x){
@@ -365,7 +365,7 @@ function sVote(arg){
 }
 function sBoard(){
  var main=(CH.riku&&CH.riku.main||[]).filter(tk),picked=main.filter(function(i){return RP[i]}).length,open=main.length-picked;
- return top(t('vote.title'),'#/')+'<div class="vb"><p class="vbl">'+esc(t('vote.boardLine',{picked:picked,open:open}))+'</p><button class="cta" data-act="joinriku">'+esc(t('join.useRiku'))+'</button>'+rikuTiles('board')+'<p class="igline"><a target="_blank" rel="noopener" href="'+esc(t('links.instagram'))+'">'+esc(t('vote.instagram'))+'</a></p></div>';
+ return top(t('vote.title'),'#/')+'<div class="vb"><p class="vbl">'+esc(rkN(t('vote.boardLine',{picked:picked,open:open})))+'</p><button class="cta" data-act="joinriku">'+esc(t('join.useRiku'))+'</button>'+rikuTiles('board')+'<p class="igline"><a target="_blank" rel="noopener" href="'+esc(t('links.instagram'))+'">'+esc(t('vote.instagram'))+'</a></p></div>';
 }
 function sSuggest(id){
  var x=tk(id);if(!x)return sBoard();
@@ -403,10 +403,10 @@ async function drawVote(cv,id){
  });
  ctx.fillStyle='#fff';ctx.font='700 40px Inter,sans-serif';ctx.fillText('challenges.wanderingmirages.com',80,1810);
 }
-function heroHtml(){
+function heroHtml(pv){
  var main=(CH.riku&&CH.riku.main)||[],n=main.length,picked=0,done=0,cv='';
  main.forEach(function(id){var p=RP[id];if(p){picked++;if(p.done)done++}});cv=rikuTiles('hero');
- return '<div class="hero"><h2>'+esc(t('start.heroTitle',{n:n}))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="hcard">'+cv+'</div>'+(openPolls().length?'<a class="help" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>':'')+'<a class="seelnk" href="#/riku">'+esc(t('start.heroSee'))+icb('caret-right')+'</a></div>';
+ return '<div class="hero"><h2>'+esc(RKLIVE&&RKLIVE.intro?RKLIVE.intro:rkN(t('start.heroTitle',{n:n})))+'</h2><div class="cnt">'+esc(done?t('start.heroCount',{done:done,total:n}):t('start.heroChosen',{done:picked,total:n}))+'</div><div class="hcard">'+cv+'</div>'+(openPolls().length?'<a class="help" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>':'')+'<a class="seelnk" href="#/riku">'+esc(t('start.heroSee'))+icb('caret-right')+'</a>'+(isAdmin()&&!pv?'<a class="rkedl" href="#/rkedit">'+ic('pencil-simple')+esc(t('owner.edit'))+'</a>':'')+'</div>';
 }
 function sStart(){
  var h=top(t('start.title'));
@@ -414,7 +414,7 @@ function sStart(){
  var res='';
  if(st){var p=prog(st);res='<div class="sres"><a class="btn3" href="#/card">'+ic('book-open')+'<span>'+esc(t('start.resume'))+'<small>'+esc(t('start.resumeSub',{name:dname(st),done:p.md,total:p.total}))+'</small></span>'+icb('caret-right','ar')+'</a></div>'}
  h+='<div class="sgrid wide">'+res+'<div class="shero">'+heroHtml()+'</div><div class="srest">'+clubCard();
- h+='<button class="btn3 p" data-act="joinriku">'+ic('users-three')+'<span>'+esc(t('start.joinRiku'))+'<small>'+esc(t('start.joinRikuSub'))+'</small></span>'+icb('caret-right','ar')+'</button>';
+ h+='<button class="btn3 p" data-act="joinriku">'+ic('users-three')+'<span>'+esc(t('start.joinRiku'))+'<small>'+esc(rkN(t('start.joinRikuSub')))+'</small></span>'+icb('caret-right','ar')+'</button>';
  h+='<a class="btn3" href="#/make" data-act="newdraft">'+ic('sliders-horizontal')+'<span>'+esc(t('start.make'))+'<small>'+esc(t('start.makeSub'))+'</small></span>'+icb('caret-right','ar')+'</a>';
  h+='<button class="btn3" data-act="joinmirage">'+ic('mountains')+'<span>'+esc(t('start.join'))+'<small>'+esc(t('start.joinSub'))+'</small></span>'+icb('caret-right','ar')+'</button>';
  h+=tickerHtml();
@@ -632,7 +632,7 @@ function catBody(){
  h+='<p class="kidsline">'+esc(t('library.kidsLine'))+' <a href="'+esc(t('links.kids'))+'">'+esc(t('library.kidsLink'))+'</a></p>';
  return h;
 }
-function pinMode(){return adultLib()&&(ownLib||editLib)&&!!draft.n}
+function pinMode(){return adultLib()&&(ownLib||editLib||rkLib)&&!!draft.n}
 function libPin(){
  if(!pinMode())return '';
  var len=draft.list.length,n=draft.n,pct=Math.min(100,Math.round(len/n*100)),adv=draft.adv||[];
@@ -652,7 +652,7 @@ function fullSheet(id){
  var n=draft.n,m=SIZES.filter(function(v){return v>n})[0];
  if(!m){var e0=sheetOpen('<h3>'+esc(t('library.fullMax',{n:n}))+'</h3><button class="cta dark" data-s="ok">'+esc(t('library.gotIt'))+'</button>');e0.querySelector('[data-s=ok]').onclick=closeSheet;return}
  var e=sheetOpen('<h3>'+esc(t('library.fullAt',{n:n,m:m}))+'</h3><button class="cta" data-s="up">'+esc(t('library.makeIt',{m:m}))+'</button><button class="cta ghost" data-s="keep">'+esc(t('library.keepIt',{n:n}))+'</button>');
- e.querySelector('[data-s=up]').onclick=function(){closeSheet();draft.n=m;if(id&&draft.list.indexOf(id)<0){draft.list.push(id);libNudgeCheck(id)}libRefresh();persistDraft();toast(t('library.yourList',{n:draft.list.length,size:m}));var xc=tk(id);if(xc&&xc.commit)commitSheet(id)};
+ e.querySelector('[data-s=up]').onclick=function(){closeSheet();draft.n=m;if(id&&draft.list.indexOf(id)<0){draft.list.push(id);libNudgeCheck(id)}libRefresh();persistDraft();toast(t('library.yourList',{n:draft.list.length,size:m}));var xc=tk(id);if(xc&&xc.commit&&!rkLib)commitSheet(id)};
  e.querySelector('[data-s=keep]').onclick=function(){closeSheet();libFlash=true;libRefresh();window.scrollTo({top:0,behavior:'smooth'});toast(t('library.keepTip'));setTimeout(function(){libFlash=false;libRefresh()},2600)};
 }
 function commitAsked(){try{return JSON.parse(localStorage.getItem('wm-commit-asked'))||{}}catch(e){return {}}}
@@ -675,11 +675,11 @@ function libToggle(id){
  if(adultLib()&&xt&&xt.advanced){draft.adv=draft.adv||[];var ja=draft.adv.indexOf(id);if(ja>=0)draft.adv.splice(ja,1);else if(draft.adv.length>=3){toast(t('library.advFull'));return}else draft.adv.push(id);draft.hand=true;libRefresh();persistDraft();return}
  draft.hand=true;var j=draft.list.indexOf(id),added=false;
  if(j>=0)draft.list.splice(j,1);
- else if((ownLib||editLib)&&draft.list.length>=(draft.n||21)){if(pinMode())fullSheet(id);return}
+ else if((ownLib||editLib||rkLib)&&draft.list.length>=(draft.n||21)){if(pinMode())fullSheet(id);return}
  else{draft.list.push(id);added=true;libNudgeCheck(id)}
  if(libNudge&&libNudge.kind==='nf'&&xt&&isNf(xt)&&added)libNudge=null;
  libRefresh();persistDraft();
- if(added&&xt&&xt.commit)commitSheet(id);
+ if(added&&xt&&xt.commit&&!rkLib)commitSheet(id);
 }
 function commitAdd(id){
  var c=COMMITS[id];if(!c||!st)return;
@@ -698,13 +698,13 @@ function commitBanners(){
 function sizeOk(n){return SIZES.indexOf(n)>=0||(!!draft&&draft.orig===n)}
 function nextSize(n){return SIZES.filter(function(v){return v>=n})[0]||SIZES[SIZES.length-1]}
 function libDock(){
- var len=draft.list.length,fixed=(ownLib||editLib)&&draft.n,free=(ownLib||editLib)&&!draft.n,ok=fixed?len===draft.n:free?sizeOk(len):true;
+ var len=draft.list.length,fixed=(ownLib||editLib||rkLib)&&draft.n,free=(ownLib||editLib||rkLib)&&!draft.n,ok=fixed?len===draft.n:free?sizeOk(len):true;
  var na=adultLib()?(draft.adv||[]).length:0;
  var cnt=fixed?'<b>'+esc(na?t('library.ownCountAdv',{done:len,total:draft.n,m:na}):t('library.ownCount',{done:len,total:draft.n}))+'</b>':esc(t('library.count'))+' <b>'+esc(na?t('library.countAdv',{n:len,m:na}):t('library.countUnit',{n:len}))+'</b>';
  var btn;
- if(pinMode()){var okp=draft.list.length===draft.n;return '<button class="go full'+(okp?'':' off')+'" data-act="'+(ownLib?'startdraft':'applylib')+'"'+(okp?'':' disabled')+'>'+esc(t(ownLib?'library.startOwn':'draft.libDone'))+'</button>'}
- if(fixed)btn='<button class="go'+(ok?'':' off')+'" data-act="'+(ownLib?'startdraft':'applylib')+'"'+(ok?'':' disabled')+'>'+esc(t(ownLib?'library.startOwn':'draft.libDone'))+'</button>';
- else if(free)btn='<button class="go'+(ok?'':' off')+'" data-act="'+(ownLib?'startdraft':'applylib')+'"'+(ok?'':' disabled')+'>'+esc(ok?t(ownLib?'library.startOwn':'draft.libDone'):t('library.needSize',{n:nextSize(len)}))+'</button>';
+ if(pinMode()){var okp=draft.list.length===draft.n;return '<button class="go full'+(okp?'':' off')+'" data-act="'+(ownLib?'startdraft':rkLib?'rkapply':'applylib')+'"'+(okp?'':' disabled')+'>'+esc(t(ownLib?'library.startOwn':'draft.libDone'))+'</button>'}
+ if(fixed)btn='<button class="go'+(ok?'':' off')+'" data-act="'+(ownLib?'startdraft':rkLib?'rkapply':'applylib')+'"'+(ok?'':' disabled')+'>'+esc(t(ownLib?'library.startOwn':'draft.libDone'))+'</button>';
+ else if(free)btn='<button class="go'+(ok?'':' off')+'" data-act="'+(ownLib?'startdraft':rkLib?'rkapply':'applylib')+'"'+(ok?'':' disabled')+'>'+esc(ok?t(ownLib?'library.startOwn':'draft.libDone'):t('library.needSize',{n:nextSize(len)}))+'</button>';
  else btn='<a class="go" href="#/make/guided">'+esc(t('library.done'))+'</a>';
  return ic('list-checks')+'<span>'+cnt+'</span>'+btn;
 }
@@ -720,8 +720,8 @@ function libTabs(){
 function sLibrary(){
  if(!draft)newDraft();ensureCounts();
  libFull=adultLib()&&location.hash==='#/library/full';
- var ad=adultLib(),back=libFull?'#/library':editLib?'#/card':ownLib?'#/sizes':'#/make/guided';
- var ttl=libFull?t('library.fullTitle'):t(kidsLib()?'kids.libTitle':ownLib?'make.title':'library.title');
+ var ad=adultLib(),back=libFull?'#/library':rkLib?'#/rkedit':editLib?'#/card':ownLib?'#/sizes':'#/make/guided';
+ var ttl=libFull?t('library.fullTitle'):rkLib?t('rke.tasksTitle'):t(kidsLib()?'kids.libTitle':ownLib?'make.title':'library.title');
  var h='<div class="lw'+(libFull?' lfull':'')+'">'+top(ttl,back)+(pinMode()?'<div class="stk" id="libPin">'+libPin()+'</div>':'')+(libFull?'':ownForm())+(ownLib&&!libFull?'<a class="slink" href="#/make/guided">'+esc(t('own.guided'))+'</a>':'');
  h+='<div class="search">'+icb('magnifying-glass')+'<input id="libq" type="search" value="'+esc(libQ)+'" placeholder="'+esc(t(kidsLib()?'kids.libSearch':'library.search'))+'" aria-label="'+esc(t(kidsLib()?'kids.libSearch':'library.search'))+'"></div>';
  if(ad&&!libFull)h+=libTabs();
@@ -750,7 +750,7 @@ function rikuTiles(mode){
  lines({cells:main,cols:4}).forEach(function(l){if(l.every(function(i){var p=RP[main[i]];return p&&rkStatus(main[i]).k==='done'}))l.forEach(function(i){hit[i]=1})});
  main.forEach(function(id,ix){
   var x=tk(id),p=RP[id],S=rkStatus(id);
-  if(p){h+=tileHtml({k:'book',icon:x.icon,label:x.short,title:p.title,cover:grUrl(p.cover),tick:S.k==='done',cls:hit[ix]?'line':'',attrs:pickAttr(p,id)});return}
+  if(p){h+=tileHtml({k:'book',icon:x.icon,label:x.short,title:p.title,cover:rpImg(p),tick:S.k==='done',cls:hit[ix]?'line':'',attrs:pickAttr(p,id)});return}
   var poll=(RPOLL[id]||[]).length,href='#/vote/'+(poll?'':'sg/')+id,o={k:'open',icon:x.icon,label:medText(x.name)};
   if(mode==='mini'){o.tag='a';o.attrs=' href="'+href+'"'}
   if(mode==='board'){o.tag='a';o.attrs=' href="'+href+'"';
@@ -1048,16 +1048,16 @@ function sShareOld(){
 function rkStatus(id){
  var p=RP[id];if(!p)return {k:'choose'};
  if(p.done){var d=typeof p.done==='object'?p.done:{},b=RB[p.gr]||{};return {k:'done',date:d.date||p.date||(typeof p.done==='string'?p.done:''),rating:d.rating||p.rating||b.rating||0,review:d.review||p.review||b.review||''}}
- return {k:'reading'};
+ return p.status==='chosen'?{k:'chosen'}:{k:'reading'};
 }
 function sRiku(){
  var main=(CH.riku.main||[]).filter(tk),n=main.length,fin=0,rd=0,op=0,cells='',rows='';
  main.forEach(function(id){
   var x=tk(id),p=RP[id],S=rkStatus(id);
-  if(S.k==='done')fin++;else if(S.k==='reading')rd++;else op++;
+  if(S.k==='done')fin++;else if(S.k==='reading'||S.k==='chosen')rd++;else op++;
   var link=((RPOLL[id]||[]).length)?'#/vote/'+id:'#/vote/sg/'+id;
-  var st2=S.k==='done'?'<span class="stt fin">'+esc(t('rk.finished',{date:S.date?fmtDate(S.date):''}).replace(/\s+$/,''))+'</span>'+(S.rating?'<span class="rg"><span class="sx">★</span>'+esc(t('notes.rikuGave',{n:S.rating}))+'</span>':'')+(S.review?'<a class="rv" target="_blank" rel="noopener" href="'+esc(S.review)+'">'+esc(t('rk.review'))+'</a>':''):S.k==='reading'?'<span class="stt rd">'+esc(t('rk.reading'))+'</span>':'<span class="stt">'+esc(t('rk.choosing'))+'</span><a class="rv" href="'+link+'">'+esc(t('rk.help'))+'</a>';
-  rows+='<div class="rk"><div class="rkh"><em>'+ic(x.icon)+'</em><b>'+esc(x.name)+'</b></div>'+(p?'<div class="rkb"'+pickAttr(p,id)+'><img alt="" src="'+grUrl(p.cover)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+'</span>'+st2+'</div></div><div class="rwrw"><button class="rwr" data-act="rwr" data-id="'+id+'">'+ic('users-three')+esc(t('wtr.readWith',{owner:rwOwner()}))+'</button></div>':'<div class="rkb none"><div>'+st2+'</div></div>')+'</div>';
+  var st2=S.k==='done'?'<span class="stt fin">'+esc(t('rk.finished',{date:S.date?fmtDate(S.date):''}).replace(/\s+$/,''))+'</span>'+(S.rating?'<span class="rg"><span class="sx">★</span>'+esc(t('notes.rikuGave',{n:S.rating}))+'</span>':'')+(S.review?'<a class="rv" target="_blank" rel="noopener" href="'+esc(S.review)+'">'+esc(t('rk.review'))+'</a>':''):S.k==='reading'?'<span class="stt rd">'+esc(t('rk.reading'))+'</span>':S.k==='chosen'?'<span class="stt">'+esc(t('rk.chosen'))+'</span>':'<span class="stt">'+esc(t('rk.choosing'))+'</span><a class="rv" href="'+link+'">'+esc(t('rk.help'))+'</a>';
+  rows+='<div class="rk"><div class="rkh"><em>'+ic(x.icon)+'</em><b>'+esc(x.name)+'</b></div>'+(p?'<div class="rkb"'+pickAttr(p,id)+'><img alt="" src="'+rpImg(p)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(p.title)+'</b><span>'+esc(p.author)+'</span>'+st2+rkOthers(p)+'</div></div><div class="rwrw"><button class="rwr" data-act="rwr" data-id="'+id+'">'+ic('users-three')+esc(t('wtr.readWith',{owner:rwOwner()}))+'</button></div>':'<div class="rkb none"><div>'+st2+'</div></div>')+'</div>';
  });
  var h=top(t('names.riku'),'#/',null,true)+'<a class="lnk rkmk" href="#/make" data-act="newdraft">'+ic('sliders-horizontal')+esc(t('join.otherMake'))+'</a><div class="rkpage wide"><div class="rkL"><div class="rmini">'+rikuTiles('mini')+'</div><p class="rkp">'+esc(fin?t('rk.progressSome',{picked:fin+rd,total:n,done:fin}):t('rk.progressNone',{picked:fin+rd,total:n}))+'</p><div class="rkact">';
  if(openPolls().length)h+='<a class="rkhelp" href="#/vote">'+ic('hand-pointing')+esc(t('vote.help'))+'</a>';
@@ -1153,7 +1153,7 @@ function friendHtml(p){
 }
 
 /* ---------- actions ---------- */
-function persistDraft(){try{if(draft)localStorage.setItem('wm-draft',JSON.stringify({d:draft,own:ownLib,edit:editLib}));else localStorage.removeItem('wm-draft')}catch(e){}}
+function persistDraft(){if(rkLib)return;try{if(draft)localStorage.setItem('wm-draft',JSON.stringify({d:draft,own:ownLib,edit:editLib}));else localStorage.removeItem('wm-draft')}catch(e){}}
 function restoreDraft(){
  if(!/^#\/(library|make\/guided)/.test(location.hash))return;
  var o=rj('wm-draft');if(!o||!o.d||!Array.isArray(o.d.list))return;
@@ -2084,7 +2084,7 @@ function render(){
  if(!COPY||!CH||!TASKS)return;
  var h=location.hash||'#/',parts=h.slice(2).split('/'),r=parts[0]||'',arg=parts.slice(1).join('/'),html='';
  var bv=document.querySelector('.sitebar .bv');if(bv)bv.hidden=!(r==='riku'||r==='vote');
- document.body.classList.remove('printcert');if(r!=='share')SH=null;if(r!=='library'){editLib=false;ownLib=false;libTab='adult'}
+ document.body.classList.remove('printcert');if(r!=='share')SH=null;if(r!=='library'){editLib=false;ownLib=false;libTab='adult';if(rkLib){rkLib=false;draft=rkPrevDraft;rkPrevDraft=null}}
  document.body.classList.toggle('teenmode',!!st&&st.kind==='teen'&&(['card','list','progress','task','add','finish','share','signin'].indexOf(r)>=0||(r==='library'&&editLib)||(r==='sizes'&&arg==='edit')));
  document.body.classList.toggle('kidsmode',!!st&&st.kind==='kids'&&(['card','list','progress','task','add','finish','share','signin'].indexOf(r)>=0||(r==='library'&&editLib)||(r==='sizes'&&arg==='edit')));
  var kb2=document.querySelector('.sitebar .bk2');if(kb2)kb2.hidden=document.body.classList.contains('teenmode');
@@ -2114,6 +2114,7 @@ function render(){
   case 'library-challenges':html=sLibCh(arg);break;
   case 'notify':html=sNotify();break;
   case 'reviews':html=sReviews();break;
+  case 'rkedit':html=sRkEdit(arg);break;
   case 'winners':html=sWinners(arg);break;
   case 'join':
    try{friend=b64d(arg);if(!friend||!Array.isArray(friend.m))throw 0;html=friendHtml(friend)}catch(e){friend=null;html=top(t('app.title'))+'<p class="msg">'+esc(t('join.bad'))+'</p><a class="cta" href="#/">'+esc(t('app.home'))+'</a>'}
@@ -2216,7 +2217,7 @@ function cMain(c){return c.tasks.slice(0,c.size)}
 function cAdv(c){return c.tasks.slice(c.size)}
 function builtins(){
  var b=[];
- ['riku','mirage','12','6'].forEach(function(k){var d=CH[k];if(!d)return;b.push({id:k,builtin:true,owner:k==='riku'?'Riku':'',city:'',desc:t('lib.builtin.'+k),kind:k,size:d.main.length,tasks:d.main.concat(d.advanced||[]),own:{},joined:0,completed:0,createdAt:0})});
+ ['riku','mirage','12','6'].forEach(function(k){var d=CH[k];if(!d)return;b.push({id:k,builtin:true,owner:k==='riku'?'Riku':'',city:'',desc:k==='riku'?rkN(t('lib.builtin.riku')):t('lib.builtin.'+k),kind:k,size:d.main.length,tasks:d.main.concat(d.advanced||[]),own:{},joined:0,completed:0,createdAt:0})});
  return b;
 }
 function libFind(id){return LIB.byId[id]||builtins().filter(function(c){return c.id===id})[0]||null}
@@ -2499,6 +2500,7 @@ app.addEventListener('click',function(e){
  if(a==='readwith'){readWith(d.id);return}
  if(clubAct(a,d))return;
  if(winAct(a,d))return;
+ if(rkAct(a,d,b))return;
  if(a==='rmbook'){var old=st.books[d.id],pm=moreOf(d.id);if(pm.length){var f0=pm[0];st.books[d.id]=Object.assign(plain(f0),{stars:f0.status==='done'?f0.stars:0,date:f0.status==='done'?f0.date:'',status:f0.status==='done'?'done':'want',since:'',more:pm.slice(1)});if(!st.books[d.id].more.length)delete st.books[d.id].more}else delete st.books[d.id];save();if(location.hash==='#/task/'+d.id)render();else location.hash='#/task/'+d.id;toastUndo(t('bk.removed'),function(){st.books[d.id]=old;save();render()});return}
  if(a==='popmore'){popOpen[d.id]=true;render();return}
  if(a==='suggpick'){suggPick(b);return}
@@ -2560,6 +2562,7 @@ app.addEventListener('input',function(e){
  else if(id==='cn'){certName=e.target.value;var n=document.getElementById('certnm');if(n)n.textContent=certName.trim()||t('cert.namePlaceholder');var P=prog(st);var l=document.getElementById('certline');if(l)l.textContent=certData(P).line}
  else if(id==='ownt')ownS.name=e.target.value;
  else if(id==='aq'&&addS)addS.q=e.target.value;
+ else if(/^rk[a-z]/.test(id||''))rkInput(e.target);
  else if(id==='ad'&&addS){if(e.target.value)addS.date=e.target.value>today()?today():e.target.value}
  else if(id==='aa'&&addS&&addS.chosen)addS.chosen.author=e.target.value;
 });
@@ -2569,6 +2572,7 @@ app.addEventListener('change',function(e){
 app.addEventListener('keydown',function(e){
  if(e.key==='Enter'&&e.target.id==='ownt'){e.preventDefault();addOwn()}
  else if(e.key==='Enter'&&e.target.id==='aq'){e.preventDefault();search()}
+ else if(e.key==='Enter'&&e.target.id==='rkq'){e.preventDefault();rkSearch()}
  else if(e.key==='Enter'&&e.target.id==='sgq'){e.preventDefault();var q=e.target.value.trim();if(!q)return;var id=e.target.dataset.task;addS={id:id,q:q,results:null,loading:false,err:false,chosen:null,stars:0,date:today(),prior:null,another:true,auto:true};location.hash='#/add/'+id}
  else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.sg[data-act="suggpick"]')){e.preventDefault();suggPick(e.target)}
 });
@@ -3085,7 +3089,7 @@ var RV={list:null,busy:false,err:false};
 /* Owner: Riku's account carries the custom claim owner:true (set by the claimOwner function after an email sign-in). */
 function isAdmin(){return !!fb()&&!!wmFB.isOwner}
 function ownerUi(){
- var a=document.querySelector('.sitebar .ow');if(!a)return;var on=isAdmin();a.hidden=!on;document.body.classList.toggle('isowner',on);
+ var a=document.querySelector('.sitebar .ow');if(!a)return;var on=isAdmin();a.hidden=!on;var a2=document.querySelector('.sitebar .ow2');if(a2)a2.hidden=!on;document.body.classList.toggle('isowner',on);
  if(!on){RV.count=null;return}
  var c=a.querySelector('.ocn');if(c)c.textContent=RV.count?String(RV.count):'';
  if(RV.count==null&&!RV.counting){RV.counting=true;wmFB.reviewList().then(function(l){RV.count=l.length;RV.counting=false;ownerUi()}).catch(function(){RV.counting=false})}
@@ -3350,16 +3354,237 @@ function winAct(a,d){
  return false;
 }
 
+/* ---------- Riku's public challenge ----------
+   public/rikuChallenge in Firestore holds Riku's tasks, picks, notes and polls. The home card, #/riku, the voting pages,
+   Read with Riku, "Use Riku's task list", the library and share links all read CH.riku, RP and RPOLL, so the live copy is
+   written into those. When the document is missing or broken the static riku-* files are used exactly as before; when
+   Firestore is slow or down the last good copy in localStorage is used. Only the owner edits it, on #/rkedit. */
+var RK0=null,RKLIVE=null,RKSRC='static',rkBusy=false,RKE=null,RKH=null,RKS=null,rkLib=false,rkPrevDraft=null,rkPubBusy=false;
+var RKC='wm-riku-live',RKD='wm-riku-draft',RK_OTHERS=MORE_MAX-1;
+function rkCopy(o){return JSON.parse(JSON.stringify(o))}
+function rkStr(v,n){return typeof v==='string'?v.slice(0,n):typeof v==='number'?String(v).slice(0,n):''}
+function rkBook(b){
+ if(!b||typeof b!=='object')return null;
+ var o={title:rkStr(b.title,200).trim(),author:rkStr(b.author,120).trim()};if(!o.title)return null;
+ ['gr','isbn','cover','coverUrl'].forEach(function(k){var v=rkStr(b[k],k==='coverUrl'?300:40);if(v)o[k]=v});
+ if(o.coverUrl&&!/^https:\/\//.test(o.coverUrl))delete o.coverUrl;
+ return o;
+}
+function rkPick(p){
+ var o=rkBook(p);if(!o)return null;
+ o.status=['chosen','reading','done'].indexOf(p.status)>=0?p.status:'reading';
+ o.when=rkStr(p.when,40);
+ if(o.status==='done'){o.date=/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')?p.date:'';o.rating=Math.max(0,Math.min(5,Math.round(Number(p.rating)||0)));o.review=/^https?:\/\//.test(p.review||'')?rkStr(p.review,300):''}
+ o.others=(Array.isArray(p.others)?p.others:[]).map(rkBook).filter(Boolean).slice(0,RK_OTHERS);
+ return o;
+}
+/* A document is used only when it has at least one known task. Unknown fields are dropped. */
+function rkValid(d){
+ if(!d||typeof d!=='object'||d.v!==1||!Array.isArray(d.main))return null;
+ var main=d.main.map(String).filter(function(id,i,a){return tk(id)&&a.indexOf(id)===i});if(!main.length||main.length>30)return null;
+ var adv=(Array.isArray(d.advanced)?d.advanced:[]).map(String).filter(function(id){return tk(id)&&main.indexOf(id)<0}).slice(0,3),picks={},polls={};
+ if(d.picks&&typeof d.picks==='object')Object.keys(d.picks).forEach(function(id){var p=rkPick(d.picks[id]);if(p)picks[id]=p});
+ if(d.polls&&typeof d.polls==='object')Object.keys(d.polls).forEach(function(id){if(Array.isArray(d.polls[id]))polls[id]=d.polls[id].filter(function(b){return b&&typeof b==='object'&&b.title})});
+ return {v:1,intro:rkStr(d.intro,200).trim(),main:main,advanced:adv,picks:picks,polls:polls};
+}
+/* The static files as one document: the starting point when nothing is published yet. */
+function rkStatic0(){
+ var d={v:1,intro:'',main:RK0.main.slice(),advanced:RK0.advanced.slice(),picks:{},polls:rkCopy(RK0.RPOLL)};
+ Object.keys(RK0.RP).forEach(function(id){var p=RK0.RP[id],o=Object.assign({},p);
+  if(p.done){var dd=typeof p.done==='object'?p.done:{},b=RB[p.gr]||{};o.status='done';o.date=dd.date||p.date||(typeof p.done==='string'?p.done:'');o.rating=dd.rating||p.rating||b.rating||0;o.review=dd.review||p.review||b.review||''}
+  else o.status='reading';
+  d.picks[id]=o});
+ return rkValid(d);
+}
+function rkApply(d){
+ CH.riku.main=d.main.slice();CH.riku.advanced=d.advanced.slice();
+ var rp={};Object.keys(d.picks).forEach(function(id){var p=d.picks[id],o=Object.assign({},p);if(p.status==='done')o.done={date:p.date||'',rating:p.rating||0,review:p.review||''};rp[id]=o});
+ RP=rp;RPOLL=d.polls;RKLIVE=d;
+}
+function rkStatic(){CH.riku.main=RK0.main.slice();CH.riku.advanced=RK0.advanced.slice();RP=RK0.RP;RPOLL=RK0.RPOLL;RKLIVE=null;RKSRC='static'}
+function rkBoot(){
+ RK0={main:CH.riku.main.slice(),advanced:(CH.riku.advanced||[]).slice(),RP:RP,RPOLL:RPOLL};
+ var c=rkValid(rj(RKC));if(c){rkApply(c);RKSRC='cache'}
+}
+function rkNow(){return RKLIVE?rkCopy(RKLIVE):rkStatic0()}
+function rkRerender(){var r=(location.hash||'#/').slice(2).split('/')[0];if(['','start','riku','vote','task','rkedit','library-challenges','join'].indexOf(r)>=0)render()}
+function rkSync(){
+ if(!CH||!RK0||!fb()||typeof wmFB.rikuGet!=='function'||rkBusy)return;rkBusy=true;
+ Promise.resolve(wmFB.rikuGet()).then(function(raw){
+  rkBusy=false;var d=raw?rkValid(raw):null;
+  if(!d){try{localStorage.removeItem(RKC)}catch(e){}if(RKSRC!=='static'){rkStatic();rkRerender()}return}
+  try{localStorage.setItem(RKC,JSON.stringify(d))}catch(e){}
+  var same=!!RKLIVE&&JSON.stringify(RKLIVE)===JSON.stringify(d);RKSRC='live';
+  if(!same){rkApply(d);rkRerender()}else if(/^#\/rkedit/.test(location.hash))render();
+ }).catch(function(){rkBusy=false});
+}
+function withRk(d,fn){var s={m:CH.riku.main,a:CH.riku.advanced,rp:RP,pl:RPOLL,l:RKLIVE};rkApply(d);try{return fn()}finally{CH.riku.main=s.m;CH.riku.advanced=s.a;RP=s.rp;RPOLL=s.pl;RKLIVE=s.l}}
+/* Copy written for 12 tasks follows the real count. */
+function rkN(s){var n=((CH.riku&&CH.riku.main)||[]).filter(tk).length;if(!n||n===12)return s;return String(s).replace(/\b12\b/,String(n)).replace(/\btwelve\b/,words(n))}
+function rpImg(p){return p.coverUrl||(p.cover?grUrl(p.cover):'')||(p.isbn?'https://covers.openlibrary.org/b/isbn/'+p.isbn+'-M.jpg?default=false':'')}
+function rkOthers(p){var o=(p.others||[]).filter(function(b){return b&&b.title});return o.length?'<span class="rko">'+esc(t('wtr.alsoOn'))+': '+esc(o.map(function(b){return b.title}).join(', '))+'</span>':''}
+
+/* editor: a draft kept in localStorage until it is published or discarded */
+function rkEd(){
+ if(!RKE){var dr=rj(RKD),v=dr&&rkValid(dr.d);RKE={d:v||rkNow()}}
+ return RKE.d;
+}
+function rkSave(){try{localStorage.setItem(RKD,JSON.stringify({d:RKE.d}))}catch(e){}}
+function rkPrune(d){var keep=d.main.concat(d.advanced),o=rkCopy(d);Object.keys(o.picks).forEach(function(id){if(keep.indexOf(id)<0)delete o.picks[id]});return o}
+function rkDirty(){return JSON.stringify(rkValid(rkPrune(rkEd())))!==JSON.stringify(rkValid(rkPrune(rkNow())))}
+function rkStLabel(s){return s==='done'?t('rke.stDone'):s==='reading'?t('rk.reading'):t('rk.chosen')}
+function rkStCls(s){return s==='done'?'rkok':s==='reading'?'rd':''}
+function rkWhen(ms){try{return new Date(ms).toLocaleString(COPY.dateLocale,{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
+function rkBkRow(b,cls){var img=rpImg(b);return '<div class="rkm'+(cls?' '+cls:'')+'">'+(img?'<img alt="" src="'+esc(img)+'" onerror="this.style.visibility=\'hidden\'">':'<span class="bsn"></span>')+'<div><b>'+esc(b.title)+'</b><span>'+esc(b.author||t('add.unknownAuthor'))+'</span></div></div>'}
+function sRkEdit(arg){
+ if(!isAdmin())return top(t('rke.title'),'#/')+'<p class="msg">'+esc(t('rke.only'))+'</p>';
+ var d=rkEd();
+ if(arg&&arg.indexOf('task/')===0){var id=arg.slice(5);if(tk(id)&&(d.main.indexOf(id)>=0||d.advanced.indexOf(id)>=0))return rkTaskHtml(id)}
+ var dirty=rkDirty(),n=d.main.length,h=top(t('rke.title'),'#/');
+ h+='<div class="rke"><p class="rkst'+(dirty?' on':'')+'">'+ic(dirty?'pencil-simple':'check-circle')+'<span>'+esc(t(dirty?'rke.dirty':RKSRC==='static'?'rke.cleanStatic':'rke.clean'))+'</span></p>';
+ h+='<label class="lab" for="rkin">'+esc(t('rke.intro'))+'</label><textarea class="in rkin" id="rkin" rows="3" maxlength="200" placeholder="'+esc(withRk(rkPrune(Object.assign({},d,{intro:''})),function(){return rkN(t('start.heroTitle',{n:n}))}))+'">'+esc(d.intro)+'</textarea><p class="rkhint">'+esc(t('rke.introHint'))+'</p>';
+ h+='<div class="rkeh"><h3>'+esc(t('rke.tasks',{n:n}))+'</h3><button class="slink" data-act="rktasks">'+ic('list-magnifying-glass')+esc(t('rke.changeTasks'))+'</button></div>';
+ h+='<div class="lab">'+esc(t('rke.size'))+'</div><div class="rksz" role="group" aria-label="'+esc(t('rke.size'))+'">'+SIZES.map(function(v){return '<button data-act="rksize" data-n="'+v+'" class="'+(v===n?'on':'')+'" aria-pressed="'+(v===n)+'">'+v+'</button>'}).join('')+'</div>';
+ h+='<div class="rkel">'+d.main.concat(d.advanced).map(function(id){var x=tk(id),p=d.picks[id];if(!x)return '';
+  return '<a class="rker'+(x.advanced?' adv':'')+'" href="#/rkedit/task/'+esc(id)+'">'+(p?'<img alt="" src="'+esc(rpImg(p))+'" onerror="this.style.visibility=\'hidden\'">':'<span class="rkei">'+ic(x.icon)+'</span>')+'<span class="rket"><small>'+esc(x.name)+'</small><b>'+esc(p?p.title:t('rke.noBook'))+'</b>'+(p?'<em class="stt '+rkStCls(p.status)+'">'+esc(rkStLabel(p.status))+'</em>'+(p.others.length?'<em class="stt">'+esc(t('rke.moreN',{n:p.others.length}))+'</em>':''):((d.polls[id]||[]).length?'<em class="stt">'+esc(t('rke.pollOpen'))+'</em>':''))+'</span>'+icb('caret-right')+'</a>'}).join('')+'</div>';
+ h+='<h3 class="rkeh2">'+esc(t('rke.preview'))+'</h3><div class="rkpv" id="rkpv" inert>'+rkPreview()+'</div>';
+ h+='<div class="rkeb" id="rkeb">'+rkBtns(dirty)+'</div>';
+ h+='<h3 class="rkeh2">'+esc(t('rke.history'))+'</h3>'+rkHistHtml()+'</div>';
+ return h;
+}
+function rkPreview(){return withRk(rkPrune(rkEd()),function(){return heroHtml(true)})}
+function rkBtns(dirty){return '<button class="cta" data-act="rkpub"'+(dirty&&!rkPubBusy?'':' disabled')+'>'+esc(t(rkPubBusy?'rke.publishing':'rke.publish'))+'</button><button class="cta ghost" data-act="rkdiscard"'+(dirty&&!rkPubBusy?'':' disabled')+'>'+esc(t('rke.discard'))+'</button>'}
+function rkHistHtml(){
+ if(!RKH)rkLoadHist();
+ if(RKH.err)return '<p class="msg">'+esc(t('rke.histFail'))+'</p>';
+ if(!RKH.list)return '<p class="msg">'+esc(t('rke.histLoading'))+'</p>';
+ if(!RKH.list.length)return '<p class="msg">'+esc(t('rke.histNone'))+'</p>';
+ return '<div class="rkhl">'+RKH.list.map(function(v,i){var dd=rkValid(v&&v.data),np=dd?dd.main.filter(function(id){return dd.picks[id]}).length:0;
+  return '<div class="rkhr"><div><b>'+esc(rkWhen(v.at))+'</b><span>'+esc(dd?t('rke.histLine',{n:dd.main.length,m:np}):t('rke.histBad'))+'</span></div>'+(i===0&&RKSRC==='live'?'<em class="stt rkok">'+esc(t('rke.liveNow'))+'</em>':dd?'<button class="cta sm2 ghost" data-act="rkrestore" data-i="'+i+'"'+(rkPubBusy?' disabled':'')+'>'+esc(t('rke.restore'))+'</button>':'')+'</div>'}).join('')+'</div>';
+}
+function rkLoadHist(){
+ RKH={list:null,err:false};
+ if(!fb()||typeof wmFB.rikuHistory!=='function'){RKH.err=true;return}
+ Promise.resolve(wmFB.rikuHistory()).then(function(l){RKH.list=Array.isArray(l)?l:[];if(/^#\/rkedit\/?$/.test(location.hash))render()}).catch(function(){RKH.err=true;if(/^#\/rkedit\/?$/.test(location.hash))render()});
+}
+function rkRefresh(){var p=document.getElementById('rkpv'),b=document.getElementById('rkeb'),dirty=rkDirty();if(p)p.innerHTML=rkPreview();if(b)b.innerHTML=rkBtns(dirty);var s=document.querySelector('.rkst');if(s){s.classList.toggle('on',dirty);s.lastChild.textContent=t(dirty?'rke.dirty':RKSRC==='static'?'rke.cleanStatic':'rke.clean')}}
+function rkTaskHtml(id){
+ var d=rkEd(),x=tk(id),p=d.picks[id],h=top(x.name,'#/rkedit',t('rke.taskSub'));
+ if(!RKS||RKS.id!==id)RKS={id:id,q:'',results:null,loading:false,err:false};
+ h+='<div class="rke">';
+ if(p){
+  h+='<div class="lab">'+esc(t('wtr.main'))+'</div>'+rkBkRow(p,'main');
+  h+='<div class="lab">'+esc(t('rke.status'))+'</div><div class="rksz rkss" role="group" aria-label="'+esc(t('rke.status'))+'">'+['chosen','reading','done'].map(function(s){return '<button data-act="rkstat" data-id="'+esc(id)+'" data-s="'+s+'" class="'+(p.status===s?'on':'')+'" aria-pressed="'+(p.status===s)+'">'+esc(rkStLabel(s))+'</button>'}).join('')+'</div>';
+  if(p.status==='done'){
+   h+='<label class="lab" for="rkdate">'+esc(t('rke.date'))+'</label><input class="in" id="rkdate" type="date" value="'+esc(p.date||'')+'" max="'+esc(today())+'">';
+   h+='<div class="lab">'+esc(t('rke.rating'))+'</div><div class="rate">';for(var i=1;i<=5;i++)h+='<button data-act="rkstar" data-id="'+esc(id)+'" data-v="'+i+'" class="'+(i<=(p.rating||0)?'on':'')+'" aria-label="'+esc(t('add.starLabel',{n:i}))+'">'+ic('star')+'</button>';h+='</div>';
+   h+='<label class="lab" for="rkrev">'+esc(t('rke.review'))+'</label><input class="in" id="rkrev" type="url" inputmode="url" maxlength="300" placeholder="https://" value="'+esc(p.review||'')+'">';
+  }
+  h+='<label class="lab" for="rkwhen">'+esc(t('rke.when'))+'</label><input class="in" id="rkwhen" maxlength="40" placeholder="'+esc(t('rke.whenPh'))+'" value="'+esc(p.when||'')+'"><p class="rkhint" id="rkwh">'+esc(rkWhenHint(p))+'</p>';
+  h+='<button class="slink rkrm" data-act="rkrm" data-id="'+esc(id)+'">'+ic('trash')+esc(t('rke.removeMain'))+'</button>';
+  if(p.others.length){h+='<div class="lab">'+esc(t('wtr.others'))+'</div>'+p.others.map(function(b,i){return '<div class="rko2">'+rkBkRow(b,'rks')+'<div class="two"><button class="cta sm2 ghost" data-act="rkmain" data-id="'+esc(id)+'" data-i="'+i+'">'+esc(t('wtr.makeMain'))+'</button><button class="cta sm2 ghost" data-act="rkorm" data-id="'+esc(id)+'" data-i="'+i+'">'+esc(t('wtr.remove'))+'</button></div></div>'}).join('')}
+ }
+ h+='<h3 class="rkeh2">'+esc(t(p?'wtr.addAnother':'rke.chooseBook'))+'</h3>';
+ if(p&&p.others.length>=RK_OTHERS)return h+'<p class="msg">'+esc(t('rke.othersFull'))+'</p><a class="cta ghost" href="#/rkedit">'+esc(t('rke.backList'))+'</a></div>';
+ var S=RKS;
+ h+='<div class="field"><input id="rkq" type="search" enterkeyhint="search" placeholder="'+esc(t('add.placeholder'))+'" value="'+esc(S.q)+'" aria-label="'+esc(t('add.placeholder'))+'"><button data-act="rksearch">'+esc(t('add.search'))+'</button></div>';
+ if(S.loading)h+='<p class="msg">'+esc(t('add.searching'))+'</p>';
+ if(S.results){S.results.forEach(function(r,i){h+='<button class="hit" data-act="rkhit" data-id="'+esc(id)+'" data-i="'+i+'">'+(r.cover?'<img alt="" loading="lazy" src="'+coverUrl(r.cover,'M')+'" onerror="this.style.visibility=\'hidden\'">':'<span class="nc tt"><span>'+esc(r.title)+'</span></span>')+'<span><b>'+esc(r.title)+'</b><span>'+esc(r.author||t('add.unknownAuthor'))+(r.year?', '+r.year:'')+'</span></span></button>'});if(!S.results.length)h+='<p class="msg">'+esc(t('add.noResults'))+'</p>'}
+ if(S.err)h+='<p class="msg">'+esc(t('add.offline'))+'</p>';
+ if(S.q.trim()&&(S.err||S.results))h+='<button class="sm" data-act="rktyped" data-id="'+esc(id)+'">'+esc(t('add.useTyped'))+'</button>';
+ var poll=(d.polls[id]||[]),shelf=(x.suggest||[]).filter(function(g){return RB[g]});
+ if(poll.length)h+='<div class="lab">'+esc(t('rke.fromPoll'))+'</div>'+poll.map(function(b,i){return '<button class="hit" data-act="rkquick" data-src="poll" data-id="'+esc(id)+'" data-i="'+i+'"><img alt="" src="'+esc(rpImg(b))+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(b.title)+'</b><span>'+esc(b.author||'')+'</span></span></button>'}).join('');
+ if(shelf.length)h+='<div class="lab">'+esc(t('rke.fromShelf'))+'</div>'+shelf.slice(0,8).map(function(g,i){var b=RB[g];return '<button class="hit" data-act="rkquick" data-src="shelf" data-id="'+esc(id)+'" data-i="'+i+'"><img alt="" src="'+esc(rpImg(b))+'" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(b.title)+'</b><span>'+esc(b.author||'')+'</span></span></button>'}).join('');
+ h+='<div class="credit">'+esc(t('add.poweredBy'))+'</div></div>';
+ return h;
+}
+function rkWhenHint(p){return t('rke.whenHint',{line:t('readalong.when',{when:p.when||t('rke.whenPh')})})}
+function rkSearch(){
+ var S=RKS;if(!S)return;S.q=(document.getElementById('rkq')||{}).value||S.q;if(!S.q.trim())return;
+ S.loading=true;S.err=false;S.results=null;render();
+ fetch('https://openlibrary.org/search.json?limit=8&fields=title,author_name,cover_i,first_publish_year,isbn&q='+encodeURIComponent(S.q.trim())).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  S.results=(j.docs||[]).map(function(d){return {title:d.title,author:(d.author_name||[])[0]||'',cover:d.cover_i||0,year:d.first_publish_year||'',isbn:((d.isbn||[]).filter(function(i){return /^97[89]\d{10}$/.test(i)})[0])||''}});S.loading=false;render();
+ }).catch(function(){S.loading=false;S.err=true;render()});
+}
+/* The prize check runs on the owner's picks too; Riku can still keep a book that is not on the list. */
+function rkChoose(id,bk){
+ var b=rkBook(bk);if(!b)return;
+ var r=prizeRes(id,b);
+ if(r&&!r.ok&&!r.nodata){
+  var lab=WMPrize.label(id),e=sheetOpen('<div class="k">'+esc(tk(id).name)+'</div>'+bkHead(Object.assign({},b,{coverUrl:rpImg(b)}))+'<p class="pzm">'+esc(t('rke.prizeLine',{prize:lab}))+'</p><button class="cta dark" data-s="use">'+esc(t('rke.prizeUse'))+'</button><button class="cta ghost" data-s="other">'+esc(t('prize.pickOther'))+'</button>');
+  e.querySelector('[data-s=use]').onclick=function(){closeSheet();rkAddBook(id,b)};
+  e.querySelector('[data-s=other]').onclick=closeSheet;
+  return;
+ }
+ rkAddBook(id,b);
+}
+function rkAddBook(id,b){
+ var d=rkEd(),p=d.picks[id];
+ if(p&&(sameBk(p,b)||p.others.some(function(o){return sameBk(o,b)}))){toast(t('wtr.already'));return}
+ if(!p)d.picks[id]=Object.assign(b,{status:'chosen',when:'',others:[]});
+ else{if(p.others.length>=RK_OTHERS)return;p.others.push(b)}
+ rkSave();RKS=null;toast(t('rke.added',{title:b.title}));render();window.scrollTo(0,0);
+}
+function rkOpenLib(n){
+ var d=rkEd();if(!rkLib)rkPrevDraft=draft;
+ newDraft();draft.list=d.main.slice();draft.adv=d.advanced.slice();draft.n=n;draft.orig=d.main.length;draft.hand=true;
+ rkLib=true;libTab='adult';libQ='';location.hash='#/library';
+ if(d.main.length>n)setTimeout(function(){toast(t('rke.shrink',{n:n}))},50);
+}
+function rkPublish(data,msg){
+ if(!fb()||typeof wmFB.rikuPublish!=='function'){toast(t('rke.pubFail'));return}
+ var d=rkValid(rkPrune(data));if(!d){toast(t('rke.pubFail'));return}
+ rkPubBusy=true;render();
+ Promise.resolve(wmFB.rikuPublish(d)).then(function(){
+  rkPubBusy=false;try{localStorage.setItem(RKC,JSON.stringify(d));localStorage.removeItem(RKD)}catch(e){}
+  rkApply(d);RKSRC='live';RKE=null;RKH=null;toast(t(msg||'rke.published'));render();window.scrollTo(0,0);
+ }).catch(function(e){console.warn('publish',e&&e.code);rkPubBusy=false;toast(t('rke.pubFail'));render()});
+}
+function rkAct(a,d,b){
+ if(!/^rk(tasks|size|apply|pub|discard|restore|stat|star|rm|main|orm|search|hit|typed|quick)$/.test(a))return false;
+ if(!isAdmin())return true;
+ var ed=rkEd(),p=d.id?ed.picks[d.id]:null;
+ if(a==='rktasks'){rkOpenLib(ed.main.length);return true}
+ if(a==='rksize'){rkOpenLib(Number(d.n));return true}
+ if(a==='rkapply'){if(!draft||draft.list.length!==draft.n)return true;ed.main=draft.list.filter(tk);ed.advanced=(draft.adv||[]).filter(tk);rkSave();location.hash='#/rkedit';return true}
+ if(a==='rkpub'){if(rkDirty()&&!rkPubBusy)rkPublish(ed);return true}
+ if(a==='rkdiscard'){RKE=null;try{localStorage.removeItem(RKD)}catch(e){}toast(t('rke.discarded'));render();return true}
+ if(a==='rkrestore'){var v=RKH&&RKH.list&&RKH.list[Number(d.i)],vd=v&&rkValid(v.data);if(!vd||rkPubBusy)return true;
+  if(!rkDirty()){rkPublish(vd,'rke.restored');return true}
+  var e=sheetOpen('<h3>'+esc(t('rke.restoreTitle'))+'</h3><p class="cl">'+esc(t('rke.restoreLine'))+'</p><div class="two"><button class="cta" data-s="ok">'+esc(t('rke.restoreYes'))+'</button><button class="cta ghost" data-s="no">'+esc(t('rke.restoreNo'))+'</button></div>');
+  e.querySelector('[data-s=no]').onclick=closeSheet;e.querySelector('[data-s=ok]').onclick=function(){closeSheet();rkPublish(vd,'rke.restored')};return true}
+ if(a==='rkstat'&&p){p.status=d.s;if(d.s==='done'){if(!p.date)p.date=today();p.rating=p.rating||0;p.review=p.review||''}else{delete p.date;delete p.rating;delete p.review}rkSave();render();return true}
+ if(a==='rkstar'&&p){var v2=Number(d.v);p.rating=p.rating===v2?0:v2;rkSave();render();return true}
+ if(a==='rkrm'&&p){var nx=p.others.shift();if(nx)ed.picks[d.id]=Object.assign(nx,{status:'chosen',when:'',others:p.others});else delete ed.picks[d.id];rkSave();toast(t('wtr.removed'));render();return true}
+ if(a==='rkmain'&&p){var i=Number(d.i),o=p.others[i];if(!o)return true;var rest=p.others.filter(function(x,j){return j!==i}),old=rkBook(p);ed.picks[d.id]=Object.assign(o,{status:'chosen',when:'',others:[old].concat(rest)});rkSave();toast(t('wtr.mainChanged'));render();return true}
+ if(a==='rkorm'&&p){p.others.splice(Number(d.i),1);rkSave();toast(t('wtr.removed'));render();return true}
+ if(a==='rksearch'){rkSearch();return true}
+ if(a==='rkhit'){var r=RKS&&RKS.results&&RKS.results[Number(d.i)];if(r)rkChoose(d.id,{title:r.title,author:r.author,isbn:r.isbn,coverUrl:r.cover?coverUrl(r.cover,'M'):''});return true}
+ if(a==='rktyped'){var q=((document.getElementById('rkq')||{}).value||(RKS&&RKS.q)||'').trim();if(q)rkChoose(d.id,{title:q,author:''});return true}
+ if(a==='rkquick'){var x=tk(d.id),bk=null;if(d.src==='poll')bk=(ed.polls[d.id]||[])[Number(d.i)];else{var g=(x.suggest||[]).filter(function(k){return RB[k]})[Number(d.i)];if(g)bk=Object.assign({gr:g},RB[g])}
+  if(bk)rkChoose(d.id,{title:bk.title,author:bk.author,gr:bk.gr||bk.gr_id,isbn:bk.isbn,cover:bk.cover});return true}
+ return true;
+}
+function rkInput(el){
+ if(!isAdmin()||!RKE)return;var d=RKE.d,m=/^#\/rkedit\/task\/(.+)$/.exec(location.hash),p=m?d.picks[m[1]]:null;
+ if(el.id==='rkin'){d.intro=el.value.slice(0,200);rkSave();rkRefresh()}
+ else if(el.id==='rkq'&&RKS)RKS.q=el.value;
+ else if(el.id==='rkwhen'&&p){p.when=el.value.slice(0,40);rkSave();var w=document.getElementById('rkwh');if(w)w.textContent=rkWhenHint(p)}
+ else if(el.id==='rkdate'&&p){p.date=el.value&&el.value>today()?today():el.value;rkSave()}
+ else if(el.id==='rkrev'&&p){p.review=el.value.trim().slice(0,300);rkSave()}
+}
+
 /* ---------- boot ---------- */
 Promise.all(['data/copy.json','data/tasks.json','data/challenges.json','data/riku-books.json','data/riku-picks.json','data/riku-polls.json','data/popular.json','data/kids-suggest.json','data/approved-tasks.json','data/teen-suggest.json','data/commits.json','data/club.json','data/prize-books.json'].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()}).catch(function(e){if(/popular|kids-suggest|approved-tasks|teen-suggest|commits|club|prize-books/.test(u))return /prize-books/.test(u)?null:{};throw e})})).then(function(a){
  CLUB=(a[11]&&a[11].title)?a[11]:null;PRIZE_DATA=a[12]||null;if(window.WMPrize&&a[12])WMPrize.load(a[12]);
- COPY=a[0];(function(){var b=document.createElement('div');b.className='sitebar noprint';b.innerHTML='<div class="bi"><a class="br" href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.brand)+'</a><nav><a href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.blog)+'</a><a class="bk2" href="'+esc(COPY.links.kids)+'">'+esc(COPY.bar.kids)+'</a><a class="bv" href="#/vote" hidden>'+esc(COPY.bar.vote)+'</a><a class="dk" target="_blank" rel="noopener" href="'+esc(COPY.links.group)+'">'+esc(COPY.bar.group)+'</a><a class="ow" href="#/reviews" hidden><span class="och">'+esc(COPY.owner.chip)+'</span>'+esc(COPY.owner.reviews)+'<b class="ocn"></b></a><a class="lk" href="'+LINKS_URL+'" aria-label="LinkInBio">'+linkIc()+'</a></nav></div>';app.parentNode.insertBefore(b,app)})();if(window.WMBookCard)WMBookCard.configure({strings:COPY.bookcard,taskLabel:function(i){return tk(i)?tk(i).short:i},onUse:function(o){if(!st){location.hash='#/';return}useBook(o.task,{title:o.title,author:o.author,isbn:o.isbn,gr:o.gr,review:o.review,coverUrl:o.coverUrl})}});TASKS=a[1].tasks;CH=a[2];RB=a[3];RP=a[4];RPOLL=a[5];POP=(a[6]&&typeof a[6]==='object'&&!Array.isArray(a[6]))?a[6]:{};KS=(a[7]&&typeof a[7]==='object'&&!Array.isArray(a[7]))?a[7]:{};TS=(a[9]&&typeof a[9]==='object'&&!Array.isArray(a[9]))?a[9]:{};COMMITS=(a[10]&&typeof a[10]==='object'&&!Array.isArray(a[10]))?a[10]:{};(Array.isArray(a[8])?a[8]:[]).forEach(function(x){APPR[String(x).trim().toLowerCase()]=1});
+ COPY=a[0];(function(){var b=document.createElement('div');b.className='sitebar noprint';b.innerHTML='<div class="bi"><a class="br" href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.brand)+'</a><nav><a href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.blog)+'</a><a class="bk2" href="'+esc(COPY.links.kids)+'">'+esc(COPY.bar.kids)+'</a><a class="bv" href="#/vote" hidden>'+esc(COPY.bar.vote)+'</a><a class="dk" target="_blank" rel="noopener" href="'+esc(COPY.links.group)+'">'+esc(COPY.bar.group)+'</a><a class="ow" href="#/reviews" hidden><span class="och">'+esc(COPY.owner.chip)+'</span>'+esc(COPY.owner.reviews)+'<b class="ocn"></b></a><a class="ow2" href="#/rkedit" hidden aria-label="'+esc(COPY.owner.edit)+'"><i class="ph-bold ph-pencil-simple"></i><span>'+esc(COPY.owner.edit)+'</span></a><a class="lk" href="'+LINKS_URL+'" aria-label="LinkInBio">'+linkIc()+'</a></nav></div>';app.parentNode.insertBefore(b,app)})();if(window.WMBookCard)WMBookCard.configure({strings:COPY.bookcard,taskLabel:function(i){return tk(i)?tk(i).short:i},onUse:function(o){if(!st){location.hash='#/';return}useBook(o.task,{title:o.title,author:o.author,isbn:o.isbn,gr:o.gr,review:o.review,coverUrl:o.coverUrl})}});TASKS=a[1].tasks;CH=a[2];RB=a[3];RP=a[4];RPOLL=a[5];POP=(a[6]&&typeof a[6]==='object'&&!Array.isArray(a[6]))?a[6]:{};KS=(a[7]&&typeof a[7]==='object'&&!Array.isArray(a[7]))?a[7]:{};TS=(a[9]&&typeof a[9]==='object'&&!Array.isArray(a[9]))?a[9]:{};COMMITS=(a[10]&&typeof a[10]==='object'&&!Array.isArray(a[10]))?a[10]:{};(Array.isArray(a[8])?a[8]:[]).forEach(function(x){APPR[String(x).trim().toLowerCase()]=1});
  TASKS.forEach(function(x){TMAP[x.id]=x});
  CH.kids.kidsTasks.forEach(function(x){TMAP[x.id]=x;});
  if(CH.teen)CH.teen.teenTasks.forEach(function(x){TMAP[x.id]=x});
+ rkBoot();
  st=loadState();more=loadMore();pub=rj('wm-lib-pub');
  if(!st){var f0=more.order.filter(function(c){return more.items[c]&&more.items[c].v===1})[0];if(f0){st=more.items[f0];delete more.items[f0]}}
  if(st){st.main=st.main.filter(tk);st.adv=st.adv.filter(tk);var hadCid=!!st.cid;normMulti();if(!hadCid)try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
- restoreDraft();onHash();deepAdd();deepClub();if(fbOk)setTimeout(function(){prizeSync();clubResume()},0);
+ restoreDraft();onHash();deepAdd();deepClub();if(fbOk)setTimeout(function(){prizeSync();clubResume();rkSync()},0);
 }).catch(function(e){console.error(e);app.innerHTML='<p style="padding:24px;font:15px Inter">'+esc(COPY&&COPY.app?COPY.app.loadError:'')+'</p>'});
 })();

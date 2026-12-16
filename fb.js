@@ -225,5 +225,25 @@ api.reviewDecide=async function(it,status){
   if(status==='approved')b.set(doc(db,'approvedPrizeBooks',it.id),{title:it.title,author:it.author||'',taskId:String(it.taskId),prize:it.prize||'',createdAt:serverTimestamp()});
   await b.commit();
 };
+/* Riku's public challenge: everyone reads public/rikuChallenge; only the owner writes it.
+   Each publish also keeps the last 5 published versions in public/rikuChallengeHistory, newest first. */
+api.rikuGet=async function(){
+  var s=await getDoc(doc(db,'public','rikuChallenge'));
+  return s.exists()?s.data():null;
+};
+api.rikuHistory=async function(){
+  var s=await getDoc(doc(db,'public','rikuChallengeHistory'));
+  return s.exists()&&Array.isArray(s.data().versions)?s.data().versions:[];
+};
+api.rikuPublish=async function(d){
+  var u=auth&&auth.currentUser;if(!u||!api.isOwner)throw new Error('not owner');
+  var data={v:1,intro:d.intro||'',main:d.main,advanced:d.advanced||[],picks:d.picks||{},polls:d.polls||{}};
+  var old=await api.rikuHistory().catch(function(){return []});
+  var versions=[{at:Date.now(),data:data}].concat(old).slice(0,5);
+  var b=writeBatch(db);
+  b.set(doc(db,'public','rikuChallenge'),Object.assign({},data,{by:u.uid,updatedAt:serverTimestamp()}));
+  b.set(doc(db,'public','rikuChallengeHistory'),{versions:versions,updatedAt:serverTimestamp()});
+  await b.commit();
+};
 window.wmFB=api;
 api.ready.then(function(ok){window.dispatchEvent(new CustomEvent('wm-fb',{detail:ok}))});

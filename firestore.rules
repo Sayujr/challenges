@@ -252,6 +252,35 @@ service cloud.firestore {
         && request.resource.data.prize is string && request.resource.data.prize.size() <= 80;
       allow delete: if isAdmin();
     }
+    // Riku's public challenge: the home card, Read with Riku, the voting pages and share links read it.
+    // Everyone reads it; only Riku writes it, from "Edit my challenge". Books, notes and polls live in the picks and polls maps.
+    function rikuShape(d) {
+      return d.keys().hasOnly(['v', 'intro', 'main', 'advanced', 'picks', 'polls', 'by', 'updatedAt'])
+        && d.keys().hasAll(['v', 'intro', 'main', 'advanced', 'picks', 'polls', 'by', 'updatedAt'])
+        && d.v == 1
+        && d.intro is string && d.intro.size() <= 200
+        && d.main is list && d.main.size() >= 1 && d.main.size() <= 30
+        && d.advanced is list && d.advanced.size() <= 3
+        && d.picks is map && d.picks.size() <= 33
+        && d.polls is map && d.polls.size() <= 40
+        && d.by == request.auth.uid
+        && d.updatedAt == request.time;
+    }
+    match /public/rikuChallenge {
+      allow read: if true;
+      allow create, update: if isAdmin() && rikuShape(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    // The last 5 published versions, newest first, for one-tap restore. Only Riku reads or writes it.
+    match /public/rikuChallengeHistory {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin()
+        && onlyKeys(['versions', 'updatedAt'])
+        && request.resource.data.versions is list
+        && request.resource.data.versions.size() >= 1 && request.resource.data.versions.size() <= 5
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
     // Written by Riku (console/admin) only.
     match /commitWinners/{taskId} {
       allow read, write: if false;
