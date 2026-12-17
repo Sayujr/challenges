@@ -2716,8 +2716,11 @@ function fitRow(id,fit,bk,cls){
  var x=tk(id),on=onTask(id,bk),full=!!st.books[id]&&wantsOf(id).length>=MORE_MAX;
  return '<button class="atr'+(on?' on':'')+'" data-id="'+esc(id)+'"'+(on?' data-on="1"':'')+'>'+ic(x.icon)+'<span class="atn"><b>'+esc(x.name)+'</b>'+(fit==='best'?'<em class="fit b">'+esc(t('wtr.bestFit'))+'</em>':fit==='possible'?'<em class="fit p">'+esc(t('wtr.possibleFit'))+'</em>':'')+(on?'<small>'+esc(t('wtr.onTask'))+'</small>':full?'<small>'+esc(t('wtr.taskFull'))+'</small>':'')+'</span>'+icb('caret-right','ar')+'</button>';
 }
+/* A reread task only fits a book the reader has already finished. */
+function isReread(id){var x=tk(id);return !!x&&/\bre-?read/i.test(x.name+' '+(x.short||''))}
+function readBefore(bk){if(!st)return false;var hit=false;Object.keys(st.books).forEach(function(id){var b=st.books[id];if(!b)return;if(b.status==='done'&&sameBk(b,bk))hit=true;(b.more||[]).forEach(function(m){if(m.status==='done'&&sameBk(m,bk))hit=true})});return hit}
 function fitList(bk){
- var g={best:[],possible:[],other:[],no:[]};myTaskIds().forEach(function(id){g[fitOf(id,bk)].push(id)});
+ var g={best:[],possible:[],other:[],no:[]},rb=readBefore(bk);myTaskIds().forEach(function(id){var f=fitOf(id,bk);if(!rb&&isReread(id)&&(f==='best'||f==='possible'))f='other';g[f].push(id)});
  var h='';
  if(g.best.length)h+=g.best.map(function(id){return fitRow(id,'best',bk)}).join('');
  if(g.possible.length)h+=g.possible.map(function(id){return fitRow(id,'possible',bk)}).join('');
