@@ -1100,3 +1100,7 @@ body:has(.cfbar) .toast{bottom:150px}
 .addban b{display:block;font:700 14px/1.35 Inter}.addban small{display:block;margin-top:2px;font:500 12.5px/1.4 Inter;color:#e6dfd3}
 .szjump{margin:8px 14px 0;width:calc(100% - 28px)}
 .lw .addban{margin:8px 14px}
+
+.flash{display:flex;gap:8px;align-items:center;margin:4px 14px 8px;padding:12px 14px;border-radius:14px;background:#e8f5e9;color:#1b5e20;font:700 14px Inter}.flash i{font-size:20px}
+.bar3 a,.bar3 button{text-align:center;line-height:1.2;padding-left:4px;padding-right:4px}
+#szown .szh,.szh{line-height:1.35}#szown .szh{margin-bottom:16px}

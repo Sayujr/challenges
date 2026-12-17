@@ -15,7 +15,7 @@ window.addEventListener('wm-auth',function(){if(/^#\/signin/.test(location.hash)
 var app=document.getElementById('app');
 var COPY,TASKS,CH,TMAP={},RB={},RP={},RPOLL={},POP={},popOpen={},openRows={},welcomeOpen=false,rulesOpen=false,panelId=null,editLib=false,ownLib=false,fromStart=false,ownSel=12;
 var more={order:[],items:{}},APPR={},LIB={list:null,busy:false,err:false,sort:'joined',size:'all',theme:'all',fetching:{},byId:{}},pub=null,mineCounts=null;
-var sizesOwnFirst=false,KS={},TS={},ksSel=12,st=null,draft=null,addS=null,sizeSel='mirage',friend=null,certName='',libQ='',libTheme='all',libTab='adult',TC=null,TCasked=false,shareName=null,COMMITS={},libOpen={},libNudge=null,libFull=false;
+var flashMsg='',flashFor='',sizesOwnFirst=false,KS={},TS={},ksSel=12,st=null,draft=null,addS=null,sizeSel='mirage',friend=null,certName='',libQ='',libTheme='all',libTab='adult',TC=null,TCasked=false,shareName=null,COMMITS={},libOpen={},libNudge=null,libFull=false;
 
 /* ---------- helpers ---------- */
 function get(o,p){return p.split('.').reduce(function(a,k){return a==null?a:a[k]},o)}
@@ -157,7 +157,7 @@ function extraLine(s){
 }
 function doneIds(s){return Object.keys(s.books).filter(function(k){return tk(k)&&bookStatus(k,s)==='done'})}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function toast(m){var e=document.getElementById('toast');e.textContent=m;e.classList.add('on');toast.at=Date.now();clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},2600)}
+function toast(m,ms){var e=document.getElementById('toast');e.textContent=m;e.classList.add('on');toast.at=Date.now();clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},ms||2600)}
 function hideToasts(){clearTimeout(toast.t);var e=document.getElementById('toast');if(e)e.classList.remove('on');var u=document.getElementById('undo');if(u)u.classList.remove('on')}
 function loadState(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1&&!s.cs)s.compact=true;return s&&s.v===1?s:null}catch(e){return null}}
 function save(){normMulti();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}saveMore();queueSync()}
@@ -424,7 +424,7 @@ function sStart(){
  var w=COPY.start.welcome;
  h+='<div class="cp">'+'<p>'+md(w[0])+'</p>'+(welcomeOpen?w.slice(1).map(function(p){return '<p>'+md(p)+'</p>'}).join(''):'')+'<button class="tg" data-act="welcome" aria-expanded="'+welcomeOpen+'">'+esc(t(welcomeOpen?'start.less':'start.more'))+icb(welcomeOpen?'caret-up':'caret-down')+'</button></div>';
  h+='<div class="rules rc"><button class="tg" data-act="rules" aria-expanded="'+rulesOpen+'">'+esc(t('rules.title'))+icb(rulesOpen?'caret-up':'caret-down')+'</button>'+(rulesOpen?'<ul>'+COPY.rules.items.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>':'')+'</div>';
- if(fb())h+='<a class="lnk" href="#/signin">'+ic('floppy-disk')+esc(t('start.signin'))+'</a><a class="lnk" href="#/wall">'+ic('users-three')+esc(t('start.wall'))+'</a>';
+ if(fb())h+='<a class="lnk" href="#/signin">'+ic(st?'floppy-disk':'arrow-counter-clockwise')+esc(st?t('start.signin'):t('si.restoreBtn'))+'</a><a class="lnk" href="#/wall">'+ic('users-three')+esc(t('start.wall'))+'</a>';
  h+='<div class="sfoot noprint"><a href="'+esc(COPY.links.site)+'">'+esc(COPY.bar.blog)+'</a><a href="'+esc(COPY.links.kids)+'">'+esc(COPY.bar.kids)+'</a><a class="al" href="'+LINKS_URL+'">'+linkIc()+'LinkInBio</a></div>';
  return h+'</div></div>';
 }
@@ -863,6 +863,7 @@ function sCard(){
  if(st.kind==='kids')return sKidsCard();
  if(st.kind==='teen')return sTeenCard();
  var P=prog(st),h=swHtml()+top(dname(st),null,subLine(st),true,canRename(st))+bmoLink();
+ if(flashMsg){if(!flashFor)flashFor=location.hash;h+='<p class="flash" role="status">'+icb('check-circle')+esc(flashMsg)+'</p>'}
  h+='<div class="c2 wide"><div class="c1">'+commitBanners()+prizeNotes()+clubCard();
  h+='<div class="tgls"><div class="tgl" role="group"><button data-act="view" data-v="card" class="on">'+esc(t('card.card'))+'</button><button data-act="view" data-v="list">'+esc(t('card.list'))+'</button></div>';
  h+='<div class="tgl" role="group"><button data-act="compact" data-v="1" class="'+(st.compact?'on':'')+'">'+esc(t('card.compact'))+'</button><button data-act="compact" data-v="0" class="'+(st.compact?'':'on')+'">'+esc(t('card.full'))+'</button></div></div>';
@@ -1103,17 +1104,17 @@ function sWall(){
 function wallGo(){var el=document.getElementById('wn'),v=(el&&el.value||'').trim().slice(0,24);if(!v||!st)return;localStorage.setItem('wm-wall-name',v);localStorage.setItem('wm-wall','1');wallPush().then(function(){wallList=null;render();toast(t('wall.added'))})}
 function wallOut(){wmFB.wallRemove().then(function(){localStorage.removeItem('wm-wall');wallList=null;render()}).catch(function(){})}
 function sSignin(arg){
- var h=top(t('si.title'),st?'#/card':'#/');
+ var h=top(st?t('si.title'):t('si.restoreBtn'),st?'#/card':'#/');
  if(!fb())return h+'<p class="msg">'+esc(t('si.off'))+'</p>';
  var code=wmFB.code,em=wmFB.isEmail()?wmFB.email():'';
  if(em&&remoteHas===null&&!window._rt){window._rt=1;wmFB.load().then(function(x){remoteHas=x||false;render()})}
  if(arg)siTool=true;
  h+='<div class="si">';
  if(siMsg)h+='<p class="simsg" role="status">'+esc(siMsg)+'</p>';
- h+='<section><h3>'+esc(t('si.emailHead'))+'</h3>';
+ h+='<section><h3>'+esc(t(em?'si.emailHeadOn':st?'si.emailHead':'si.emailHeadNew'))+'</h3>';
  if(em)h+='<p>'+esc(t('si.signedIn',{email:em}))+'</p><button class="slink sio" data-act="signout">'+esc(t('si.signOut'))+'</button>';
  else if(wmFB.emailPending)h+='<p>'+esc(t('si.emailNeed'))+'</p><input class="in" id="se" type="email" autocomplete="email" maxlength="120" placeholder="'+esc(t('si.emailPh'))+'"><button class="cta" data-act="finishlink">'+esc(t('si.emailFinish'))+'</button>';
- else h+='<p>'+esc(t('si.emailLine'))+'</p><input class="in" id="se" type="email" autocomplete="email" maxlength="120" placeholder="'+esc(t('si.emailPh'))+'" aria-label="'+esc(t('si.emailPh'))+'"><button class="cta dark" data-act="sendlink">'+esc(t('si.emailSend'))+'</button>';
+ else h+='<p>'+esc(t(st?'si.emailLine':'si.emailLineNew'))+'</p><input class="in" id="se" type="email" autocomplete="email" maxlength="120" placeholder="'+esc(t('si.emailPh'))+'" aria-label="'+esc(t('si.emailPh'))+'"><button class="cta dark" data-act="sendlink">'+esc(t('si.emailSend'))+'</button>';
  h+='</section><div class="siq">';
  h+='<button class="cta ghost sm" data-act="sitool" aria-expanded="'+(siTool?'true':'false')+'">'+esc(t('si.codeBtn'))+'</button>';
  if(remoteHas)h+='<button class="cta ghost sm" data-act="useremote">'+esc(t('si.useRemote'))+'</button><small>'+esc(t('si.remoteLine'))+'</small>';
@@ -1137,7 +1138,7 @@ function doRestore(){
   if(!js){siMsg=t('si.restoreBad');render();return}
   var o;try{o=JSON.parse(js)}catch(e){o=null}
   if(!o||o.v!==1){siMsg=t('si.restoreBad');render();return}
-  confirmReplace(function(){st=o;save();draft=null;siMsg='';localStorage.setItem('wm-sync','1');location.hash='#/card';toast(t('si.restored'))});
+  confirmRestore(function(){st=o;save();draft=null;siMsg='';localStorage.setItem('wm-sync','1');flashMsg=t('si.restored');location.hash='#/card'});
  }).catch(function(){siMsg=t('si.fail');render()});
 }
 function doSendLink(){
@@ -1150,7 +1151,15 @@ function doFinishLink(){
  wmFB.finishEmail(v).then(function(ok){siMsg=ok?'':t('si.emailFail');if(ok){localStorage.setItem('wm-sync','1');wmFB.load().then(function(x){remoteHas=x;render()})}else render()});
 }
 function doSaveNow(){localStorage.setItem('wm-sync','1');wmFB.anon().then(function(){return wmFB.save(JSON.stringify(st))}).then(function(){siMsg=t('si.saved');render()}).catch(function(){siMsg=t('si.fail');render()})}
-function useRemote(){var o;try{o=JSON.parse(remoteHas)}catch(e){return}if(!o||o.v!==1)return;confirmReplace(function(){st=o;save();location.hash='#/card'})}
+function useRemote(){var o;try{o=JSON.parse(remoteHas)}catch(e){return}if(!o||o.v!==1)return;confirmRestore(function(){st=o;save();flashMsg=t('si.restored');location.hash='#/card'})}
+function confirmRestore(cb){
+ if(!st){cb();return}
+ var e=document.createElement('div');e.className='dim';
+ e.innerHTML='<div class="pop" role="dialog" aria-modal="true"><h4>'+esc(t('si.replaceTitle'))+'</h4><p>'+esc(t('si.replaceLine'))+'</p><button class="pb r" id="cy">'+esc(t('si.replaceYes'))+'</button><button class="pb g" id="cn2">'+esc(t('join.alreadyCancel'))+'</button></div>';
+ document.body.appendChild(e);
+ e.querySelector('#cy').onclick=function(){e.remove();cb()};
+ e.querySelector('#cn2').onclick=function(){e.remove()};
+}
 function friendHtml(p){
  if(p.w&&typeof p.w==='object')Object.keys(p.w).forEach(function(id){var a=p.w[id];if(/^own-[a-z0-9]+$/.test(id)&&Array.isArray(a)&&a[0])OWNX[id]={name:String(a[0]).slice(0,60),icon:/^[a-z-]{2,30}$/.test(a[1])?a[1]:'pencil-simple'}});
  var owner=p.o||'',ownerLabel=owner||t('names.anonOwner'),main=(p.m||[]).filter(tk),d=p.d||{},done=main.filter(function(i){return d[i]}).length;
@@ -2148,7 +2157,7 @@ function render(){
 }
 var lastRoute='';
 function closeOverlays(){[].slice.call(document.querySelectorAll('.dim')).forEach(function(e){e.remove()});closeSheet();fromStart=false;if(Date.now()-(toast.at||0)>500)hideToasts()}
-function onHash(){var r=location.hash;if(r!==lastRoute){lastRoute=r;closeOverlays();if(!/^#\/notify/.test(r))ntfP=null;panelId=null;if(!/^#\/add\//.test(r))addS=null;if(r==='#/sizes/edit'&&st&&(st.kind==='kids'||st.kind==='teen'))ksSel=SIZES.indexOf(st.main.length)>=0?st.main.length:12;
+function onHash(){var r=location.hash;if(r!==lastRoute){lastRoute=r;if(flashFor&&r!==flashFor){flashMsg='';flashFor=''}closeOverlays();if(!/^#\/notify/.test(r))ntfP=null;panelId=null;if(!/^#\/add\//.test(r))addS=null;if(r==='#/sizes/edit'&&st&&(st.kind==='kids'||st.kind==='teen'))ksSel=SIZES.indexOf(st.main.length)>=0?st.main.length:12;
  if(r==='#/sizes/edit'&&st&&st.kind!=='kids'&&st.kind!=='teen'){if(SIZES.indexOf(st.main.length)>=0)ownSel=st.main.length;sizeSel=CH[st.kind]&&st.kind!=='kids'?st.kind:'own'}window.scrollTo(0,0);track('page_view',{page_path:r||'#/'})}render()}
 async function initShare(){
  var cv=document.getElementById('sc');if(!cv)return;
