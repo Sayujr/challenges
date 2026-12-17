@@ -1109,7 +1109,8 @@
     "22624"
    ],
    "blog": true,
-   "kind": "specific"
+   "kind": "specific",
+   "mergedInto": "99"
   },
   {
    "id": "A17",
@@ -1357,18 +1358,22 @@
   },
   {
    "id": "99",
-   "name": "Read a banned or challenged book",
+   "name": "Read a banned book",
    "short": "Banned book",
    "icon": "prohibit",
-   "note": "A book that has been removed from a school, library or country, or that people have tried to remove.",
+   "note": "A book that has been banned somewhere, by a school, a library or a country. Reading it lets you judge for yourself what someone feared it might do.",
    "advanced": false,
    "tags": {
     "likes": [],
     "ways": [],
     "stretch": 1
    },
-   "q": "banned and challenged books",
-   "suggest": [],
+   "q": "banned books",
+   "suggest": [
+    "10762786",
+    "38447",
+    "22624"
+   ],
    "blog": false,
    "kind": "specific",
    "seed": 3,
