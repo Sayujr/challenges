@@ -53,12 +53,23 @@
 .bl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bl span{font:600 13px Inter;background:#f6f0e4;border-radius:99px;padding:5px 10px}
 .bar .kb{display:inline-flex;gap:4px}.bar .kb button.on{background:#202e4d;color:#fff}
 [hidden]{display:none!important}
+.pack{max-width:720px;margin:0 auto;padding:8px 16px 40px}
+.pack h2{margin:0 0 8px;font:700 clamp(26px,7vw,34px)/1.1 Fredoka,Inter;color:#202e4d}
+.pack p{margin:0 0 14px;font:600 16px/1.45 Inter,sans-serif;color:#4a5578}
+.pack img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 10px 30px -18px #0006;margin-bottom:16px}
+.pack .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pack .dl a{display:flex;align-items:center;gap:10px;background:#1d1b19;color:#fff;text-decoration:none;border-radius:14px;padding:14px 14px;font:700 15px/1.2 Inter,sans-serif}
+.pack .dl a i{font-size:22px;flex:none}.pack .dl a small{display:block;font:600 12px Inter,sans-serif;opacity:.75;margin-top:3px}
+@media(max-width:480px){.pack .dl{grid-template-columns:1fr}}
+@media print{.pack{display:none!important}}
 @media print{body{background:#fff}.noprint{display:none!important}.wrap{max-width:none;padding:0}.sheet,.cert{box-shadow:none;border-radius:0;width:100%;height:100vh;aspect-ratio:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cert{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <style id="pagesize">@page{size:A4;margin:0}</style>
 </head>
 <body>
 <div class="wrap" id="root"></div>
+<section class="pack noprint" id="pack"><h2>Get the full pack</h2><p>Seven bingo cards for ages 3 to 12, real book ideas for every square, a reading log and two certificates. Free to download and print, in colour or ink-saving.</p><img src="/kids/pack/wm-kids-book-bingo-pack-preview.png" alt="Pages from the Kids Book Bingo Pack" width="1280" height="720" loading="lazy"><div class="dl"><a href="/kids/pack/wm-kids-book-bingo-pack-color-us-letter.pdf" download><i class="ph-bold ph-download-simple"></i><span>Colour, US Letter<small>PDF, 506 KB</small></span></a><a href="/kids/pack/wm-kids-book-bingo-pack-color-a4.pdf" download><i class="ph-bold ph-download-simple"></i><span>Colour, A4<small>PDF, 516 KB</small></span></a><a href="/kids/pack/wm-kids-book-bingo-pack-ink-saving-us-letter.pdf" download><i class="ph-bold ph-download-simple"></i><span>Ink-saving, US Letter<small>PDF, 515 KB</small></span></a><a href="/kids/pack/wm-kids-book-bingo-pack-ink-saving-a4.pdf" download><i class="ph-bold ph-download-simple"></i><span>Ink-saving, A4<small>PDF, 530 KB</small></span></a></div></section>
+<script>(function(){if(location.hash!=='#pack')return;var n=0,t=setInterval(function(){var r=document.getElementById('root');if((r&&r.children.length>1)||++n>40){clearInterval(t);setTimeout(function(){document.getElementById('pack').scrollIntoView()},300)}},100)})();</script>
 <script>
 (function(){
 var KEY='wm-challenge-2027',COPY,CH,band='3-5',paper='a4',tab=location.hash==='#certificate'?'cert':'poster',childName='',typed=[];
