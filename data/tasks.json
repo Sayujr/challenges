@@ -36,7 +36,7 @@
   },
   {
    "id": "2",
-   "name": "A book about books",
+   "name": "Read a book about books",
    "short": "About books",
    "icon": "books",
    "note": "Books about reading and writing change how you read everything that comes after them. They are also a good way to find your next three books.",
@@ -146,7 +146,7 @@
   },
   {
    "id": "6",
-   "name": "A book from your birth year",
+   "name": "Read a book from your birth year",
    "short": "Your birth year",
    "icon": "cake",
    "note": "Reading something published in the year you were born is a quiet way to see what the world was reading when you arrived. It also gives you a fixed starting point when the shelves feel endless.",
@@ -165,7 +165,7 @@
   },
   {
    "id": "7",
-   "name": "A book that takes you to India",
+   "name": "Read a book that takes you to India",
    "short": "India",
    "icon": "map-pin",
    "note": "Indian writing is wide, from vernacular fiction in translation to history and essays. Pick a book where India is the setting and the subject.",
@@ -221,7 +221,7 @@
   },
   {
    "id": "10",
-   "name": "A book over 600 pages",
+   "name": "Read a book over 600 pages",
    "short": "Over 600 pages",
    "icon": "stack",
    "note": "A long book asks for steady attention over weeks, and rewards it with a world you can live in. Split it into small daily sections and it stops feeling like a wall.",
@@ -247,7 +247,7 @@
   },
   {
    "id": "11",
-   "name": "Science fiction",
+   "name": "Read a science fiction book",
    "short": "Science fiction",
    "icon": "rocket-launch",
    "note": "Science fiction is the genre that asks what would happen if one thing about the world were different. It is often the quickest way into big questions about technology and society.",
@@ -306,7 +306,7 @@
   },
   {
    "id": "15",
-   "name": "A book by a debut author",
+   "name": "Read a book by a debut author",
    "short": "Debut",
    "icon": "plant",
    "note": "A debut shows a writer before they have a reputation to protect, which often makes for a braver book. It is also a way to follow a new voice from the start.",
@@ -410,7 +410,7 @@
   },
   {
    "id": "19",
-   "name": "A graphic novel",
+   "name": "Read a graphic novel",
    "short": "Graphic novel",
    "icon": "chat-circle-text",
    "note": "A graphic novel puts the pictures to real work, so the pacing and the silences carry meaning too. It is a fast read that is often more affecting than it looks.",
@@ -436,7 +436,7 @@
   },
   {
    "id": "22",
-   "name": "An audiobook",
+   "name": "Listen to an audiobook",
    "short": "Audiobook",
    "icon": "headphones",
    "note": "An audiobook makes use of walks, commutes and chores that would otherwise be lost to reading. A good narrator can change how a familiar kind of book feels.",
@@ -457,7 +457,7 @@
   },
   {
    "id": "23",
-   "name": "A book from a list on this blog",
+   "name": "Read a book from a list on this blog",
    "short": "From this blog",
    "icon": "bookmark-simple",
    "note": "The blog is full of reviews of books that have already been read and argued over. Pick one that makes you curious and see whether you agree.",
@@ -476,7 +476,7 @@
   },
   {
    "id": "24",
-   "name": "A book adapted to film this year",
+   "name": "Read a book adapted to film this year",
    "short": "On screen this year",
    "icon": "film-slate",
    "note": "Reading the book before or after a film adaptation shows what each form can and cannot do. It is also a good excuse to talk about the book with someone who only saw the film.",
@@ -619,7 +619,7 @@
   },
   {
    "id": "34",
-   "name": "A crime novel",
+   "name": "Read a crime novel",
    "short": "Crime novel",
    "icon": "magnifying-glass",
    "note": "A good crime novel is a puzzle built from people, and it works as a quick way into a place and a time. It is easy to finish in a few evenings.",
@@ -648,7 +648,7 @@
   },
   {
    "id": "37",
-   "name": "A book by an Indian writer",
+   "name": "Read a book by an Indian writer",
    "short": "Indian writer",
    "icon": "flower-lotus",
    "note": "Writers in India work in many languages and often write about the country in ways visitors miss. Pick someone who lives and writes there, in English or in translation.",
@@ -676,7 +676,7 @@
   },
   {
    "id": "39",
-   "name": "A classic you think you already know",
+   "name": "Read a classic you think you already know",
    "short": "Familiar classic",
    "icon": "columns",
    "note": "Some classics are so well known that you feel you have read them. Reading one properly often shows you that the famous version is a rough summary.",
@@ -736,7 +736,7 @@
   },
   {
    "id": "41",
-   "name": "A philosophy book",
+   "name": "Read a philosophy book",
    "short": "Philosophy",
    "icon": "lightbulb",
    "note": "Philosophy is a set of questions that stay open, so you can start almost anywhere. Pick a book that argues with itself rather than one that only tells you what to think.",
@@ -764,7 +764,7 @@
   },
   {
    "id": "42",
-   "name": "A book about a place you want to visit",
+   "name": "Read a book about a place you want to visit",
    "short": "Place to visit",
    "icon": "airplane-tilt",
    "note": "Reading about a place before you go makes the trip richer, and reading about one you may never visit still gives you the walk. Choose somewhere you actually want to be.",
@@ -809,7 +809,7 @@
   },
   {
    "id": "45",
-   "name": "A book from a country you have never read",
+   "name": "Read a book from a country you have never read",
    "short": "New country",
    "icon": "flag",
    "note": "A book from a country you have never read teaches you its names, foods and worries along the way. Look at your last twenty books and pick a place that is not on that list.",
@@ -832,7 +832,7 @@
   },
   {
    "id": "67",
-   "name": "A book set in the mountains",
+   "name": "Read a book set in the mountains",
    "short": "Mountains",
    "icon": "mountains",
    "note": "A mountain setting tends to strip a story down to weather, effort and a few people. It is a good match for a cold evening and a long sitting.",
@@ -853,7 +853,7 @@
   },
   {
    "id": "68",
-   "name": "A book set by a river or the sea",
+   "name": "Read a book set by a river or the sea",
    "short": "River or sea",
    "icon": "waves",
    "note": "Water changes how a story moves, whether it is a river that carries people along or a sea that keeps them in. It is a good setting for slow, absorbing reading.",
@@ -876,7 +876,7 @@
   },
   {
    "id": "69",
-   "name": "A book set in a city you have lived in",
+   "name": "Read a book set in a city you have lived in",
    "short": "A city you know",
    "icon": "city",
    "note": "A book set in a city you have lived in lets you check it against your own memory. You may find that the author noticed things you walked past for years.",
@@ -897,7 +897,7 @@
   },
   {
    "id": "71",
-   "name": "A book from the diaspora",
+   "name": "Read a book from the diaspora",
    "short": "Diaspora",
    "icon": "path",
    "note": "Writers from the diaspora write about two places at once, often in sentences that carry both. Their books tend to be about belonging more than about either country.",
@@ -922,7 +922,8 @@
    "blog": true,
    "kind": "specific",
    "seed": 4,
-   "category": "people"
+   "category": "people",
+   "mergedInto": "93"
   },
   {
    "id": "74",
@@ -954,7 +955,7 @@
   },
   {
    "id": "75",
-   "name": "A book about myths and legends",
+   "name": "Read a book about myths and legends",
    "short": "Myths and legends",
    "icon": "tree",
    "note": "Myths are the oldest stories we still tell, and the same few keep returning in new clothes. Reading one in a fresh translation or retelling shows why.",
@@ -982,7 +983,7 @@
   },
   {
    "id": "85",
-   "name": "A book about a family across generations",
+   "name": "Read a book about a family across generations",
    "short": "Family saga",
    "icon": "users-three",
    "note": "A family saga lets you watch a few people change across decades while the country around them changes too. It is a good way to read history without a textbook.",
@@ -1022,7 +1023,7 @@
   },
   {
    "id": "A4",
-   "name": "A book you started twice and never finished",
+   "name": "Read a book you started twice and never finished",
    "short": "Started twice",
    "icon": "repeat",
    "note": "Most of us have a book we abandoned twice. Reading it to the end tells you whether the problem was the book or the moment.",
@@ -1034,7 +1035,7 @@
   },
   {
    "id": "A5",
-   "name": "A classic of philosophy, read in full",
+   "name": "Read a classic of philosophy in full",
    "short": "Philosophy classic",
    "icon": "scales",
    "note": "A philosophy classic read in full is very different from the famous quotations drawn from it. Allow a few weeks and a notebook.",
@@ -1051,7 +1052,7 @@
   },
   {
    "id": "A6",
-   "name": "A book written before 1700",
+   "name": "Read a book written before 1700",
    "short": "Before 1700",
    "icon": "scroll",
    "note": "A book from before 1700 shows how the world sounded before the modern novel existed. A good translation or a modern edition with notes makes it much easier.",
@@ -1068,7 +1069,7 @@
   },
   {
    "id": "A8",
-   "name": "An epic poem",
+   "name": "Read an epic poem",
    "short": "Epic poem",
    "icon": "sword",
    "note": "An epic poem is a long story told in verse, often meant to be heard in sittings. Choose a translation that reads like prose and take a canto at a time.",
@@ -1084,7 +1085,7 @@
   },
   {
    "id": "A11",
-   "name": "A book over a thousand years old",
+   "name": "Read a book over a thousand years old",
    "short": "Over 1,000 years old",
    "icon": "hourglass-high",
    "note": "A book over a thousand years old has survived many readers who copied it, argued with it and translated it. A good modern translation makes it easier than you might expect.",
@@ -1101,7 +1102,7 @@
   },
   {
    "id": "A14",
-   "name": "A book that has been banned somewhere",
+   "name": "Read a book that has been banned somewhere",
    "short": "Banned somewhere",
    "icon": "prohibit",
    "note": "A book that has been banned somewhere shows what someone feared it might do. Reading it is a good way to judge for yourself.",
@@ -1139,7 +1140,7 @@
   },
   {
    "id": "A18",
-   "name": "A book on a subject you know nothing about",
+   "name": "Read a book on a subject you know nothing about",
    "short": "New subject",
    "icon": "question",
    "note": "Choosing a subject you know nothing about is the quickest way to feel like a beginner again. Start with a short, well-regarded introduction.",
@@ -1265,7 +1266,7 @@
   },
   {
    "id": "94",
-   "name": "A book by a writer from the Middle East",
+   "name": "Read a book by a writer from the Middle East",
    "short": "Middle East",
    "icon": "globe-hemisphere-east",
    "note": "Novels, memoirs and poems from writers born or raised across the Middle East. Translated books count too.",
@@ -1284,7 +1285,7 @@
   },
   {
    "id": "95",
-   "name": "A book set in Japan or Korea",
+   "name": "Read a book set in Japan or Korea",
    "short": "Japan or Korea",
    "icon": "globe-hemisphere-east",
    "note": "Any book where the story takes place in Japan or Korea, in any period. It can be fiction or nonfiction.",
@@ -1303,7 +1304,7 @@
   },
   {
    "id": "96",
-   "name": "A horror novel",
+   "name": "Read a horror novel",
    "short": "Horror",
    "icon": "skull",
    "note": "Any novel meant to unsettle you, from a quiet ghost story to full gore.",
@@ -1322,7 +1323,7 @@
   },
   {
    "id": "97",
-   "name": "A manga or manhwa",
+   "name": "Read a manga or manhwa",
    "short": "Manga or manhwa",
    "icon": "book-open",
    "note": "Japanese manga or Korean manhwa, in print or on screen. A single volume counts.",
@@ -1341,7 +1342,7 @@
   },
   {
    "id": "98",
-   "name": "A nonfiction comic",
+   "name": "Read a nonfiction comic",
    "short": "Nonfiction comic",
    "icon": "chat-circle-text",
    "note": "A true story, history or science told as a comic or graphic book.",
@@ -1361,7 +1362,7 @@
   },
   {
    "id": "99",
-   "name": "A banned or challenged book",
+   "name": "Read a banned or challenged book",
    "short": "Banned book",
    "icon": "prohibit",
    "note": "A book that has been removed from a school, library or country, or that people have tried to remove.",
@@ -1380,7 +1381,7 @@
   },
   {
    "id": "100",
-   "name": "A book from a prize shortlist or winners list",
+   "name": "Read a book from a prize shortlist or winners list",
    "short": "Prize shortlist",
    "icon": "list-star",
    "note": "Pick any shortlist or winners list you like, then read one book from it.",
@@ -1399,7 +1400,7 @@
   },
   {
    "id": "101",
-   "name": "A book by a trans or nonbinary writer",
+   "name": "Read a book by a trans or nonbinary writer",
    "short": "Trans or nonbinary writer",
    "icon": "user-circle",
    "note": "Fiction or nonfiction, as long as the writer is trans or nonbinary.",
@@ -1418,7 +1419,7 @@
   },
   {
    "id": "102",
-   "name": "A book about immigration or refugees",
+   "name": "Read a book about immigration or refugees",
    "short": "Immigration",
    "icon": "airplane-takeoff",
    "note": "A story or true account of leaving one country for another.",
@@ -1437,7 +1438,7 @@
   },
   {
    "id": "103",
-   "name": "A true crime book",
+   "name": "Read a true crime book",
    "short": "True crime",
    "icon": "fingerprint",
    "note": "A real case, told with care. Pick a case you want to understand.",
@@ -1457,7 +1458,7 @@
   },
   {
    "id": "104",
-   "name": "A book about nature or the climate",
+   "name": "Read a book about nature or the climate",
    "short": "Nature and climate",
    "icon": "leaf",
    "note": "Nature writing, ecology or the climate crisis, fiction or nonfiction.",
@@ -1476,7 +1477,7 @@
   },
   {
    "id": "105",
-   "name": "A book about technology, AI or social media",
+   "name": "Read a book about technology, AI or social media",
    "short": "Tech and AI",
    "icon": "robot",
    "note": "How machines, software or the internet are changing our lives.",
@@ -1496,7 +1497,7 @@
   },
   {
    "id": "106",
-   "name": "A book about grief or healing",
+   "name": "Read a book about grief or healing",
    "short": "Grief or healing",
    "icon": "heart",
    "note": "A book about loss, or about slowly getting better.",
@@ -1515,7 +1516,7 @@
   },
   {
    "id": "107",
-   "name": "A book from a small independent press",
+   "name": "Read a book from a small independent press",
    "short": "Small press",
    "icon": "storefront",
    "note": "A book from a press with a small list. Check the spine or the first page.",
@@ -1534,7 +1535,7 @@
   },
   {
    "id": "108",
-   "name": "The book that has waited longest on your shelf",
+   "name": "Read the book that has waited longest on your shelf",
    "short": "Longest on shelf",
    "icon": "stack",
    "note": "The one you keep walking past. This is the year.",
@@ -1553,7 +1554,7 @@
   },
   {
    "id": "109",
-   "name": "A novel that imagines the life of a real person",
+   "name": "Read a novel that imagines the life of a real person",
    "short": "Life of a real person",
    "icon": "user-circle",
    "note": "A novel built around someone who really lived, such as Hamnet.",
@@ -1572,7 +1573,7 @@
   },
   {
    "id": "110",
-   "name": "A historical novel",
+   "name": "Read a historical novel",
    "short": "Historical novel",
    "icon": "scroll",
    "note": "A novel set in a past you did not live through.",
@@ -1591,7 +1592,7 @@
   },
   {
    "id": "111",
-   "name": "A book that breaks the rules of its genre",
+   "name": "Read a book that breaks the rules of its genre",
    "short": "Breaks its genre",
    "icon": "shuffle",
    "note": "A crime novel with no solution, a memoir told as fiction, a fantasy set in an office.",
@@ -1630,7 +1631,7 @@
   },
   {
    "id": "113",
-   "name": "A history of a time you know little about",
+   "name": "Read a history of a time you know little about",
    "short": "Unknown era",
    "icon": "hourglass-medium",
    "note": "Choose a period you never studied and read one book about it.",
@@ -1650,7 +1651,7 @@
   },
   {
    "id": "114",
-   "name": "A book about activism or resistance",
+   "name": "Read a book about activism or resistance",
    "short": "Activism",
    "icon": "megaphone",
    "note": "People organising, protesting or holding out against power.",
@@ -1670,7 +1671,7 @@
   },
   {
    "id": "115",
-   "name": "A history book by a writer of colour",
+   "name": "Read a history book by a writer of colour",
    "short": "History by writer of colour",
    "icon": "bank",
    "note": "History told by a writer of colour, on any subject.",
@@ -1690,7 +1691,7 @@
   },
   {
    "id": "116",
-   "name": "A travel memoir",
+   "name": "Read a travel memoir",
    "short": "Travel memoir",
    "icon": "airplane-tilt",
    "note": "A writer on the road, whether on foot, by train or by boat.",
@@ -1710,7 +1711,7 @@
   },
   {
    "id": "117",
-   "name": "A science book by a woman scientist",
+   "name": "Read a science book by a woman scientist",
    "short": "Woman scientist",
    "icon": "flask",
    "note": "A book about science by a scientist who is a woman.",
@@ -1730,7 +1731,7 @@
   },
   {
    "id": "118",
-   "name": "A book about money or economics",
+   "name": "Read a book about money or economics",
    "short": "Money",
    "icon": "coins",
    "note": "How money works, or how it fails to.",
@@ -1750,7 +1751,7 @@
   },
   {
    "id": "119",
-   "name": "A book about the body or health",
+   "name": "Read a book about the body or health",
    "short": "Body and health",
    "icon": "heartbeat",
    "note": "Medicine, the body or how to stay well.",
@@ -1770,7 +1771,7 @@
   },
   {
    "id": "120",
-   "name": "A cookbook, or a book about food",
+   "name": "Read a cookbook, or a book about food",
    "short": "Food",
    "icon": "chef-hat",
    "note": "A cookbook to read and cook from, or a book about where food comes from.",
@@ -1790,7 +1791,7 @@
   },
   {
    "id": "121",
-   "name": "An essay collection",
+   "name": "Read an essay collection",
    "short": "Essays",
    "icon": "pencil-line",
    "note": "A set of essays from one writer, to dip into.",
@@ -1810,7 +1811,7 @@
   },
   {
    "id": "122",
-   "name": "A Goodreads Choice 2026 winner",
+   "name": "Read a Goodreads Choice 2026 winner",
    "short": "Goodreads Choice 2026",
    "icon": "thumbs-up",
    "note": "A past winner. Choose any year you like.",
@@ -1829,7 +1830,7 @@
   },
   {
    "id": "123",
-   "name": "A Booker Prize winner",
+   "name": "Read a Booker Prize winner",
    "short": "Booker winner",
    "icon": "bookmarks",
    "note": "A past winner. Choose any year you like.",
@@ -1848,7 +1849,7 @@
   },
   {
    "id": "124",
-   "name": "A Pulitzer Prize winner",
+   "name": "Read a Pulitzer Prize winner",
    "short": "Pulitzer winner",
    "icon": "newspaper-clipping",
    "note": "A past winner. Choose any year you like.",
@@ -1867,7 +1868,7 @@
   },
   {
    "id": "125",
-   "name": "An International Booker winner",
+   "name": "Read an International Booker winner",
    "short": "Intl Booker winner",
    "icon": "globe-stand",
    "note": "A past winner. Choose any year you like.",
@@ -1886,7 +1887,7 @@
   },
   {
    "id": "126",
-   "name": "A Women's Prize winner",
+   "name": "Read a Women's Prize winner",
    "short": "Women's Prize winner",
    "icon": "flower",
    "note": "A past winner. Choose any year you like.",
@@ -1905,7 +1906,7 @@
   },
   {
    "id": "127",
-   "name": "A JCB Prize winner",
+   "name": "Read a JCB Prize winner",
    "short": "JCB winner",
    "icon": "flower-tulip",
    "note": "A past winner. Choose any year you like.",
@@ -1924,7 +1925,7 @@
   },
   {
    "id": "128",
-   "name": "A Mirage Awards winner",
+   "name": "Read a Mirage Awards winner",
    "short": "Mirage winner",
    "icon": "seal-check",
    "note": "A past winner. Choose any year you like.",
@@ -1943,7 +1944,7 @@
   },
   {
    "id": "129",
-   "name": "A Pulitzer Prize winner in nonfiction",
+   "name": "Read a Pulitzer Prize winner in nonfiction",
    "short": "Pulitzer nonfiction",
    "icon": "newspaper-clipping",
    "note": "A past winner. Choose any year you like.",
@@ -1963,7 +1964,7 @@
   },
   {
    "id": "130",
-   "name": "A Royal Society science book prize winner",
+   "name": "Read a Royal Society science book prize winner",
    "short": "Royal Society winner",
    "icon": "microscope",
    "note": "A past winner. Choose any year you like.",
@@ -1983,7 +1984,7 @@
   },
   {
    "id": "131",
-   "name": "A nonfiction prize winner",
+   "name": "Read a nonfiction prize winner",
    "short": "Nonfiction prize winner",
    "icon": "certificate",
    "note": "A past winner. Choose any year you like.",
