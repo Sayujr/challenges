@@ -491,12 +491,7 @@
     "stretch": 0
    },
    "q": "books adapted into films",
-   "suggest": [
-    "930",
-    "11713",
-    "38447",
-    "88815"
-   ],
+   "suggest": [],
    "blog": true,
    "kind": "specific",
    "seed": 6,
@@ -570,7 +565,7 @@
   },
   {
    "id": "28",
-   "name": "Read a book set where you live",
+   "name": "Read a book set where you live or have lived",
    "short": "Home",
    "icon": "house-line",
    "note": "A book set where you live lets you check an author's version of a place against your own. You may find streets you walk every day turned into something new.",
@@ -866,8 +861,7 @@
    "q": "books about the sea",
    "suggest": [
     "386299",
-    "153747",
-    "18505792"
+    "153747"
    ],
    "blog": true,
    "kind": "specific",
@@ -893,7 +887,8 @@
    "blog": true,
    "kind": "custom",
    "seed": 3,
-   "category": "world"
+   "category": "world",
+   "mergedInto": "28"
   },
   {
    "id": "71",
