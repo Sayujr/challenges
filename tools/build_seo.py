@@ -36,7 +36,9 @@ def short_desc(text, n=158):
     return out or text[:n]
 
 def gr_img(key): return 'https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/%s._SY180_.jpg' % key
-HEAD_ASSETS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
+HEAD_ASSETS = '''<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
