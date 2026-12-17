@@ -21,7 +21,8 @@
   "kids": "Kids Book Bingo",
   "custom": "My 2027 challenge",
   "friend": "{owner}'s challenge",
-  "anonOwner": "A friend"
+  "anonOwner": "A friend",
+  "basedRiku": "Based on Riku's challenge"
  },
  "start": {
   "title": "The 2027 Reading Challenge",
@@ -56,7 +57,8 @@
   "joinRikuSub": "Choose the same 12 tasks as me this year, with your own book picks (or mine!).",
   "signin": "Save or restore my challenge",
   "wall": "See who has joined",
-  "ticker": "{started} readers have started a 2027 challenge"
+  "ticker": "{started} readers have started a 2027 challenge",
+  "resumeSubRiku": "{name}, based on Riku's challenge. {done} of {total} tasks done"
  },
  "sizes": {
   "title": "Choose a size",
@@ -536,7 +538,8 @@
   "rikuOwner": "Riku",
   "ownerPrompt": "Your first name for the link",
   "ownerPlaceholder": "First name",
-  "useRiku": "Use Riku's list"
+  "useRiku": "Use Riku's list",
+  "rikuToast": "This copy is yours now. Pick any books you like."
  },
  "finish": {
   "bingoTitle": "Bingo",
@@ -721,7 +724,8 @@
   "convertNo": "Keep the Mirage Challenge",
   "inToast": "You're in. Happy reading in 2027.",
   "keptLine": "These books stay on your list: {books}.",
-  "keptToast": "Tasks that already have a book stay on your list."
+  "keptToast": "Tasks that already have a book stay on your list.",
+  "barLine": "Draft: your tasks are not locked yet."
  },
  "vote": {
   "title": "Help me choose",
@@ -817,7 +821,7 @@
   "off": "Saving is not available right now. Your challenge stays on this device.",
   "codeHead": "Private code",
   "codeLine": "Get a private code to keep, or use one you already have. You can open this challenge on another device with it.",
- "codeBtn": "Use a code instead",
+  "codeBtn": "Use a code instead",
   "getCode": "Get my private code",
   "copyCode": "Copy the code",
   "copied": "The code is copied.",
@@ -830,7 +834,7 @@
   "saveNow": "Save right now",
   "saved": "Your challenge is saved.",
   "useRemote": "Bring back the copy in my account",
- "remoteLine": "Replace this challenge with the one saved to your email.",
+  "remoteLine": "Replace this challenge with the one saved to your email.",
   "restoreHead": "Restore with a code",
   "restoreLabel": "Private code",
   "restorePh": "8 characters",

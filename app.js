@@ -173,7 +173,7 @@ function kidsBand(s){return s&&s.kind==='kids'&&s.band&&CH.kids.bands[s.band]?s.
 function mkState(kind,o){
  o=o||{};var c=CH[kind]||{};
  if(kind==='kids'){var kb=o.band||(o.main?inferBand(o.main):lastBand());if(!o.main)o=Object.assign({},o,{main:CH.kids.bands[kb||'3-5'].slice(),band:kb})}
- var name=o.name||(kind==='mirage'||kind==='riku'||kind==='12'||kind==='6'||kind==='kids'?t('names.'+kind):t('names.custom'));
+ var name=o.name||(kind==='mirage'||kind==='12'||kind==='6'||kind==='kids'?t('names.'+kind):t('names.custom'));
  var s0={v:1,kind:kind,name:name,owner:o.owner||'',main:(o.main||c.main||[]).filter(tk),adv:(o.adv||c.advanced||[]).filter(tk),books:{},view:'card',compact:true,seen:{},created:today()};
  if(kind==='kids')s0.band=o.band!=null?o.band:(inferBand(s0.main));
  if(kind==='teen')s0.hand=false;
@@ -181,7 +181,9 @@ function mkState(kind,o){
  return s0;
 }
 function isMirageList(s){var m=CH.mirage;return s.kind==='mirage'&&s.main.length===m.main.length&&s.main.every(function(i){return m.main.indexOf(i)>=0})}
-function dname(s){if(s.kind==='mirage'&&!isMirageList(s))return t('names.custom');return (s.kind&&s.kind!=='custom'&&s.kind!=='friend'&&COPY.names[s.kind])?COPY.names[s.kind]:s.name}
+function dname(s){if(s.kind==='mirage'&&!isMirageList(s))return t('names.custom');if(s.kind==='riku')return s.name&&s.name!==COPY.names.riku?s.name:t('names.custom');return (s.kind&&s.kind!=='custom'&&s.kind!=='friend'&&COPY.names[s.kind])?COPY.names[s.kind]:s.name}
+function subLine(s){var a=[];if(s.kind==='riku')a.push(t('names.basedRiku'));if(s.dr)a.push(t('draft.tag'));return a.join(' · ')}
+function canRename(s){return s.kind==='custom'||s.kind==='friend'||s.kind==='riku'}
 function layout(s){
  var main=s.main.filter(tk),adv=s.adv.filter(tk),cells=[],cols,i;
  if(main.length===21&&adv.length===3){
@@ -246,7 +248,8 @@ function top(title,back,sub,hash,rn){
  return '<div class="top">'+(back?'<a class="bk" href="'+back+'" aria-label="'+esc(t('app.back'))+'">'+icb('arrow-left')+'</a>':'')+'<div><div class="ttl">'+tt+'</div>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+(hash?hashHtml():'')+'</div></div>';
 }
 function nav(on){
- return '<nav class="nav noprint"><a href="#/card" class="'+(on==='card'?'on':'')+'">'+ic('squares-four')+t('app.tabs.card')+'</a><a href="#/list" class="'+(on==='list'?'on':'')+'">'+ic('list-checks')+t('app.tabs.list')+'</a><a href="#/progress" class="'+(on==='progress'?'on':'')+'">'+ic('chart-bar')+t('app.tabs.progress')+'</a></nav>';
+ var cb=st&&st.dr&&(on==='card'||on==='list')?'<div class="cfbar"><p>'+esc(t('draft.barLine'))+'</p><button class="cta" data-act="confirmdraft">'+esc(t('draft.confirm'))+'</button></div>':'';
+ return '<nav class="nav noprint">'+cb+'<a href="#/card" class="'+(on==='card'?'on':'')+'">'+ic('squares-four')+t('app.tabs.card')+'</a><a href="#/list" class="'+(on==='list'?'on':'')+'">'+ic('list-checks')+t('app.tabs.list')+'</a><a href="#/progress" class="'+(on==='progress'?'on':'')+'">'+ic('chart-bar')+t('app.tabs.progress')+'</a></nav>';
 }
 function readWith(id){useBook(id,RP[id])}
 function useBook(id,p){
@@ -412,7 +415,7 @@ function sStart(){
  var h=top(t('start.title'));
 
  var res='';
- if(st){var p=prog(st);res='<div class="sres"><a class="btn3" href="#/card">'+ic('book-open')+'<span>'+esc(t('start.resume'))+'<small>'+esc(t('start.resumeSub',{name:dname(st),done:p.md,total:p.total}))+'</small></span>'+icb('caret-right','ar')+'</a></div>'}
+ if(st){var p=prog(st);res='<div class="sres"><a class="btn3" href="#/card">'+ic('book-open')+'<span>'+esc(t('start.resume'))+'<small>'+esc(t(st.kind==='riku'?'start.resumeSubRiku':'start.resumeSub',{name:dname(st),done:p.md,total:p.total}))+'</small></span>'+icb('caret-right','ar')+'</a></div>'}
  h+='<div class="sgrid wide">'+res+'<div class="shero">'+heroHtml()+'</div><div class="srest">'+clubCard();
  h+='<button class="btn3 p" data-act="joinriku">'+ic('users-three')+'<span>'+esc(t('start.joinRiku'))+'<small>'+esc(rkN(t('start.joinRikuSub')))+'</small></span>'+icb('caret-right','ar')+'</button>';
  h+='<a class="btn3" href="#/make" data-act="newdraft">'+ic('sliders-horizontal')+'<span>'+esc(t('start.make'))+'<small>'+esc(t('start.makeSub'))+'</small></span>'+icb('caret-right','ar')+'</a>';
@@ -818,7 +821,7 @@ function sharedBlock(P,sq,noBanner){
  h+='<div class="bar3 noprint">'+(st.kind==='kids'?(st.dr?'':'<a href="kids/index.html">'+ic('printer')+esc(t('kids.print'))+'</a>'):'<a href="#/print">'+ic('printer')+esc(t('card.print'))+'</a>')+'<a href="#/share">'+ic('share-network')+esc(t('card.share'))+'</a>'+(young()?'':'<button data-act="gropen">'+ic('export')+esc(t('wtr.export'))+'</button>')+(fb()?'<a href="#/signin">'+ic('floppy-disk')+esc(t('card.save'))+'</a>':'')+'</div>';
  if(!young())h+='<a class="lnk noprint" href="#/profile">'+ic('books')+esc(t('wtr.profileLink'))+'</a>';
  h+=(young()?'':libPillHtml())+creatorBlock();
- if(st.kind==='custom'||st.kind==='friend')h+='<button class="lnk rn noprint" data-act="rename">'+ic('pencil-simple')+esc(t('ren.link'))+'</button>';
+ if(canRename(st))h+='<button class="lnk rn noprint" data-act="rename">'+ic('pencil-simple')+esc(t('ren.link'))+'</button>';
  return h;
 }
 function otherCardNote(){var n=Object.keys(st.books).filter(function(id){return tk(id)&&st.main.indexOf(id)<0&&st.adv.indexOf(id)<0}).length;return n?'<p class="kn">'+esc(t(n===1?'kids.otherOne':'kids.otherMany',{n:n}))+'</p>':''}
@@ -853,7 +856,7 @@ function sTeenCard(){
 function sCard(){
  if(st.kind==='kids')return sKidsCard();
  if(st.kind==='teen')return sTeenCard();
- var P=prog(st),h=swHtml()+top(dname(st),null,st.dr?t('draft.tag'):'',true,st.kind==='custom'||st.kind==='friend')+bmoLink();
+ var P=prog(st),h=swHtml()+top(dname(st),null,subLine(st),true,canRename(st))+bmoLink();
  h+='<div class="c2 wide"><div class="c1">'+commitBanners()+prizeNotes()+clubCard();
  h+='<div class="tgls"><div class="tgl" role="group"><button data-act="view" data-v="card" class="on">'+esc(t('card.card'))+'</button><button data-act="view" data-v="list">'+esc(t('card.list'))+'</button></div>';
  h+='<div class="tgl" role="group"><button data-act="compact" data-v="1" class="'+(st.compact?'on':'')+'">'+esc(t('card.compact'))+'</button><button data-act="compact" data-v="0" class="'+(st.compact?'':'on')+'">'+esc(t('card.full'))+'</button></div></div>';
@@ -870,7 +873,7 @@ function sCard(){
  return h+(panelId?panelHtml():'')+nav('card');
 }
 function sList(){
- var P=prog(st),h=swHtml()+top(dname(st),null,st.dr?t('draft.tag'):'')+bmoLink();
+ var P=prog(st),h=swHtml()+top(dname(st),null,subLine(st))+bmoLink();
  h+='<div class="tgls"><div class="tgl" role="group"><button data-act="view" data-v="card">'+esc(t('card.card'))+'</button><button data-act="view" data-v="list" class="on">'+esc(t('card.list'))+'</button></div></div>'+(st.kind==='kids'?kidsPills():'');
  var xl=extraLine(st);
  h+='<div class="prog"><i style="width:'+(P.total?Math.round(100*P.md/P.total):0)+'%"></i></div><div class="cnt">'+esc(t('list.count',{done:P.md,total:P.total})+(xl?', '+xl:''))+'</div>';
@@ -1227,7 +1230,7 @@ function confirmConvert(cb,kept){
 }
 function draftBox(){
  if(!st.dr)return '';
- return '<div class="draftbox"><p>'+esc(t('draft.line'))+'</p><button class="cta" data-act="confirmdraft">'+esc(t('draft.confirm'))+'</button><div class="dl"><a href="#/sizes/edit">'+ic('arrows-out-simple')+esc(t('draft.size'))+'</a><button data-act="edittasks">'+ic('list-plus')+esc(t('draft.tasks'))+'</button>'+(st.kind==='kids'?'<a href="kids/index.html">'+ic('printer')+esc(t('kids.print'))+'</a>':'')+'</div></div>';
+ return '<div class="draftbox"><p>'+esc(t('draft.line'))+'</p><div class="dl"><a href="#/sizes/edit">'+ic('arrows-out-simple')+esc(t('draft.size'))+'</a><button data-act="edittasks">'+ic('list-plus')+esc(t('draft.tasks'))+'</button>'+(st.kind==='kids'?'<a href="kids/index.html">'+ic('printer')+esc(t('kids.print'))+'</a>':'')+'</div></div>';
 }
 function confirmDraft(){
  var e=document.createElement('div');e.className='dim';
@@ -2164,7 +2167,7 @@ function allStates(){return more.order.map(function(c){return st&&c===st.cid?st:
 function otherStates(){return st?more.order.filter(function(c){return c!==st.cid}).map(function(c){return more.items[c]}).filter(Boolean):[]}
 function withState(s,fn){var o=st;st=s;try{return fn()}finally{st=o}}
 function pillLabel(s){
- if(s.kind==='riku')return COPY.names.riku;
+ if(s.kind==='riku')return s.name&&s.name!==COPY.names.riku?s.name:t('names.basedRiku');
  if(s.kind==='friend'&&s.name)return s.name;
  if(s.kind==='mirage'&&isMirageList(s))return COPY.names.mirage;
  if(s.kind==='kids')return COPY.names.kids;
@@ -2211,7 +2214,7 @@ function joinFlow(p){
  }
  var ex=findJoined(p,libId);
  if(ex&&st&&(libId||Object.keys(ex.books).length)){if(ex.cid!==st.cid)switchTo(ex.cid);toast(t('multi.already',{name:label}));location.hash='#/card';return}
- function go(opt){opt=opt||{};opt.joined=!!libId;begin(mk(),opt);if(libId){libCountJoin(libId);toast(t('multi.joinedToast',{name:label}))}else if(opt.add)toast(t('multi.joinedToast',{name:label}))}
+ function go(opt){opt=opt||{};opt.joined=!!libId;begin(mk(),opt);if(libId){libCountJoin(libId);toast(t('multi.joinedToast',{name:label}))}else if(kind==='riku')toast(t('join.rikuToast'));else if(opt.add)toast(t('multi.joinedToast',{name:label}))}
  if(!st||!Object.keys(st.books).length){go();return}
  askBoth(label,function(m){if(m==='both')go({add:true});else if(m==='replace')go()});
 }
@@ -2545,7 +2548,7 @@ app.addEventListener('click',function(e){
 });
 function renameDlg(){
  var e=document.createElement('div');e.className='dim';
- e.innerHTML='<div class="pop" role="dialog" aria-modal="true" aria-label="'+esc(t('ren.title'))+'"><h4>'+esc(t('ren.title'))+'</h4><input class="in" id="rnm" maxlength="40" autocomplete="off" value="'+esc(st.name||'')+'" aria-label="'+esc(t('ren.title'))+'"><button class="pb r" id="rok">'+esc(t('ren.save'))+'</button><button class="pb g" id="rno">'+esc(t('ren.cancel'))+'</button></div>';
+ e.innerHTML='<div class="pop" role="dialog" aria-modal="true" aria-label="'+esc(t('ren.title'))+'"><h4>'+esc(t('ren.title'))+'</h4><input class="in" id="rnm" maxlength="40" autocomplete="off" value="'+esc(dname(st)||'')+'" aria-label="'+esc(t('ren.title'))+'"><button class="pb r" id="rok">'+esc(t('ren.save'))+'</button><button class="pb g" id="rno">'+esc(t('ren.cancel'))+'</button></div>';
  document.body.appendChild(e);var inp=e.querySelector('#rnm');inp.focus();inp.select();
  function go(){var v=inp.value.trim().replace(/\s+/g,' ').slice(0,40);if(!v)return;st.name=v;save();e.remove();render()}
  e.querySelector('#rok').onclick=go;e.querySelector('#rno').onclick=function(){e.remove()};
