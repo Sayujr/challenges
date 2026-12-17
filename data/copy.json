@@ -82,7 +82,11 @@
   "start": "Start this challenge",
   "fromList": "Start from a list",
   "pickNumber": "Or pick a number and choose every task",
-  "hardTag": "Hard mode"
+  "hardTag": "Hard mode",
+  "addBanner": "Adding {title} to your challenge",
+  "addLine": "Pick a challenge and start it. The book goes on your card next.",
+  "orList": "Or start from a list",
+  "jumpSub": "Pick a number and choose every task"
  },
  "make": {
   "title": "Build my own",

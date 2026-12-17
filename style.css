@@ -1085,3 +1085,18 @@ body.teenmode .si .siq small,body.teenmode .si .siq{font-family:'Space Grotesk',
 .app:has(.cfbar){padding-bottom:160px}
 .draftbox .dl{margin-top:10px}
 body:has(.cfbar) .toast{bottom:150px}
+
+/* size screen: clear selected state, sticky start button, book banner */
+.sz{position:relative}
+.sz.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red),0 6px 16px rgba(179,38,30,.15);filter:saturate(1.15)}
+.szn button.on{background:var(--ink)!important;color:#fff;border-color:var(--ink)}
+.szck{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;z-index:1}
+.szn .szck{top:auto;bottom:-8px;right:50%;transform:translateX(50%);width:20px;height:20px;font-size:12px;border:2px solid #fff}
+.stkcta{position:sticky;bottom:0;z-index:5;background:linear-gradient(rgba(255,255,255,0),#fff 30%);padding:14px 0 max(10px,env(safe-area-inset-bottom))}
+.stkcta .cta{margin:0 18px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.app:has(.stkcta){padding-bottom:16px}
+.addban{display:flex;gap:10px;align-items:flex-start;margin:4px 14px 6px;padding:12px 14px;border-radius:14px;background:#1d1b19;color:#fff}
+.addban i{font-size:22px;color:var(--gold);flex:none;margin-top:1px}
+.addban b{display:block;font:700 14px/1.35 Inter}.addban small{display:block;margin-top:2px;font:500 12.5px/1.4 Inter;color:#e6dfd3}
+.szjump{margin:8px 14px 0;width:calc(100% - 28px)}
+.lw .addban{margin:8px 14px}
