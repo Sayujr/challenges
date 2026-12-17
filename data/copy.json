@@ -889,6 +889,28 @@
   "has": "has a book",
   "cancel": "Keep my list"
  },
+  "wl": {
+  "add": "Add to watchlist",
+  "on": "On your watchlist",
+  "introTitle": "Add to watchlist",
+  "introLine": "Keep this book on your watchlist so you can compare new and used prices across Bookshop.org, Amazon, Walmart and eBay before you buy.",
+  "introYes": "Add to watchlist",
+  "introNo": "Not now",
+  "added": "Added to your watchlist",
+  "removed": "Removed from your watchlist",
+  "menu": "My watchlist",
+  "title": "My watchlist",
+  "count": "{n} books",
+  "countOne": "1 book",
+  "empty": "No books on your watchlist yet. Tap the eye icon next to a book to add it.",
+  "buyNew": "Support us: buy new",
+  "amazon": "Amazon",
+  "walmart": "Walmart",
+  "ebay": "eBay",
+  "finder": "Cheapest new or used",
+  "remove": "Remove from watchlist",
+  "unknownAuthor": "Unknown author"
+ },
  "bar": {
   "brand": "Wandering Mirages",
   "blog": "Blog",

@@ -1105,3 +1105,24 @@ body:has(.cfbar) .toast{bottom:150px}
 .bar3 a,.bar3 button{text-align:center;line-height:1.2;padding-left:4px;padding-right:4px}
 #szown .szh,.szh{line-height:1.35}#szown .szh{margin-bottom:16px}
 .rline{display:flex;gap:8px;margin:10px 18px 4px;font:500 13.5px/1.45 Inter;color:#4a463f}.rline i{color:var(--red);font-size:18px;flex:none;margin-top:1px}
+
+/* watchlist */
+.wlb{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#efe8db;color:var(--ink);font-size:19px;line-height:1;padding:0;border:0;cursor:pointer}
+.wlb.on{background:var(--ink);color:var(--gold)}
+.bsb .wlb.sh{margin-left:auto}
+.wsh h3 .wlb.sh{float:right;margin-left:8px;margin-top:-2px}
+.wlb.sm{margin-left:6px;vertical-align:middle;width:30px;height:30px;font-size:17px}
+.hitw{display:flex;gap:6px;align-items:center;margin:0 14px 7px}
+body .hitw .hit{margin:0;flex:1;width:auto;min-width:0}
+body.kidsmode .hitw,body.teenmode .hitw{margin-bottom:10px}
+.sitebar nav a.wlm{display:inline-flex;gap:4px;align-items:center}.sitebar nav a.wlm i{font-size:15px}
+@media (max-width:699px){.sitebar nav a.wlm span{display:none}.sitebar nav a.wlm i{font-size:17px}}
+.wlc{padding:0 14px 20px}
+.wlcd{background:#fff;border:1px solid #eadfcc;border-radius:16px;padding:12px;margin-bottom:12px}
+.wlt{display:flex;gap:12px;align-items:flex-start}
+.wlt img,.wlt .nc{flex:none;width:64px;height:96px;border-radius:4px;object-fit:cover;background:#f3dcd6;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.wlt .nc{display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;padding:4px;overflow:hidden}
+.wlt>div{flex:1;min-width:0}.wlt b{display:block;font:600 19px/1.15 Newsreader,serif}.wlt>div span{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.wll{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.wll a{font:700 12.5px Inter;padding:8px 12px;border-radius:99px;background:#efe8db;color:var(--ink);text-decoration:none}
+.wll a.gold{background:var(--red);color:#fff}
