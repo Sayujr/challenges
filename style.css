@@ -1126,3 +1126,8 @@ body.kidsmode .hitw,body.teenmode .hitw{margin-bottom:10px}
 .wll{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .wll a{font:700 12.5px Inter;padding:8px 12px;border-radius:99px;background:#efe8db;color:var(--ink);text-decoration:none}
 .wll a.gold{background:var(--red);color:#fff}
+
+/* watched books: small filled eye on the cover, and the buy page links */
+.obi{position:relative}.wle{position:absolute;right:2px;bottom:2px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.wlop{display:inline-flex;align-items:center;gap:6px;font:700 13px Inter;color:var(--red);text-decoration:underline;text-underline-offset:3px;margin:0 0 12px}
+.wlcp{display:inline-block;font:600 12.5px Inter;color:var(--mute);text-decoration:underline;text-underline-offset:3px;margin-top:10px}

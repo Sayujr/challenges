@@ -8,7 +8,7 @@
 (function(){
  if(window.WMBookCard)return;
  var base=(function(){var s=document.currentScript;return s&&s.src?s.src.replace(/[^\/]*$/,''):'/'})();
- var S={goodreads:'Goodreads',bookshop:'Buy on Bookshop',review:'Read the review',avg:'{avg} on Goodreads',gave:'Riku gave it {n}',use:'Use this book for {task}',close:'Close'};
+ var S={goodreads:'Goodreads',bookshop:'Buy on Bookshop',cheaper:'Check cheaper prices',review:'Read the review',avg:'{avg} on Goodreads',gave:'Riku gave it {n}',use:'Use this book for {task}',close:'Close'};
  var cfg={strings:S,onUse:null,taskLabel:function(id){return id},bookshopId:'133102'};
  var db=null,dbp=null,card=null,cur=null,hideT=null,showT=null;
  function f(s,v){return String(s).replace(/\{(\w+)\}/g,function(m,k){return v&&v[k]!=null?v[k]:m})}
@@ -43,7 +43,7 @@
   if(o.desc)h+='<p class="ds">'+esc(o.desc)+'</p>';
   h+='<div class="ln">';
   if(o.gr)h+='<a target="_blank" rel="noopener" href="https://www.goodreads.com/book/show/'+esc(o.gr)+'">'+esc(S.goodreads)+'</a>';
-  if(/^\d{13}$/.test(o.isbn))h+='<a target="_blank" rel="noopener" href="https://bookshop.org/a/'+cfg.bookshopId+'/'+o.isbn+'">'+esc(S.bookshop)+'</a>';
+  if(/^\d{13}$/.test(o.isbn))h+='<a target="_blank" rel="noopener" href="https://bookshop.org/a/'+cfg.bookshopId+'/'+o.isbn+'">'+esc(S.bookshop)+'</a><a target="_blank" rel="noopener" href="https://books.wanderingmirages.com/buy/?book='+o.isbn+'">'+esc(S.cheaper)+'</a>';
   if(o.review)h+='<a target="_blank" rel="noopener" href="'+esc(o.review)+'">'+esc(S.review)+'</a>';
   h+='</div>';
   if(o.task&&cfg.onUse)h+='<button class="use">'+esc(f(S.use,{task:cfg.taskLabel(o.task)}))+'</button>';

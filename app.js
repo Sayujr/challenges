@@ -2704,7 +2704,7 @@ function fillIsbns(){
 function moreHtml(id,bs){
  var m=moreOf(id),h='',ws=wantsOf(id),room=MORE_MAX-ws.length;
  var rows=function(arr){return arr.map(function(pr){var x=pr[0],i=pr[1],bonus=x.status==='done';
-  return '<div class="mine ob"><div class="obi">'+(x.cover?'<img alt="" loading="lazy" src="'+coverUrl(x.cover,'M')+'" onerror="this.remove()">':'<span class="nc2">'+esc(x.title)+'</span>')+'</div><div><b>'+esc(x.title)+'</b><span>'+esc(x.author||t('add.unknownAuthor'))+'</span><span><span class="chipx'+(bonus?' bn':'')+'">'+esc(t(bonus?'wtr.bonusLabel':'wtr.tbrChip'))+'</span>'+(x.pr?' <span class="chipx pz">'+esc(t('prize.pending'))+'</span>':'')+(bonus?' '+stars(x.stars||0):'')+'</span>'+(bonus?'':'<div class="acts">'+(bs==='want'&&!x.pr?'<button data-act="makemain" data-id="'+id+'" data-i="'+i+'">'+esc(t('wtr.makeMain'))+'</button>':'')+'<button data-act="rmmore" data-id="'+id+'" data-i="'+i+'">'+esc(t('wtr.remove'))+'</button>'+(bs==='done'?'<button data-act="seefit" data-id="'+id+'" data-i="'+i+'">'+esc(t('wtr.seeFit'))+'</button>':'')+'</div>')+'</div></div>'}).join('')};
+  return '<div class="mine ob"><div class="obi">'+(wlHas(x)?'<span class="wle" role="img" aria-label="'+esc(t('wl.on'))+'"><i class="ph-fill ph-eye"></i></span>':'')+(x.cover?'<img alt="" loading="lazy" src="'+coverUrl(x.cover,'M')+'" onerror="this.remove()">':'<span class="nc2">'+esc(x.title)+'</span>')+'</div><div><b>'+esc(x.title)+'</b><span>'+esc(x.author||t('add.unknownAuthor'))+'</span><span><span class="chipx'+(bonus?' bn':'')+'">'+esc(t(bonus?'wtr.bonusLabel':'wtr.tbrChip'))+'</span>'+(x.pr?' <span class="chipx pz">'+esc(t('prize.pending'))+'</span>':'')+(bonus?' '+stars(x.stars||0):'')+'</span>'+(bonus?'':'<div class="acts">'+(bs==='want'&&!x.pr?'<button data-act="makemain" data-id="'+id+'" data-i="'+i+'">'+esc(t('wtr.makeMain'))+'</button>':'')+'<button data-act="rmmore" data-id="'+id+'" data-i="'+i+'">'+esc(t('wtr.remove'))+'</button>'+(bs==='done'?'<button data-act="seefit" data-id="'+id+'" data-i="'+i+'">'+esc(t('wtr.seeFit'))+'</button>':'')+'</div>')+'</div></div>'}).join('')};
  var idx=m.map(function(x,i){return [x,i]});
  var w=idx.filter(function(p){return p[0].status!=='done'}),bn=idx.filter(function(p){return p[0].status==='done'});
  if(w.length)h+='<div class="ol">'+esc(t(bs==='done'?'wtr.alsoOn':'wtr.others'))+'</div>'+rows(w);
@@ -2811,9 +2811,14 @@ function wlIsbn13(s){
  s=isbnOk(s);if(s.length!==10)return s;
  var b='978'+s.slice(0,9),sum=0;for(var i=0;i<12;i++)sum+=Number(b[i])*(i%2?3:1);return b+((10-sum%10)%10);
 }
+var BUYPAGE='https://books.wanderingmirages.com/buy/';
+function wlRef(k){var i=wlIsbn13(k.isbn||'');return i.length===13?i:encodeURIComponent((k.title||'')+'|'+(k.author||''))}
+function wlCheaper(k){var i=wlIsbn13(k.isbn||'');return BUYPAGE+'?book='+(i.length===13?i:encodeURIComponent((k.title||'')+'|'+(k.author||'')))}
+function wlBuyUrl(a){return BUYPAGE+'?watch='+a.map(wlRef).join(',')}
 function sWatchlist(){
  var a=wlLoad(),h=top(t('wl.title'),'#/',a.length?t(a.length===1?'wl.countOne':'wl.count',{n:a.length}):'');
  if(!a.length)return h+'<p class="msg">'+esc(t('wl.empty'))+'</p>';
+ h+='<a class="wlop" target="_blank" rel="noopener" href="'+esc(wlBuyUrl(a))+'">'+ic('arrow-square-out')+esc(t('wl.openBuy'))+'</a>';
  h+='<div class="wlc">';
  a.forEach(function(k){
   var q=encodeURIComponent((k.title+' '+(k.author||'')).trim()),i13=wlIsbn13(k.isbn),i=isbnOk(k.isbn);
@@ -2823,7 +2828,7 @@ function sWatchlist(){
   L.push(['https://www.walmart.com/search?q='+q,t('wl.walmart')]);
   L.push(['https://www.ebay.com/sch/i.html?_nkw='+q+'&_sacat=267',t('wl.ebay')]);
   if(i)L.push(['https://www.bookfinder.com/search/?isbn='+i,t('wl.finder')]);
-  h+='<div class="wlcd"><div class="wlt">'+(i?'<img alt="" loading="lazy" data-t="'+esc(k.title)+'" src="https://covers.openlibrary.org/b/isbn/'+i+'-M.jpg?default=false" onerror="wmNoCover(this)">':'<span class="nc tt"><span>'+esc(k.title)+'</span></span>')+'<div><b>'+esc(k.title)+'</b><span>'+esc(k.author||t('wl.unknownAuthor'))+'</span></div>'+wlBtn(k,'rm')+'</div><div class="wll">'+L.map(function(x){return '<a'+(x[2]?' class="gold"':'')+' target="_blank" rel="noopener sponsored" href="'+esc(x[0])+'">'+esc(x[1])+'</a>'}).join('')+'</div></div>';
+  h+='<div class="wlcd"><div class="wlt">'+(i?'<img alt="" loading="lazy" data-t="'+esc(k.title)+'" src="https://covers.openlibrary.org/b/isbn/'+i+'-M.jpg?default=false" onerror="wmNoCover(this)">':'<span class="nc tt"><span>'+esc(k.title)+'</span></span>')+'<div><b>'+esc(k.title)+'</b><span>'+esc(k.author||t('wl.unknownAuthor'))+'</span></div>'+wlBtn(k,'rm')+'</div><div class="wll">'+L.map(function(x){return '<a'+(x[2]?' class="gold"':'')+' target="_blank" rel="noopener sponsored" href="'+esc(x[0])+'">'+esc(x[1])+'</a>'}).join('')+'</div><a class="wlcp" target="_blank" rel="noopener" href="'+esc(wlCheaper(k))+'">'+esc(t('wl.cheaper'))+'</a></div>';
   if(!i&&!wlTried[bkKey(k)]){wlTried[bkKey(k)]=1;resolveBook(k).then(function(r){if(!r.isbn)return;var b=wlLoad(),j=wlFind(k,b);if(j>=0&&!b[j].isbn){b[j].isbn=r.isbn;wj(WLK,b);if(/^#\/watchlist/.test(location.hash))render()}})}
  });
  return h+'</div>';
@@ -2956,7 +2961,7 @@ function profRow(e){
  var chips=e.tasks.length?e.tasks.map(function(id){return '<span class="tk">'+esc(taskShort(id))+'</span>'}).join(''):'<span class="tk no">'+esc(t('wtr.noTask'))+'</span><button class="sm" data-act="atbook" data-k="'+esc(e.key)+'">'+esc(t('wtr.addToTask'))+'</button>'+wlBtn(e,'sm');
  var ni=e.isbn?'':'<div class="ni">'+esc(t('wtr.noIsbnBook'))+'<div class="bs"><button data-act="isbned" data-k="'+esc(e.key)+'">'+esc(t('wtr.pickEdition'))+'</button><button data-act="isbntype" data-k="'+esc(e.key)+'">'+esc(t('wtr.typeIsbn'))+'</button></div></div>';
  var fu=st&&firstUpOf(st),fuTag=fu&&e.tasks.indexOf(fu.id)>=0&&sameBk(e,fu.b)?'<span class="tk fup2">'+esc(t('sh.firstUp'))+'</span>':'';
- return '<div class="prow"><div class="obi pi">'+(e.cover?'<img alt="" loading="lazy" src="'+coverUrl(e.cover,'M')+'" onerror="this.remove()">':'<span class="nc2">'+esc(e.title)+'</span>')+'</div><div class="pr1"><b>'+esc(e.title)+'</b><span class="pa">'+esc(e.author||t('add.unknownAuthor'))+'</span><div>'+fuTag+chips+'</div>'+ni+'</div></div>';
+ return '<div class="prow"><div class="obi pi">'+(wlHas(e)?'<span class="wle" role="img" aria-label="'+esc(t('wl.on'))+'"><i class="ph-fill ph-eye"></i></span>':'')+(e.cover?'<img alt="" loading="lazy" src="'+coverUrl(e.cover,'M')+'" onerror="this.remove()">':'<span class="nc2">'+esc(e.title)+'</span>')+'</div><div class="pr1"><b>'+esc(e.title)+'</b><span class="pa">'+esc(e.author||t('add.unknownAuthor'))+'</span><div>'+fuTag+chips+'</div>'+ni+'</div></div>';
 }
 function sProfile(){
  var list=profBooks(),w=wider(),h=top(t('wtr.profileTitle'),'#/card',null,true);
