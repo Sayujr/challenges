@@ -10,6 +10,7 @@ COPY, TASKS, CH, RB = J('data/copy.json'), J('data/tasks.json')['tasks'], J('dat
 TM = {t['id']: t for t in TASKS}
 MAIN, ADV = CH['mirage']['main'], CH['mirage']['advanced']
 REST = [t['id'] for t in TASKS if t['id'] not in MAIN + ADV]
+LISTED = MAIN + ADV + [i for i in REST if not TM[i].get('mergedInto')]
 ALL = MAIN + ADV + REST
 e = lambda s: html.escape(str(s), quote=True)
 N = COPY['notes']
@@ -97,7 +98,7 @@ def tasks_index():
     desc = COPY['start']['welcome'][1].split('(')[0].strip() if False else 'The main challenge has 21 tasks, with three harder ones for anyone who wants more.'
     def lst(ids): return '<ul class="tl2">' + ''.join('<li><a href="/tasks/%s/"><b>%s</b><span>%s</span></a></li>' % (SL[i], e(TM[i]['short']), e(TM[i]['name'])) for i in ids) + '</ul>'
     b = '<div class="top"><a class="bk" href="/" aria-label="%s"><i class="ph-bold ph-arrow-left"></i></a><div><h1 class="ttl">%s</h1></div></div>' % (e(COPY['app']['back']), e(SITE_NAME))
-    b += '<div class="td"><h2 class="sgh">Main challenge tasks</h2>%s<h2 class="sgh">Advanced tasks</h2>%s<h2 class="sgh">More tasks</h2>%s</div><a class="cta" href="/#/sizes">Start the challenge</a>' % (lst(MAIN), lst(ADV), lst(REST))
+    b += '<div class="td"><h2 class="sgh">Main challenge tasks</h2>%s<h2 class="sgh">Advanced tasks</h2>%s<h2 class="sgh">More tasks</h2>%s</div><a class="cta" href="/#/sizes">Start the challenge</a>' % (lst(MAIN), lst(ADV), lst([i for i in REST if not TM[i].get('mergedInto')]))
     page = '<!DOCTYPE html>\n<html lang="en">\n<head>\n' + META + head(title, desc, SITE + '/tasks/') + '\n' + HEAD_ASSETS + '\n</head>\n<body>\n<main class="app">' + b + '</main>\n</body>\n</html>\n'
     os.makedirs(os.path.join(ROOT, 'tasks'), exist_ok=True)
     open(os.path.join(ROOT, 'tasks', 'index.html'), 'w', encoding='utf-8').write(page)
@@ -117,8 +118,14 @@ def home():
         {'@type': 'ItemList', 'name': TITLE, 'numberOfItems': len(items), 'itemListElement': items}]})
     sub('index.html', 'seo-head', '\n' + head(TITLE, desc, SITE + '/', j) + '\n')
     li = lambda ids: '<ul>' + ''.join('<li><a href="/tasks/%s/">%s</a></li>' % (SL[i], e(TM[i]['name'])) for i in ids) + '</ul>'
-    w = COPY['start']['welcome']
-    body = '<div class="seo"><h1>%s</h1><p>%s</p><h2>Main challenge tasks</h2>%s<h2>Advanced tasks</h2>%s<p><a href="/tasks/">%s</a></p></div>' % (e(TITLE), e(re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', w[0])), li(MAIN), li(ADV), 'All tasks')
+    w = COPY['start']['welcome']; S = COPY['start']; X = COPY['seo']
+    way = lambda href, label, line: '<li><a href="%s"><b>%s</b></a> %s</li>' % (href, e(label), e(line))
+    ways = '<h2>%s</h2><ul class="ways">%s%s%s</ul>' % (e(X['waysTitle']),
+        way('/#/start/riku', S['joinRiku'], S['joinRikuSub']),
+        way('/#/make', S['make'], S['makeSub']),
+        way('/#/start/mirage', S['join'], S['joinSub']))
+    bingo = '<p>%s <a href="/#/riku">%s</a> &middot; <a href="/tasks/">%s</a></p>' % (e(X['bingo']), e(X['bingoLink']), e(X['listsLink']))
+    body = '<div class="seo"><h1>%s</h1><p>%s</p>%s%s<h2>Main challenge tasks</h2>%s<h2>Advanced tasks</h2>%s<p><a href="/tasks/">%s</a></p></div>' % (e(TITLE), e(re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', w[0])), ways, bingo, li(MAIN), li(ADV), e(X['allTasks'].format(n=len(LISTED))))
     sub('index.html', 'seo-body', body)
 
 def kids():

@@ -1283,7 +1283,8 @@ function askTeen(){
 }
 function startRoute(arg){
  var parts=arg.split('/'),k=parts[0],back=function(){location.replace(st?'#/card':'#/')};
- if(k==='mirage'||k==='kids'||k==='riku'||k==='teen'){fromStart=true;confirmReplace(function(){begin(mkState(k))},function(){fromStart=false;back()});return}
+ if(k==='riku'){fromStart=true;joinFlow({v:1,k:'riku',o:'Riku',m:CH.riku.main,a:CH.riku.advanced||[],d:{}});return}
+ if(k==='mirage'||k==='kids'||k==='teen'){fromStart=true;confirmReplace(function(){begin(mkState(k))},function(){fromStart=false;back()});return}
  if(k==='task'){
   var id=taskSlugs()[parts.slice(1).join('/')]||(tk(parts[1])?parts[1]:'');
   if(!id){location.replace('#/make');return}
