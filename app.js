@@ -421,6 +421,7 @@ function sStart(){
  h+='<a class="btn3" href="#/make" data-act="newdraft">'+ic('sliders-horizontal')+'<span>'+esc(t('start.make'))+'<small>'+esc(t('start.makeSub'))+'</small></span>'+icb('caret-right','ar')+'</a>';
  h+='<button class="btn3" data-act="joinmirage">'+ic('mountains')+'<span>'+esc(t('start.join'))+'<small>'+esc(t('start.joinSub'))+'</small></span>'+icb('caret-right','ar')+'</button>';
  h+=tickerHtml();
+ h+='<p class="rline">'+ic('info')+'<span>'+esc(t('start.rulesLine'))+'</span></p>';
  var w=COPY.start.welcome;
  h+='<div class="cp">'+'<p>'+md(w[0])+'</p>'+(welcomeOpen?w.slice(1).map(function(p){return '<p>'+md(p)+'</p>'}).join(''):'')+'<button class="tg" data-act="welcome" aria-expanded="'+welcomeOpen+'">'+esc(t(welcomeOpen?'start.less':'start.more'))+icb(welcomeOpen?'caret-up':'caret-down')+'</button></div>';
  h+='<div class="rules rc"><button class="tg" data-act="rules" aria-expanded="'+rulesOpen+'">'+esc(t('rules.title'))+icb(rulesOpen?'caret-up':'caret-down')+'</button>'+(rulesOpen?'<ul>'+COPY.rules.items.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul>':'')+'</div>';

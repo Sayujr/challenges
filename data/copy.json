@@ -58,7 +58,8 @@
   "signin": "Save my challenge",
   "wall": "See who has joined",
   "ticker": "{started} readers have started a 2027 challenge",
-  "resumeSubRiku": "{name}, based on Riku's challenge. {done} of {total} tasks done"
+  "resumeSubRiku": "{name}, based on Riku's challenge. {done} of {total} tasks done",
+  "rulesLine": "You don't have to finish every task: a full line on the card is a bingo, and every task is a blackout. One book counts for one task only. The advanced tasks are optional, and each one you finish covers up to three regular tasks."
  },
  "sizes": {
   "title": "Choose a size",
