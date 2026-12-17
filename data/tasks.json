@@ -446,7 +446,14 @@
     "stretch": 0
    },
    "q": "audiobooks",
-   "suggest": [],
+   "suggest": [
+    "37558866",
+    "37804116",
+    "4808763",
+    "24421659",
+    "15898640",
+    "13152287"
+   ],
    "blog": false,
    "kind": "specific",
    "seed": 8,
